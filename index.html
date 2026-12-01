@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fox Tail Consultoria | Sistemas, Dashboard e Soluções para Contadores</title>
-  <meta name="description" content="PDV, ERP, Agenda, Dashboard, Consultoria Administrativa e ferramentas de Reforma Tributária para escritórios contábeis.">
+  <title>Fox Tail Consultoria | Sistemas, Automação e Reforma Tributária</title>
+  <meta name="description" content="PDV para restaurante e gráfica, ERP de construção, agenda de atendimentos, chat web, automação de dados e ferramentas de Reforma Tributária para contadores. Demonstração online e implantação acompanhada.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f97316'/%3E%3Ctext x='32' y='42' font-family='Arial, sans-serif' font-size='30' font-weight='800' fill='white' text-anchor='middle'%3EFT%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -13,18 +14,18 @@
       --primary: #0f172a;
       --accent: #f97316;
       --accent-dark: #ea580c;
+      --accent-soft: #ffedd5;
       --light: #f8fafc;
       --gray: #64748b;
+      --line: #e2e8f0;
       --whatsapp: #25D366;
       --shadow: 0 10px 30px -5px rgba(0,0,0,0.08);
       --radius: 16px;
     }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
@@ -39,46 +40,39 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
-    }
-
     @keyframes pulse {
       0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
       70% { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); }
       100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
     }
 
-    .animate {
-      opacity: 0;
-      animation: fadeUp 0.8s ease forwards;
-    }
-
+    .animate { animation: fadeUp 0.8s ease forwards; }
+    .js-hidden { opacity: 0; animation-play-state: paused; }
     .delay-1 { animation-delay: 0.15s; }
     .delay-2 { animation-delay: 0.3s; }
     .delay-3 { animation-delay: 0.45s; }
     .delay-4 { animation-delay: 0.6s; }
     .delay-5 { animation-delay: 0.75s; }
 
-    /* Header */
+    /* ===== Header ===== */
     header {
-      position: fixed;
+      position: sticky;
       top: 0;
       width: 100%;
       background: rgba(255,255,255,0.95);
       backdrop-filter: blur(12px);
       z-index: 100;
-      border-bottom: 1px solid #e2e8f0;
+      border-bottom: 1px solid var(--line);
     }
 
     .header-inner {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 16px 24px;
+      padding: 14px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 16px;
     }
 
     .logo {
@@ -86,9 +80,10 @@
       align-items: center;
       gap: 10px;
       font-weight: 800;
-      font-size: 1.3rem;
+      font-size: 1.2rem;
       color: var(--primary);
       text-decoration: none;
+      white-space: nowrap;
     }
 
     .logo-icon {
@@ -101,8 +96,20 @@
       justify-content: center;
       color: white;
       font-weight: 800;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
     }
+
+    .nav-links { display: flex; gap: 22px; align-items: center; }
+
+    .nav-links a {
+      color: var(--gray);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
 
     .nav-cta {
       background: var(--accent);
@@ -113,6 +120,7 @@
       font-weight: 600;
       font-size: 0.95rem;
       transition: all 0.3s ease;
+      white-space: nowrap;
     }
 
     .nav-cta:hover {
@@ -121,33 +129,31 @@
       box-shadow: 0 8px 20px rgba(249, 115, 22, 0.3);
     }
 
-    /* Hero */
+    /* ===== Hero ===== */
     .hero {
-      padding: 140px 24px 80px;
+      padding: 84px 24px 56px;
       max-width: 1200px;
       margin: 0 auto;
       text-align: center;
     }
 
     .hero h1 {
-      font-size: clamp(2.2rem, 5.2vw, 3.4rem);
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
       font-weight: 800;
       line-height: 1.15;
       margin-bottom: 20px;
-      max-width: 900px;
+      max-width: 920px;
       margin-left: auto;
       margin-right: auto;
     }
 
-    .hero h1 span {
-      color: var(--accent);
-    }
+    .hero h1 span { color: var(--accent); }
 
     .hero p {
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       color: var(--gray);
-      margin-bottom: 36px;
-      max-width: 680px;
+      margin-bottom: 32px;
+      max-width: 720px;
       margin-left: auto;
       margin-right: auto;
     }
@@ -162,11 +168,11 @@
     .btn-primary {
       background: var(--accent);
       color: white;
-      padding: 16px 34px;
+      padding: 15px 32px;
       border-radius: 50px;
       text-decoration: none;
       font-weight: 600;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       transition: all 0.3s ease;
       display: inline-flex;
       align-items: center;
@@ -182,58 +188,81 @@
     .btn-secondary {
       background: white;
       color: var(--primary);
-      padding: 16px 34px;
+      padding: 15px 32px;
       border-radius: 50px;
       text-decoration: none;
       font-weight: 600;
-      border: 2px solid #e2e8f0;
+      border: 2px solid var(--line);
       transition: all 0.3s ease;
     }
 
-    .btn-secondary:hover {
-      border-color: var(--accent);
-      color: var(--accent);
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ===== Stats strip ===== */
+    .stats {
+      max-width: 1100px;
+      margin: 24px auto 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
     }
 
-    /* Sections */
-    .section {
-      padding: 80px 24px;
+    .stat {
+      background: white;
+      border: 1px solid #f1f5f9;
+      border-radius: 14px;
+      padding: 18px 16px;
+      text-align: center;
     }
+
+    .stat strong { display: block; font-size: 1.05rem; margin-bottom: 4px; color: var(--primary); }
+    .stat span { font-size: 0.85rem; color: var(--gray); }
+
+    /* ===== Sections ===== */
+    .section { padding: 72px 24px; }
 
     .section-header {
       text-align: center;
-      max-width: 720px;
-      margin: 0 auto 50px;
+      max-width: 760px;
+      margin: 0 auto 44px;
     }
 
     .section-header h2 {
-      font-size: clamp(1.8rem, 4vw, 2.4rem);
+      font-size: clamp(1.7rem, 3.6vw, 2.3rem);
       font-weight: 800;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
-    .section-header p {
-      color: var(--gray);
-      font-size: 1.15rem;
-    }
+    .section-header p { color: var(--gray); font-size: 1.1rem; }
 
-    .grid {
+    .contadores { background: white; }
+    .automacao { background: white; }
+
+    /* ===== Grids ===== */
+    .grid-demo, .grid-contadores, .grid-auto {
       max-width: 1200px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(3, 1fr);
       gap: 24px;
     }
 
+    .grid-auto { grid-template-columns: repeat(3, 1fr); }
+
+    /* ===== Cards ===== */
     .card {
       background: white;
       border-radius: var(--radius);
-      padding: 32px 28px;
+      padding: 28px 26px;
       transition: all 0.35s ease;
       border: 1px solid #f1f5f9;
       height: 100%;
+      display: flex;
+      flex-direction: column;
       box-shadow: 0 4px 12px rgba(0,0,0,0.03);
     }
+
+    .contadores .card, .automacao .card { background: var(--light); }
 
     .card:hover {
       transform: translateY(-8px);
@@ -242,98 +271,130 @@
     }
 
     .card-icon {
-      width: 54px;
-      height: 54px;
+      width: 52px;
+      height: 52px;
       background: linear-gradient(135deg, #ffedd5, #fed7aa);
       border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.55rem;
-      margin-bottom: 20px;
+      font-size: 1.5rem;
+      margin-bottom: 18px;
     }
 
-    .card h3 {
-      font-size: 1.25rem;
-      margin-bottom: 10px;
-      font-weight: 700;
-    }
-
-    .card p {
-      color: var(--gray);
-      font-size: 0.98rem;
-    }
-
-    /* Contadores section highlight */
-    .contadores {
-      background: white;
-    }
+    .card h3 { font-size: 1.2rem; margin-bottom: 10px; font-weight: 700; }
+    .card p { color: var(--gray); font-size: 0.96rem; flex: 1; }
 
     .badge {
       display: inline-block;
-      background: #ffedd5;
+      background: var(--accent-soft);
       color: #c2410c;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       padding: 4px 12px;
       border-radius: 20px;
       margin-bottom: 12px;
     }
 
-    /* CTA */
-    .cta {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-      color: white;
-      padding: 90px 24px;
-      text-align: center;
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 20px;
+      background: #eff6ff;
+      color: #1d4ed8;
     }
 
-    .cta h2 {
-      font-size: clamp(1.8rem, 4vw, 2.5rem);
-      font-weight: 800;
+    .tag.neutral { background: #f1f5f9; color: #475569; }
+
+    .demo-link {
+      margin-top: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border-top: 1px solid #f1f5f9;
+      padding-top: 16px;
+    }
+
+    .demo-link:hover { color: var(--accent-dark); text-decoration: underline; }
+    .demo-link svg { width: 16px; height: 16px; }
+
+    .price-note { margin-top: 14px; font-size: 0.85rem; color: var(--gray); }
+    .price-note strong { color: var(--primary); }
+
+    /* ===== Steps ===== */
+    .steps {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .step {
+      background: white;
+      border: 1px solid #f1f5f9;
+      border-radius: var(--radius);
+      padding: 28px 24px;
+    }
+
+    .step-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: white;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       margin-bottom: 16px;
     }
 
-    .cta p {
-      font-size: 1.15rem;
-      opacity: 0.85;
-      max-width: 560px;
-      margin: 0 auto 28px;
+    .step h3 { font-size: 1.05rem; margin-bottom: 8px; }
+    .step p { color: var(--gray); font-size: 0.94rem; }
+
+    /* ===== CTA ===== */
+    .cta {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: white;
+      padding: 84px 24px;
+      text-align: center;
     }
+
+    .cta h2 { font-size: clamp(1.7rem, 3.6vw, 2.4rem); font-weight: 800; margin-bottom: 16px; }
+    .cta p { font-size: 1.12rem; opacity: 0.85; max-width: 580px; margin: 0 auto 28px; }
 
     .cta-email {
       display: block;
       color: #fdba74;
       font-weight: 600;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
       text-decoration: none;
-      font-size: 1.1rem;
+      font-size: 1.08rem;
     }
+    .cta-email:hover { text-decoration: underline; }
 
-    .cta-email:hover {
-      text-decoration: underline;
-    }
+    .cta .btn-primary { font-size: 1.08rem; padding: 17px 38px; }
 
-    .cta .btn-primary {
-      background: var(--accent);
-      font-size: 1.1rem;
-      padding: 18px 40px;
-    }
-
-    /* Footer */
+    /* ===== Footer ===== */
     footer {
       background: #0f172a;
       color: #94a3b8;
-      padding: 36px 24px;
+      padding: 32px 24px;
       text-align: center;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
     }
+    footer strong { color: white; }
 
-    footer strong {
-      color: white;
-    }
-
-    /* WhatsApp Floating Button */
+    /* ===== WhatsApp float ===== */
     .whatsapp-float {
       position: fixed;
       bottom: 28px;
@@ -346,7 +407,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 32px;
       box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
       z-index: 999;
       text-decoration: none;
@@ -359,43 +419,26 @@
       box-shadow: 0 8px 25px rgba(37, 211, 102, 0.5);
     }
 
-    .whatsapp-float svg {
-      width: 32px;
-      height: 32px;
-      fill: white;
+    .whatsapp-float svg { width: 32px; height: 32px; fill: white; }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 960px) {
+      .grid-demo, .grid-contadores, .grid-auto { grid-template-columns: repeat(2, 1fr); }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .steps { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
     }
 
-    /* Mobile */
     @media (max-width: 600px) {
-      .header-inner {
-        padding: 14px 18px;
-      }
-
-      .nav-cta {
-        padding: 8px 16px;
-        font-size: 0.9rem;
-      }
-
-      .hero {
-        padding: 120px 18px 60px;
-      }
-
-      .btn-primary, .btn-secondary {
-        width: 100%;
-        justify-content: center;
-      }
-
-      .section, .cta {
-        padding-left: 18px;
-        padding-right: 18px;
-      }
-
-      .whatsapp-float {
-        bottom: 20px;
-        right: 20px;
-        width: 56px;
-        height: 56px;
-      }
+      .header-inner { padding: 12px 18px; }
+      .nav-cta { padding: 8px 16px; font-size: 0.88rem; }
+      .hero { padding: 56px 18px 40px; }
+      .grid-demo, .grid-contadores, .grid-auto { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+      .section { padding: 56px 18px; }
+      .cta { padding: 64px 18px; }
+      .whatsapp-float { bottom: 20px; right: 20px; width: 56px; height: 56px; }
     }
   </style>
 </head>
@@ -408,58 +451,156 @@
         <div class="logo-icon">FT</div>
         Fox Tail Consultoria
       </a>
+      <nav class="nav-links">
+        <a href="#sistemas">Sistemas</a>
+        <a href="#contadores">Contadores</a>
+        <a href="#automacao">Automação e IA</a>
+        <a href="#como-funciona">Como funciona</a>
+      </nav>
       <a href="#contato" class="nav-cta">Falar conosco</a>
     </div>
   </header>
 
   <!-- Hero -->
   <section class="hero">
-    <h1 class="animate">Sistemas, Dashboard e soluções para <span>empresas e contadores</span></h1>
+    <h1 class="animate">Sistemas prontos para o seu negócio, <span>com consultoria de implantação</span></h1>
     <p class="animate delay-1">
-      PDV, ERP, Agenda, Dashboard, Consultoria Administrativa e ferramentas especializadas de Reforma Tributária para escritórios contábeis.
+      PDV para restaurante e gráfica, ERP de construção, agenda de atendimentos, chat web e ferramentas de Reforma Tributária. Demonstração online, 100% web, com acompanhamento de implantação.
     </p>
     <div class="hero-buttons animate delay-2">
-      <a href="#contato" class="btn-primary">Solicitar proposta →</a>
-      <a href="#solucoes" class="btn-secondary">Ver soluções</a>
+      <a href="#contato" class="btn-primary">Solicitar proposta</a>
+      <a href="#sistemas" class="btn-secondary">Ver demonstrações</a>
+    </div>
+
+    <div class="stats animate delay-3">
+      <div class="stat"><strong>5 sistemas</strong><span>com demonstração ao vivo</span></div>
+      <div class="stat"><strong>100% web</strong><span>sem instalação no seu computador</span></div>
+      <div class="stat"><strong>30 dias</strong><span>de acompanhamento nos planos com suporte</span></div>
+      <div class="stat"><strong>Para empresas</strong><span>e escritórios contábeis</span></div>
     </div>
   </section>
 
-  <!-- Soluções Gerais -->
-  <section class="section" id="solucoes">
+  <!-- Sistemas com demo ao vivo -->
+  <section class="section" id="sistemas">
     <div class="section-header">
-      <h2 class="animate">Soluções para empresas</h2>
-      <p class="animate delay-1">Ferramentas práticas para organizar e profissionalizar a gestão do seu negócio.</p>
+      <h2 class="animate">Sistemas com demonstração ao vivo</h2>
+      <p class="animate delay-1">Clique em cada demonstração para testar o sistema no navegador. Depois é só pedir a proposta com a sua configuração.</p>
     </div>
 
-    <div class="grid">
+    <div class="grid-demo">
       <div class="card animate delay-1">
-        <div class="card-icon">🛒</div>
-        <h3>PDV</h3>
-        <p>Sistema de frente de caixa completo. Vendas, estoque, pagamentos e emissão de notas de forma rápida e simples.</p>
+        <div class="tag-row">
+          <span class="tag">Demo online</span>
+          <span class="tag neutral">Restaurantes</span>
+        </div>
+        <div class="card-icon">🍽️</div>
+        <h3>PDV Restaurante · Cardápio Digital com PIX</h3>
+        <p>Frente de caixa e comandas, mesas com QR Code, painel de cozinha, módulo de entregador e fechamento de caixa. O cliente faz o pedido pelo link do cardápio e paga via PIX; o pedido cai direto no sistema.</p>
+        <div class="price-note">Planos de <strong>R$ 149 a R$ 249/mês</strong> (só sistema), com opção de implantação acompanhada.</div>
+        <a class="demo-link" href="https://foxtailcons.github.io/Landings/" target="_blank" rel="noopener noreferrer">
+          Abrir demonstração
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </a>
       </div>
 
       <div class="card animate delay-2">
-        <div class="card-icon">🏗️</div>
-        <h3>ERP</h3>
-        <p>Gestão integrada para empresas e construtoras. Financeiro, estoque, obras, custos e relatórios em um só lugar.</p>
+        <div class="tag-row">
+          <span class="tag">Demo online</span>
+          <span class="tag neutral">Gráficas e papelarias</span>
+        </div>
+        <div class="card-icon">🖨️</div>
+        <h3>PDV Gráfica Rápida · Preço por m²</h3>
+        <p>Calculadora de preço por dimensão (m²), orçamentos com status de aprovação, kanban de produção (Arte → Impressão → Acabamento → Entregue), controle de fiado por cliente e financeiro completo.</p>
+        <div class="price-note">Planos de <strong>R$ 197 a R$ 297/mês</strong> (só sistema), com calculadora configurada no plano acompanhado.</div>
+        <a class="demo-link" href="https://pdv-grafica.onrender.com/" target="_blank" rel="noopener noreferrer">
+          Abrir demonstração
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </a>
       </div>
 
       <div class="card animate delay-3">
+        <div class="tag-row">
+          <span class="tag">Demo online</span>
+          <span class="tag neutral">Construtoras</span>
+        </div>
+        <div class="card-icon">🏗️</div>
+        <h3>ConstruERP · ERP com assistente de IA</h3>
+        <p>Obras, contratos e licitações, financeiro por obra, suprimentos, RH e empreiteiros. O assistente de IA gera o briefing do dia, responde consultas e lança comprovantes — sempre com confirmação humana.</p>
+        <div class="price-note">Valor <strong>sob consulta</strong>, conforme porte e módulos contratados.</div>
+        <a class="demo-link" href="https://foxtailcons.github.io/Landings/Constru/" target="_blank" rel="noopener noreferrer">
+          Abrir demonstração
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </a>
+      </div>
+
+      <div class="card animate delay-1">
+        <div class="tag-row">
+          <span class="tag">Demo online</span>
+          <span class="tag neutral">Prestadores de serviço</span>
+        </div>
         <div class="card-icon">📅</div>
         <h3>Agenda para Prestadores</h3>
-        <p>Organize horários, clientes e atendimentos. Ideal para profissionais liberais, clínicas, salões e serviços.</p>
+        <p>Agendamento para manicure, salão de beleza, pet shop, serviços para automóveis e massagem. O visual muda conforme o ramo; a agenda de horários, clientes e atendimentos continua simples no dia a dia.</p>
+        <div class="price-note">Configuração por tipo de negócio: <strong>sob consulta</strong>.</div>
+        <a class="demo-link" href="https://sistemaagendamentos.onrender.com/" target="_blank" rel="noopener noreferrer">
+          Abrir demonstração
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </a>
       </div>
 
-      <div class="card animate delay-4">
+      <div class="card animate delay-2">
+        <div class="tag-row">
+          <span class="tag">Base técnica</span>
+          <span class="tag neutral">Chat e atendimento</span>
+        </div>
+        <div class="card-icon">💬</div>
+        <h3>Chat Web com Salas Privadas</h3>
+        <p>Chat em tempo real com conta de usuário, senha e salas privadas. Estrutura pronta para ser adaptada ao atendimento de clientes, equipe interna ou comunidade da sua marca.</p>
+        <div class="price-note">Adaptação e implantação: <strong>sob consulta</strong>.</div>
+        <a class="demo-link" href="https://webchat-mongo-socket-io-nodejs-reactjs.onrender.com/" target="_blank" rel="noopener noreferrer">
+          Abrir demonstração
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </a>
+      </div>
+
+      <div class="card animate delay-3">
+        <div class="tag-row">
+          <span class="tag">Serviço sob medida</span>
+          <span class="tag neutral">Gestão</span>
+        </div>
         <div class="card-icon">📊</div>
-        <h3>Dashboard</h3>
-        <p>Painel visual com os principais indicadores do negócio. Acompanhe resultados e tome decisões com mais segurança.</p>
+        <h3>Dashboard e Consultoria Administrativa</h3>
+        <p>Painel com os principais indicadores do negócio e apoio especializado para organizar processos, enxugar gargalos administrativos e preparar a empresa para crescer com dados, no papel e no sistema.</p>
+        <div class="price-note">Proposta elaborada após diagnóstico do seu processo atual.</div>
+        <a class="demo-link" href="#contato">
+          Pedir diagnóstico
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
       </div>
+    </div>
+  </section>
 
-      <div class="card animate delay-5">
-        <div class="card-icon">💼</div>
-        <h3>Consultoria Administrativa</h3>
-        <p>Apoio especializado para organizar processos, melhorar a gestão e preparar a empresa para crescer.</p>
+  <!-- Como funciona -->
+  <section class="section" id="como-funciona" style="padding-top:0;">
+    <div class="section-header">
+      <h2 class="animate">Como funciona a contratação</h2>
+      <p class="animate delay-1">Do teste da demonstração à operação rodando, com acompanhamento próximo.</p>
+    </div>
+    <div class="steps">
+      <div class="step animate delay-1">
+        <div class="step-num">1</div>
+        <h3>Testar e escolher</h3>
+        <p>Explore as demonstrações online e indique qual sistema faz sentido para o seu negócio. Sem instalação prévia.</p>
+      </div>
+      <div class="step animate delay-2">
+        <div class="step-num">2</div>
+        <h3>Proposta e implantação</h3>
+        <p>Montamos a proposta, cadastramos produtos, materiais e tabelas de preço, e configuramos o sistema com os seus dados.</p>
+      </div>
+      <div class="step animate delay-3">
+        <div class="step-num">3</div>
+        <h3>30 dias de acompanhamento</h3>
+        <p>Nos planos com acompanhamento, ficamos junto nos primeiros 30 dias para orçamentos, produção e rotas operacionais, com suporte prioritário.</p>
       </div>
     </div>
   </section>
@@ -468,10 +609,10 @@
   <section class="section contadores" id="contadores">
     <div class="section-header">
       <h2 class="animate">Soluções para Contadores</h2>
-      <p class="animate delay-1">Ferramentas de Reforma Tributária desenvolvidas para escritórios contábeis que querem entregar mais valor e gerar nova receita.</p>
+      <p class="animate delay-1">Ferramentas de Reforma Tributária para escritórios contábeis que querem entregar mais valor e gerar nova receita.</p>
     </div>
 
-    <div class="grid">
+    <div class="grid-contadores">
       <div class="card animate delay-1">
         <div class="badge">Reforma Tributária</div>
         <div class="card-icon">📈</div>
@@ -506,52 +647,113 @@
         <h3>Precificação Inteligente</h3>
         <p>Calcule o preço ideal considerando quem toma crédito e quem não toma. Ajude o cliente a proteger a margem.</p>
       </div>
+
+      <div class="card animate delay-5">
+        <div class="badge">Consultoria</div>
+        <div class="card-icon">💼</div>
+        <h3>Consultoria Administrativa</h3>
+        <p>Apoio especializado para organizar processos, melhorar a gestão e preparar a empresa ou escritório para crescer com estrutura.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Automação, dados e IA -->
+  <section class="section automacao" id="automacao">
+    <div class="section-header">
+      <h2 class="animate">Automação, dados e IA</h2>
+      <p class="animate delay-1">Serviços técnicos entregues pela FoxTail para digitalizar rotinas, capturar dados e dar mais capacidade ao seu time.</p>
+    </div>
+
+    <div class="grid-auto">
+      <div class="card animate delay-1">
+        <div class="card-icon">🔍</div>
+        <h3>Otimização SEO do site</h3>
+        <p>Ajustes técnicos, estrutura de páginas e orientação de conteúdo para o site ou landing page aparecer melhor nas buscas do Google.</p>
+      </div>
+
+      <div class="card animate delay-2">
+        <div class="card-icon">🕷️</div>
+        <h3>Extração automatizada de dados</h3>
+        <p>Coleta estruturada de dados públicos de sites e plataformas, organizada em planilhas e relatórios para análise comercial.</p>
+      </div>
+
+      <div class="card animate delay-3">
+        <div class="card-icon">📝</div>
+        <h3>Leitura de documentos (OCR)</h3>
+        <p>Conversão de imagens, PDFs escaneados e fotos em texto editável e tabelas, para agilizar digitalização e conferência de documentos.</p>
+      </div>
+
+      <div class="card animate delay-4">
+        <div class="card-icon">🤖</div>
+        <h3>Assistente de IA no atendimento</h3>
+        <p>Chatbot e assistentes baseados em IA para tirar dúvidas frequentes, qualificar leads e apoiar a operação fora do horário comercial.</p>
+      </div>
+
+      <div class="card animate delay-5">
+        <div class="card-icon">🖥️</div>
+        <h3>Sites e landing pages</h3>
+        <p>Criação de páginas e sistemas web para divulgar serviços, receber contatos e integrar com os sistemas que você já usa.</p>
+      </div>
+
+      <div class="card animate delay-5">
+        <div class="card-icon">⚙️</div>
+        <h3>Automação de processos</h3>
+        <p>Rotinas repetitivas automatizadas: atualizações, disparos de mensagem e integrações entre sistemas, reduzindo trabalho manual.</p>
+      </div>
     </div>
   </section>
 
   <!-- CTA Final -->
   <section class="cta" id="contato">
-    <h2 class="animate">Vamos conversar sobre a melhor solução para o seu negócio?</h2>
+    <h2 class="animate">Vamos montar a solução para o seu negócio?</h2>
     <p class="animate delay-1">
-      Entre em contato e receba uma proposta personalizada.
+      Teste as demonstrações, fale com a gente e receba uma proposta personalizada para o seu ramo.
     </p>
-    <a href="mailto:fox.tail.cons@gmail.com" class="cta-email animate delay-2">
-      fox.tail.cons@gmail.com
-    </a>
-    <a href="https://wa.me/5519982340763" target="_blank" class="btn-primary animate delay-3">
-      Falar no WhatsApp
-    </a>
+    <a href="mailto:fox.tail.cons@gmail.com" class="cta-email animate delay-2">fox.tail.cons@gmail.com</a>
+    <div class="animate delay-3">
+      <a href="https://wa.me/5519982340763" target="_blank" rel="noopener noreferrer" class="btn-primary">Falar no WhatsApp</a>
+    </div>
   </section>
 
   <!-- Footer -->
   <footer>
-    <p>© 2026 <strong>Fox Tail Consultoria</strong> · fox.tail.cons@gmail.com</p>
+    <p>© 2026 <strong>Fox Tail Consultoria</strong> · fox.tail.cons@gmail.com · Sistemas web, automação e Reforma Tributária</p>
   </footer>
 
   <!-- Botão flutuante WhatsApp -->
-  <a href="https://wa.me/5519982340763" 
-     class="whatsapp-float" 
-     target="_blank" 
+  <a href="https://wa.me/5519982340763"
+     class="whatsapp-float"
+     target="_blank"
      rel="noopener noreferrer"
      aria-label="Falar no WhatsApp">
     <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-      <path d="M16.004 0C7.248 0 .1 7.147.1 15.902c0 2.812.74 5.555 2.145 7.97L.1 32l8.3-2.175a15.87 15.87 0 0 0 7.604 1.94c8.756 0 15.902-7.147 15.902-15.902C31.906 7.147 24.76 0 16.004 0zm0 29.14a13.18 13.18 0 0 1-6.72-1.84l-.48-.285-4.94 1.295 1.32-4.815-.315-.495a13.15 13.15 0 0 1-2.02-7.01c0-7.27 5.917-13.185 13.19-13.185 7.27 0 13.185 5.915 13.185 13.185 0 7.273-5.915 13.19-13.185 13.19zm7.24-9.88c-.395-.198-2.34-1.155-2.705-1.287-.364-.132-.63-.198-.895.198-.264.395-1.025 1.287-1.257 1.55-.23.264-.462.297-.857.1-.395-.198-1.67-.615-3.18-1.96-1.175-1.05-1.97-2.345-2.2-2.74-.23-.395-.025-.608.173-.805.178-.177.395-.462.593-.693.198-.23.264-.395.395-.66.132-.264.066-.495-.033-.693-.1-.198-.895-2.155-1.227-2.95-.323-.773-.65-.668-.895-.68-.23-.013-.495-.016-.76-.016s-.693.1-1.056.495c-.364.395-1.387 1.355-1.387 3.305s1.42 3.83 1.618 4.095c.198.264 2.795 4.265 6.77 5.98  .945.408 1.683.65 2.26.832.95.3 1.815.258 2.5.156.762-.113 2.34-.956 2.67-1.88.33-.924.33-1.716.23-1.88-.098-.165-.362-.264-.757-.462z"/>
+      <path d="M16.004 0C7.248 0 .1 7.147.1 15.902c0 2.812.74 5.555 2.145 7.97L.1 32l8.3-2.175a15.87 15.87 0 0 0 7.604 1.94c8.756 0 15.902-7.147 15.902-15.902C31.906 7.147 24.76 0 16.004 0zm0 29.14a13.18 13.18 0 0 1-6.72-1.84l-.48-.285-4.94 1.295 1.32-4.815-.315-.495a13.15 13.15 0 0 1-2.02-7.01c0-7.27 5.917-13.185 13.19-13.185 7.27 0 13.185 5.915 13.185 13.185 0 7.273-5.915 13.19-13.185 13.19zm7.24-9.88c-.395-.198-2.34-1.155-2.705-1.287-.364-.132-.63-.198-.895.198-.264.395-1.025 1.287-1.257 1.55-.23.264-.462.297-.857.1-.395-.198-1.67-.615-3.18-1.96-1.175-1.05-1.97-2.345-2.2-2.74-.23-.395-.025-.608.173-.805.178-.177.395-.462.593-.693.198-.23.264-.395.395-.66.132-.264.066-.495-.033-.693-.1-.198-.895-2.155-1.227-2.95-.323-.773-.65-.668-.895-.68-.23-.013-.495-.016-.76-.016s-.693.1-1.056.495c-.364.395-1.387 1.355-1.387 3.305s1.42 3.83 1.618 4.095c.198.264 2.795 4.265 6.77 5.98.945.408 1.683.65 2.26.832.95.3 1.815.258 2.5.156.762-.113 2.34-.956 2.67-1.88.33-.924.33-1.716.23-1.88-.098-.165-.362-.264-.757-.462z"/>
     </svg>
   </a>
 
   <script>
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.style.animationPlayState = 'running';
-        }
-      });
-    }, { threshold: 0.12 });
+    (function () {
+      const els = document.querySelectorAll('.animate');
+      if (!('IntersectionObserver' in window)) return;
 
-    document.querySelectorAll('.animate').forEach(el => {
-      el.style.animationPlayState = 'paused';
-      observer.observe(el);
-    });
+      els.forEach(el => el.classList.add('js-hidden'));
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.remove('js-hidden');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+      els.forEach(el => observer.observe(el));
+
+      // Rede de segurança: nunca deixar conteúdo oculto se o observer não disparar
+      setTimeout(() => {
+        document.querySelectorAll('.js-hidden').forEach(el => el.classList.remove('js-hidden'));
+      }, 3000);
+    })();
   </script>
 </body>
 </html>
