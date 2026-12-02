@@ -554,6 +554,55 @@
     .footer-contact { color: #e2e8f0; font-size: 0.92rem; }
     .footer-legal { font-size: 0.8rem; color: #64748b; max-width: 660px; text-align: center; line-height: 1.5; }
 
+
+    /* ===== Galeria de demos comercial ===== */
+    .eyebrow {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: #c2410c;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 30px;
+      margin-bottom: 14px;
+    }
+    .pill { display: inline-block; font-size: 0.76rem; font-weight: 700; padding: 4px 12px; border-radius: 20px; }
+    .pill-open { background: #dcfce7; color: #15803d; }
+    .pill-prep { background: #fef3c7; color: #b45309; }
+    .pill-free { background: #eff6ff; color: #1d4ed8; }
+    .demo-actions {
+      margin-top: 18px;
+      border-top: 1px solid #f1f5f9;
+      padding-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .btn-demo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--accent);
+      color: white;
+      font-weight: 600;
+      font-size: 0.94rem;
+      padding: 11px 18px;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+    .btn-demo:hover {
+      background: var(--accent-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(249, 115, 22, 0.28);
+    }
+    .btn-demo svg { width: 15px; height: 15px; }
+    .demo-actions .wa-link { margin-top: 0; }
+    .gallery .card { justify-content: flex-start; }
+
     /* ===== Responsive ===== */
     @media (max-width: 960px) {
       .grid-demo, .grid-contadores, .grid-auto { grid-template-columns: repeat(2, 1fr); }
@@ -626,7 +675,7 @@
     </div>
 
     <div class="stats animate delay-3">
-      <div class="stat"><strong>5 sistemas</strong><span>com demonstração ao vivo</span></div>
+      <div class="stat"><strong>7 demos web</strong><span>abertos para teste no navegador</span></div>
       <div class="stat"><strong>100% web</strong><span>sem instalação no seu computador</span></div>
       <div class="stat"><strong>30 dias</strong><span>de acompanhamento nos planos com suporte</span></div>
       <div class="stat"><strong>Para empresas</strong><span>e escritórios contábeis</span></div>
@@ -636,168 +685,201 @@
   <!-- Sistemas com demo ao vivo -->
   <section class="section" id="sistemas">
     <div class="section-header">
-      <h2 class="animate">Sistemas com demonstração ao vivo</h2>
-      <p class="animate delay-1">Clique em cada demonstração para testar o sistema no navegador. Depois é só pedir a proposta com a sua configuração.</p>
+      <span class="eyebrow animate">Demonstrações ao vivo</span>
+      <h2 class="animate">Teste os sistemas no navegador, sem instalar nada</h2>
+      <p class="animate delay-1">Cada cartão é um sistema real da consultoria, aberto para avaliação. Abra a demonstração, explore o fluxo e peça a proposta com a configuração do seu negócio.</p>
     </div>
 
-    <p class="demo-note">Demonstrações abertas, sem login ou cadastro: os dados são fictícios e servem apenas para você avaliar o sistema antes de contratar.</p>
+    <p class="demo-note">Dados fictícios nas demonstrações · não é necessário cadastro · as áreas administrativas dos clientes reais permanecem protegidas.</p>
 
-    <div class="grid-demo">
+    <div class="grid-demo gallery">
       <div class="card animate delay-1">
         <div class="tag-row">
-          <span class="tag">Demo online</span>
-          <span class="tag neutral">Restaurantes</span>
+          <span class="pill pill-open">Demo aberta</span>
+          <span class="tag neutral">Restaurantes</span><span class="tag neutral">Pizzarias</span><span class="tag neutral">Lanchonetes</span>
         </div>
         <div class="card-icon">🍽️</div>
         <h3>PDV Restaurante · Cardápio Digital com PIX</h3>
-        <p>Frente de caixa e comandas, mesas com QR Code, painel de cozinha, módulo de entregador e fechamento de caixa. O cliente faz o pedido pelo link do cardápio e paga via PIX; o pedido cai direto no sistema.</p>
-        <div class="price-note">Planos de <strong>R$ 149 a R$ 249/mês</strong> (só sistema), com opção de implantação acompanhada.</div>
-        <a class="demo-link" href="https://foxtailcons.github.io/Landings/" target="_blank" rel="noopener noreferrer">
-          Abrir demonstração
+        <p>Comandas digitais, mesas com QR Code, painel de cozinha em tempo real, módulo de entregador e fechamento de caixa. O cliente pede pelo link do cardápio e paga via PIX.</p>
+        <div class="tag-row" style="margin-top:auto;">
+          <span class="tag neutral">Comandas</span><span class="tag neutral">Cozinha</span><span class="tag neutral">PIX</span><span class="tag neutral">Entregas</span>
+        </div>
+        <div class="demo-actions">
+        <a class="demo-link" href="https://landing-food.onrender.com/" target="_blank" rel="noopener noreferrer">
+          Ver página comercial
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
         </a>
-        <a class="wa-link" data-wa="Olá! Testei a demonstração do PDV Restaurante · Cardápio Digital com PIX e quero uma proposta para o meu negócio.">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 9.5 9.5 0 0 1-3.8-.8L3 21l1.8-5.7a8.38 8.38 0 0 1-.8-3.8A8.5 8.5 0 0 1 12.5 3a8.38 8.38 0 0 1 8.5 8.5z"/></svg>
-          Pedir proposta
-        </a>
+          <a class="btn-demo" href="https://restaurante-pdv.onrender.com/" target="_blank" rel="noopener noreferrer">
+            Abrir demonstração
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          </a>
+          <a class="wa-link" data-wa="Olá! Testei o PDV Restaurante · Cardápio Digital com PIX e quero uma proposta para o meu restaurante, pizzaria ou lanchonete.">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 9.5 9.5 0 0 1-3.8-.8L3 21l1.8-5.7a8.38 8.38 0 0 1-.8-3.8A8.5 8.5 0 0 1 12.5 3a8.38 8.38 0 0 1 8.5 8.5z"/></svg>
+            Falar sobre este sistema
+          </a>
+        </div>
       </div>
-
       <div class="card animate delay-2">
         <div class="tag-row">
-          <span class="tag">Demo online</span>
-          <span class="tag neutral">Gráficas e papelarias</span>
+          <span class="pill pill-open">Demo aberta</span>
+          <span class="tag neutral">Gráficas</span><span class="tag neutral">Papelarias</span><span class="tag neutral">Impressão</span>
         </div>
         <div class="card-icon">🖨️</div>
         <h3>PDV Gráfica Rápida · Preço por m²</h3>
-        <p>Calculadora de preço por dimensão (m²), orçamentos com status de aprovação, kanban de produção (Arte → Impressão → Acabamento → Entregue), controle de fiado por cliente e financeiro completo.</p>
-        <div class="price-note">Planos de <strong>R$ 197 a R$ 297/mês</strong> (só sistema), com calculadora configurada no plano acompanhado.</div>
-        <a class="demo-link" href="https://pdv-grafica.onrender.com/" target="_blank" rel="noopener noreferrer">
-          Abrir demonstração
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
-        </a>
-        <a class="wa-link" data-wa="Olá! Testei a demonstração do PDV Gráfica Rápida · Preço por m² e quero uma proposta para a minha gráfica/papelaria.">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 9.5 9.5 0 0 1-3.8-.8L3 21l1.8-5.7a8.38 8.38 0 0 1-.8-3.8A8.5 8.5 0 0 1 12.5 3a8.38 8.38 0 0 1 8.5 8.5z"/></svg>
-          Pedir proposta
-        </a>
+        <p>Calculadora de banner, adesivo e fachada por dimensão, orçamentos com aprovação, produção em kanban, controle de fiado por cliente e caixa com relatórios.</p>
+        <div class="tag-row" style="margin-top:auto;">
+          <span class="tag neutral">Calculadora m²</span><span class="tag neutral">Kanban</span><span class="tag neutral">Fiado</span><span class="tag neutral">Financeiro</span>
+        </div>
+        <div class="demo-actions">
+          <a class="btn-demo" href="https://pdv-grafica.onrender.com/" target="_blank" rel="noopener noreferrer">
+            Abrir demonstração
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          </a>
+          <a class="wa-link" data-wa="Olá! Testei o PDV Gráfica Rápida e quero uma proposta para a minha gráfica, papelaria ou serviço de impressão.">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 9.5 9.5 0 0 1-3.8-.8L3 21l1.8-5.7a8.38 8.38 0 0 1-.8-3.8A8.5 8.5 0 0 1 12.5 3a8.38 8.38 0 0 1 8.5 8.5z"/></svg>
+            Falar sobre este sistema
+          </a>
+        </div>
       </div>
-
       <div class="card animate delay-3">
         <div class="tag-row">
-          <span class="tag">Prévia online</span>
-          <span class="tag neutral">Construtoras</span>
-          <span class="tag neutral">PWA · assistente de IA</span>
+          <span class="pill pill-open">Demo aberta</span>
+          <span class="tag neutral">Barbearias</span><span class="tag neutral">Salões</span><span class="tag neutral">Pet shops</span><span class="tag neutral">Massagem</span>
+        </div>
+        <div class="card-icon">📅</div>
+        <h3>Agenda para Prestadores de Serviço</h3>
+        <p>Agendamento público em 4 passos: profissional, serviço com preço e duração, data e horário, e confirmação com nome e telefone. A área do profissional continua com acesso próprio.</p>
+        <div class="tag-row" style="margin-top:auto;">
+          <span class="tag neutral">Agendamento online</span><span class="tag neutral">Lembretes</span><span class="tag neutral">Multi-ramo</span>
+        </div>
+        <div class="demo-actions">
+          <a class="btn-demo" href="https://sistemaagendamentos.onrender.com/agendar" target="_blank" rel="noopener noreferrer">
+            Agendar na demo
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          </a>
+          <a class="wa-link" data-wa="Olá! Testei a Agenda para Prestadores e quero configurar o sistema para o meu tipo de negócio (salão, barbearia, pet shop, oficina ou massagem).">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 9.5 9.5 0 0 1-3.8-.8L3 21l1.8-5.7a8.38 8.38 0 0 1-.8-3.8A8.5 8.5 0 0 1 12.5 3a8.38 8.38 0 0 1 8.5 8.5z"/></svg>
+            Falar sobre este sistema
+          </a>
+        </div>
+      </div>
+      <div class="card animate delay-2">
+        <div class="tag-row">
+          <span class="pill pill-open">Demo aberta</span>
+          <span class="tag neutral">Atendimento</span><span class="tag neutral">Suporte interno</span>
+        </div>
+        <div class="card-icon">💬</div>
+        <h3>Chat Web com Salas Privadas</h3>
+        <p>Chat em tempo real com salas privadas, troca de idioma português/inglês e temas visuais prontos. Estrutura para atendimento ao cliente, suporte da equipe ou comunidade da marca.</p>
+        <div class="tag-row" style="margin-top:auto;">
+          <span class="tag neutral">React · Node.js</span><span class="tag neutral">Socket.IO</span><span class="tag neutral">PT/EN</span><span class="tag neutral">Temas</span>
+        </div>
+        <div class="demo-actions">
+          <a class="btn-demo" href="https://webchat-mongo-socket-io-nodejs-reactjs.onrender.com/" target="_blank" rel="noopener noreferrer">
+            Abrir demonstração
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          </a>
+          <a class="wa-link" data-wa="Olá! Testei o Chat Web com salas privadas e quero adaptar essa estrutura para o atendimento da minha marca ou equipe.">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 9.5 9.5 0 0 1-3.8-.8L3 21l1.8-5.7a8.38 8.38 0 0 1-.8-3.8A8.5 8.5 0 0 1 12.5 3a8.38 8.38 0 0 1 8.5 8.5z"/></svg>
+            Falar sobre este sistema
+          </a>
+        </div>
+      </div>
+      <div class="card animate delay-3">
+        <div class="tag-row">
+          <span class="pill pill-open">Demo aberta</span>
+          <span class="tag neutral">Ferramenta web</span><span class="tag neutral">Sem cadastro</span>
+        </div>
+        <div class="card-icon">📋</div>
+        <h3>FormConstructor · Editor Visual de Formulários</h3>
+        <p>Editor com arrastar e soltar: seis tipos de campo, modal de configuração, prévia ao vivo e exportação/importação de modelo em JSON. Funciona no navegador, sem instalação.</p>
+        <div class="tag-row" style="margin-top:auto;">
+          <span class="tag neutral">Drag-and-drop</span><span class="tag neutral">Modelo JSON</span><span class="tag neutral">Prévia ao vivo</span>
+        </div>
+        <div class="demo-actions">
+          <a class="btn-demo" href="https://formcreatorwill.netlify.app/" target="_blank" rel="noopener noreferrer">
+            Abrir demonstração
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          </a>
+          <a class="wa-link" data-wa="Olá! Testei o FormConstructor e quero um formulário ou pesquisa personalizada para a minha marca.">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 9.5 9.5 0 0 1-3.8-.8L3 21l1.8-5.7a8.38 8.38 0 0 1-.8-3.8A8.5 8.5 0 0 1 12.5 3a8.38 8.38 0 0 1 8.5 8.5z"/></svg>
+            Falar sobre este sistema
+          </a>
+        </div>
+      </div>
+      <div class="card animate delay-1">
+        <div class="tag-row">
+          <span class="pill pill-free">Ferramenta gratuita</span>
+          <span class="tag neutral">Encurtador</span><span class="tag neutral">QR Code</span>
+        </div>
+        <div class="card-icon">🧰</div>
+        <h3>Encurtador de Links e QR Code</h3>
+        <p>Encurte links com contagem de cliques, gere QR Codes estáticos permanentes e baixe instaladores Windows e Android. Uso direto no navegador, sem cadastro.</p>
+        <div class="tag-row" style="margin-top:auto;">
+          <span class="tag neutral">Contador de cliques</span><span class="tag neutral">QR Code</span><span class="tag neutral">Instaladores</span>
+        </div>
+        <div class="demo-actions">
+          <a class="btn-demo" href="https://baixador-mp3-frontend.onrender.com/" target="_blank" rel="noopener noreferrer">
+            Usar ferramenta
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          </a>
+          <a class="wa-link" data-wa="Olá! Gostei do encurtador e QR Code e quero algo parecido com a identidade da minha marca.">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 9.5 9.5 0 0 1-3.8-.8L3 21l1.8-5.7a8.38 8.38 0 0 1-.8-3.8A8.5 8.5 0 0 1 12.5 3a8.38 8.38 0 0 1 8.5 8.5z"/></svg>
+            Falar sobre este sistema
+          </a>
+        </div>
+      </div>
+      <div class="card animate delay-2">
+        <div class="tag-row">
+          <span class="pill pill-prep">Em preparação</span>
+          <span class="tag neutral">Construtoras</span><span class="tag neutral">Obras</span>
         </div>
         <div class="card-icon">🏗️</div>
-        <h3>ConstruERP · ERP com assistente de IA</h33>
-        <p>Obras, contratos e licitações, financeiro por obra, suprimentos, RH e empreiteiros. O assistente de IA gera o briefing do dia, responde consultas e lança comprovantes — sempre com confirmação humana.</p>
-        <div class="price-note">Valor <strong>sob consulta</strong>, conforme porte e módulos contratados. A versão web está em preparação com demonstração aberta.</div>
+        <h3>ConstruERP · ERP com Assistente de IA</h3>
+        <p>Obras, contratos e licitações, financeiro por obra, suprimentos, RH e assistente de IA que gera briefing e lança comprovantes com confirmação humana. Demonstração sendo preparada.</p>
+        <div class="tag-row" style="margin-top:auto;">
+          <span class="tag neutral">Gestão de obras</span><span class="tag neutral">Financeiro por obra</span><span class="tag neutral">PWA · IA</span>
+        </div>
+        <div class="demo-actions">
         <a class="demo-link" href="https://foxtailcons.github.io/Landings/Constru/" target="_blank" rel="noopener noreferrer">
           Ver prévia da interface
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
         </a>
-        <a class="wa-link" data-wa="Olá! Vi o ConstruERP · ERP com assistente de IA e quero uma proposta para a minha construtora, conforme os módulos que preciso.">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 9.5 9.5 0 0 1-3.8-.8L3 21l1.8-5.7a8.38 8.38 0 0 1-.8-3.8A8.5 8.5 0 0 1 12.5 3a8.38 8.38 0 0 1 8.5 8.5z"/></svg>
-          Pedir proposta
-        </a>
+          <a class="btn-demo" href="https://erp-construtora-1.onrender.com/login" target="_blank" rel="noopener noreferrer">
+            Acompanhar preparação
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          </a>
+          <a class="wa-link" data-wa="Olá! Quero acompanhar a demo do ConstruERP e receber uma proposta para a minha construtora.">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 9.5 9.5 0 0 1-3.8-.8L3 21l1.8-5.7a8.38 8.38 0 0 1-.8-3.8A8.5 8.5 0 0 1 12.5 3a8.38 8.38 0 0 1 8.5 8.5z"/></svg>
+            Falar sobre este sistema
+          </a>
+        </div>
       </div>
+    </div>
 
-      <div class="card animate delay-1">
-        <div class="tag-row">
-          <span class="tag">Demo aberta</span>
-          <span class="tag neutral">Prestadores de serviço</span>
-        </div>
-        <div class="tag-row">
-          <span class="tag neutral">Manicure</span>
-          <span class="tag neutral">Salão de beleza</span>
-          <span class="tag neutral">Pet shop</span>
-          <span class="tag neutral">Autos</span>
-          <span class="tag neutral">Massagem</span>
-        </div>
-        <div class="card-icon">📅</div>
-        <h3>Agenda para Prestadores</h3>
-        <p>Agendamento público em 4 passos: escolha do profissional, serviço com preço e duração, data e horário, e confirmação com nome e telefone. O visual muda conforme o ramo; a área do profissional continua com acesso próprio.</p>
-        <div class="price-note">Demo <strong>sem cadastro para o cliente</strong>; configuração por tipo de negócio: <strong>sob consulta</strong>.</div>
-        <a class="demo-link" href="https://sistemaagendamentos.onrender.com/" target="_blank" rel="noopener noreferrer">
-          Abrir demonstração
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
-        </a>
-        <a class="wa-link" data-wa="Olá! Testei a Agenda para Prestadores e quero configurar o sistema para o meu tipo de negócio (salão, pet shop, oficina ou serviço de beleza).">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 9.5 9.5 0 0 1-3.8-.8L3 21l1.8-5.7a8.38 8.38 0 0 1-.8-3.8A8.5 8.5 0 0 1 12.5 3a8.38 8.38 0 0 1 8.5 8.5z"/></svg>
-          Pedir proposta
-        </a>
-      </div>
-
-      <div class="card animate delay-2">
-        <div class="tag-row">
-          <span class="tag">Base técnica</span>
-          <span class="tag neutral">Chat e atendimento</span>
-        </div>
-        <div class="card-icon">💬</div>
-        <h3>Chat Web com Salas Privadas</h3>
-        <p>Chat em tempo real com conta de usuário, senha e salas privadas. Estrutura pronta para ser adaptada ao atendimento de clientes, equipe interna ou comunidade da sua marca.</p>
-        <div class="price-note">Adaptação e implantação: <strong>sob consulta</strong>.</div>
-        <a class="demo-link" href="https://webchat-mongo-socket-io-nodejs-reactjs.onrender.com/" target="_blank" rel="noopener noreferrer">
-          Abrir demonstração
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
-        </a>
-        <a class="wa-link" data-wa="Olá! Testei o Chat Web com Salas Privadas e quero adaptar essa estrutura para o atendimento da minha marca/equipe.">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 9.5 9.5 0 0 1-3.8-.8L3 21l1.8-5.7a8.38 8.38 0 0 1-.8-3.8A8.5 8.5 0 0 1 12.5 3a8.38 8.38 0 0 1 8.5 8.5z"/></svg>
-          Pedir adaptação
-        </a>
-      </div>
-
-      <div class="card animate delay-3">
-        <div class="tag-row">
-          <span class="tag">Serviço sob medida</span>
-          <span class="tag neutral">Gestão</span>
-        </div>
-        <div class="card-icon">📊</div>
-        <h3>Dashboard e Consultoria Administrativa</h3>
-        <p>Painel com os principais indicadores do negócio e apoio especializado para organizar processos, enxugar gargalos administrativos e preparar a empresa para crescer com dados, no papel e no sistema.</p>
-        <div class="price-note">Proposta elaborada após diagnóstico do seu processo atual.</div>
-        <a class="demo-link" href="#contato">
-          Pedir diagnóstico
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a class="wa-link" data-wa="Olá! Quero o diagnóstico de gestão do meu negócio (Dashboard e Consultoria Administrativa).">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 9.5 9.5 0 0 1-3.8-.8L3 21l1.8-5.7a8.38 8.38 0 0 1-.8-3.8A8.5 8.5 0 0 1 12.5 3a8.38 8.38 0 0 1 8.5 8.5z"/></svg>
-          Chamar no WhatsApp
-        </a>
-      </div>
+    <div class="chips animate delay-3">
+      <span class="chips-label">Acesso direto às demos:</span>
+      <a class="chip" href="https://restaurante-pdv.onrender.com/" target="_blank" rel="noopener noreferrer">PDV Restaurante</a>
+      <a class="chip" href="https://landing-food.onrender.com/" target="_blank" rel="noopener noreferrer">Site do PDV Restaurante</a>
+      <a class="chip" href="https://pdv-grafica.onrender.com/" target="_blank" rel="noopener noreferrer">PDV Gráfica</a>
+      <a class="chip" href="https://sistemaagendamentos.onrender.com/agendar" target="_blank" rel="noopener noreferrer">Agenda de atendimentos</a>
+      <a class="chip" href="https://webchat-mongo-socket-io-nodejs-reactjs.onrender.com/" target="_blank" rel="noopener noreferrer">Chat Web</a>
+      <a class="chip" href="https://formcreatorwill.netlify.app/" target="_blank" rel="noopener noreferrer">FormConstructor</a>
+      <a class="chip" href="https://baixador-mp3-frontend.onrender.com/" target="_blank" rel="noopener noreferrer">Encurtador + QR Code</a>
+      <a class="chip" href="https://foxtailcons.github.io/Landings/Constru/" target="_blank" rel="noopener noreferrer">Prévia ConstruERP</a>
     </div>
   </section>
 
   <!-- Projetos publicados / portfólio -->
   <section class="section" id="projetos" style="padding-top:0;">
     <div class="section-header">
-      <h2 class="animate">Projetos publicados e ferramentas gratuitas</h2>
-      <p class="animate delay-1">Projetos que já estão no ar e podem ser testados no navegador. Os sistemas prontos da consultoria entram nesta lista à medida que são publicados.</p>
+      <h2 class="animate">Soluções sob medida e ferramentas em desenvolvimento</h2>
+      <p class="animate delay-1">Além das demonstrações da galeria, a consultoria desenvolve sites, painéis e ferramentas técnicas configuradas para o processo da sua empresa.</p>
     </div>
 
     <div class="grid-demo">
-      <div class="card animate delay-1">
-        <div class="tag-row">
-          <span class="tag">Ferramenta gratuita</span>
-          <span class="tag neutral">Demo aberta · sem cadastro</span>
-        </div>
-        <div class="card-icon">🧰</div>
-        <h3>Baixador MP3 · Encurtador e QR Code</h3>
-        <p>Ferramenta web para encurtar links com contagem de cliques e gerar QR Codes estáticos permanentes, além de instaladores para Windows e Android. Tudo roda no navegador, sem login e sem cadastro.</p>
-        <div class="tag-row" style="margin-top:auto;">
-          <span class="tag neutral">Web app</span>
-          <span class="tag neutral">Encurtador de links</span>
-          <span class="tag neutral">QR Code estático</span>
-          <span class="tag neutral">Windows · Android</span>
-        </div>
-        <a class="demo-link" href="https://baixador-mp3-frontend.onrender.com/" target="_blank" rel="noopener noreferrer">
-          Abrir projeto
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
-        </a>
-        <a class="wa-link" data-wa="Olá! Gostei da ferramenta Baixador MP3 (encurtador e QR Code) e quero algo parecido para a minha marca ou empresa.">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 9.5 9.5 0 0 1-3.8-.8L3 21l1.8-5.7a8.38 8.38 0 0 1-.8-3.8A8.5 8.5 0 0 1 12.5 3a8.38 8.38 0 0 1 8.5 8.5z"/></svg>
-          Quero algo assim para o meu negócio
-        </a>
-      </div>
+
+
 
       <div class="card animate delay-2">
         <div class="tag-row">
@@ -838,14 +920,7 @@
       </div>
     </div>
 
-    <div class="chips animate delay-3">
-      <span class="chips-label">Demonstrações abertas:</span>
-      <a class="chip" href="https://foxtailcons.github.io/Landings/" target="_blank" rel="noopener noreferrer">PDV Restaurante</a>
-      <a class="chip" href="https://pdv-grafica.onrender.com/" target="_blank" rel="noopener noreferrer">PDV Gráfica</a>
-      <a class="chip" href="https://foxtailcons.github.io/Landings/Constru/" target="_blank" rel="noopener noreferrer">ConstruERP</a>
-      <a class="chip" href="https://sistemaagendamentos.onrender.com/" target="_blank" rel="noopener noreferrer">Agenda</a>
-      <a class="chip" href="https://webchat-mongo-socket-io-nodejs-reactjs.onrender.com/" target="_blank" rel="noopener noreferrer">Chat Web</a>
-    </div>
+
   </section>
 
   <!-- Como funciona -->
