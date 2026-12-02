@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="282 82 236 236" width="800" height="520">
+  <defs>
+    <radialGradient id="globeGrad" cx="42%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#5698E8"/>
+      <stop offset="50%" stop-color="#22559C"/>
+      <stop offset="100%" stop-color="#0E254D"/>
+    </radialGradient>
+    <linearGradient id="tailFlame" x1="15%" y1="90%" x2="75%" y2="5%">
+      <stop offset="0%" stop-color="#A81327"/>
+      <stop offset="45%" stop-color="#F2541B"/>
+      <stop offset="85%" stop-color="#FFA927"/>
+      <stop offset="100%" stop-color="#FFD65A"/>
+    </linearGradient>
+    <linearGradient id="foxHeadGrad" x1="10%" y1="10%" x2="90%" y2="95%">
+      <stop offset="0%" stop-color="#FFC645"/>
+      <stop offset="40%" stop-color="#F7681C"/>
+      <stop offset="100%" stop-color="#B8162C"/>
+    </linearGradient>
+    <linearGradient id="foxCheek" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE07D"/>
+      <stop offset="100%" stop-color="#F97316"/>
+    </linearGradient>
+    <clipPath id="globeClip">
+      <circle cx="400" cy="182" r="78"/>
+    </clipPath>
+  </defs>
+
+  <!-- Globe -->
+  <circle cx="400" cy="182" r="78" fill="url(#globeGrad)"/>
+  <g clip-path="url(#globeClip)" stroke="#7BB4F7" stroke-width="4.5" fill="none" opacity="0.6">
+    <ellipse cx="400" cy="182" rx="38" ry="78"/>
+    <line x1="400" y1="104" x2="400" y2="260"/>
+    <line x1="322" y1="182" x2="478" y2="182"/>
+    <path d="M 330 142 Q 400 158 470 142"/>
+    <path d="M 330 222 Q 400 206 470 222"/>
+  </g>
+
+  <!-- Sweeping Fox Tail (Left & Bottom) -->
+  <path d="M 396 86 C 328 102, 286 162, 300 228 C 312 280, 362 312, 422 306 C 472 301, 504 266, 510 218 C 488 256, 446 278, 398 270 C 352 262, 328 222, 338 178 C 345 148, 368 130, 390 124 C 375 116, 380 98, 396 86 Z" fill="url(#tailFlame)"/>
+
+  <!-- Secondary Tail Flame Tufts -->
+  <path d="M 308 152 C 284 176, 282 220, 306 256 C 296 228, 302 196, 322 176 Z" fill="#FFAE2B"/>
+  <path d="M 326 268 C 356 302, 408 314, 454 298 C 414 300, 370 288, 344 260 Z" fill="#8F0E22" opacity="0.75"/>
+
+  <!-- Fox Head & Wrapping Body -->
+  <path d="M 458 106 L 466 138 C 494 156, 512 192, 502 234 C 492 274, 454 302, 408 304 C 448 290, 472 258, 466 224 C 460 196, 436 184, 406 184 C 412 172, 428 162, 438 152 L 436 118 L 450 134 Z" fill="url(#foxHeadGrad)"/>
+
+  <!-- Fox Cheek & Snout Highlight -->
+  <path d="M 406 184 C 425 183, 446 174, 456 158 C 466 172, 466 190, 450 202 C 436 210, 416 198, 406 184 Z" fill="url(#foxCheek)"/>
+
+  <!-- Fox Ear Inner Accent -->
+  <path d="M 456 116 L 461 136 L 450 134 Z" fill="#FFE07D"/>
+
+  <!-- Typography -->
+  </svg>

@@ -5,6 +5,42 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Fox Tail Consultoria | Sistemas, Automação e Reforma Tributária</title>
   <meta name="description" content="PDV para restaurante e gráfica, ERP de construção, agenda de atendimentos, chat web, automação de dados e ferramentas de Reforma Tributária para contadores. Demonstração online e implantação acompanhada.">
+  <meta name="theme-color" content="#f97316">
+
+  <!-- Open Graph / compartilhamento -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fox Tail Consultoria">
+  <meta property="og:title" content="Fox Tail Consultoria | Sistemas, Automação e Reforma Tributária">
+  <meta property="og:description" content="Sistemas web com demonstração ao vivo, automação, dados e ferramentas de Reforma Tributária para empresas e escritórios contábeis.">
+  <meta property="og:url" content="https://minhalanding.onrender.com/">
+  <meta property="og:image" content="https://minhalanding.onrender.com/assets/logo-transparente.png">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fox Tail Consultoria | Sistemas e Automação">
+  <meta name="twitter:description" content="Demonstrações online 100% web, sem instalação, com implantação acompanhada.">
+  <meta name="twitter:image" content="https://minhalanding.onrender.com/assets/logo-transparente.png">
+
+  <!-- Dados estruturados -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Fox Tail Consultoria",
+    "url": "https://minhalanding.onrender.com/",
+    "email": "fox.tail.cons@gmail.com",
+    "telephone": "+5519982340763",
+    "areaServed": "BR",
+    "description": "Sistemas web (PDV, ERP, agenda, chat), automação de dados, OCR, SEO e ferramentas de Reforma Tributária para empresas e escritórios contábeis.",
+    "address": { "@type": "PostalAddress", "addressCountry": "BR" },
+    "makesOffer": [
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "PDV para restaurante e gráfica" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "ERP para construtoras" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Agendamento para prestadores de serviço" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Automação, dados e IA" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Ferramentas de Reforma Tributária" } }
+    ]
+  }
+  </script>
   <!--
     Verificação OpenAI Business Profile:
     Tipo: TXT
@@ -16,7 +52,7 @@
     Este registro deve ser criado no provedor de DNS do domínio.
     Apenas inserir instruções no HTML não altera o DNS nem conclui a verificação.
   -->
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f97316'/%3E%3Ctext x='32' y='42' font-family='Arial, sans-serif' font-size='30' font-weight='800' fill='white' text-anchor='middle'%3EFT%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -432,12 +468,114 @@
 
     .whatsapp-float svg { width: 32px; height: 32px; fill: white; }
 
+    /* ===== Brand mark / menu mobile ===== */
+    .logo-mark { width: 34px; height: 34px; object-fit: contain; }
+
+    .menu-toggle {
+      display: none;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      width: 42px;
+      height: 42px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+    .menu-toggle svg { width: 22px; height: 22px; }
+
+    /* ===== Banner de demo aberta ===== */
+    .demo-note {
+      max-width: 1200px;
+      margin: -14px auto 28px;
+      background: var(--accent-soft);
+      color: #9a3412;
+      border: 1px solid #fed7aa;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      text-align: center;
+    }
+
+    /* ===== Link de WhatsApp nos cards ===== */
+    .wa-link {
+      margin-top: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #16a34a;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+    }
+    .wa-link:hover { color: #15803d; text-decoration: underline; }
+    .wa-link svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+    /* ===== Chips das demos ===== */
+    .chips {
+      max-width: 1200px;
+      margin: 32px auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      align-items: center;
+    }
+    .chips .chips-label { color: var(--gray); font-size: 0.9rem; font-weight: 600; }
+    .chip {
+      background: white;
+      border: 1px solid var(--line);
+      color: var(--gray);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 30px;
+      transition: all 0.2s ease;
+    }
+    .chip:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ===== Footer ampliado ===== */
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+    }
+    .footer-brand { display: flex; align-items: center; gap: 10px; color: white; font-weight: 700; font-size: 1.05rem; }
+    .footer-brand img { width: 30px; height: 30px; object-fit: contain; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 10px 22px; justify-content: center; }
+    .footer-links a { color: #cbd5e1; text-decoration: none; font-size: 0.9rem; }
+    .footer-links a:hover { color: white; }
+    .footer-contact { color: #e2e8f0; font-size: 0.92rem; }
+    .footer-legal { font-size: 0.8rem; color: #64748b; max-width: 660px; text-align: center; line-height: 1.5; }
+
     /* ===== Responsive ===== */
     @media (max-width: 960px) {
       .grid-demo, .grid-contadores, .grid-auto { grid-template-columns: repeat(2, 1fr); }
       .stats { grid-template-columns: repeat(2, 1fr); }
       .steps { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
+      .menu-toggle { display: flex; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: white;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        padding: 12px 24px 18px;
+        border-bottom: 1px solid var(--line);
+        box-shadow: 0 18px 30px rgba(0,0,0,0.08);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 10px 4px; font-size: 1rem; }
     }
 
     @media (max-width: 600px) {
@@ -458,16 +596,20 @@
   <!-- Header -->
   <header>
     <div class="header-inner">
-      <a href="#" class="logo">
-        <div class="logo-icon">FT</div>
+      <a href="#" class="logo" aria-label="Fox Tail Consultoria, início">
+        <img class="logo-mark" src="assets/logo-mark.svg" alt="Símbolo da Fox Tail Consultoria">
         Fox Tail Consultoria
       </a>
-      <nav class="nav-links">
+      <nav class="nav-links" id="navLinks">
         <a href="#sistemas">Sistemas</a>
+        <a href="#projetos">Projetos</a>
         <a href="#contadores">Contadores</a>
         <a href="#automacao">Automação e IA</a>
         <a href="#como-funciona">Como funciona</a>
       </nav>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
       <a href="#contato" class="nav-cta">Falar conosco</a>
     </div>
   </header>
@@ -498,6 +640,8 @@
       <p class="animate delay-1">Clique em cada demonstração para testar o sistema no navegador. Depois é só pedir a proposta com a sua configuração.</p>
     </div>
 
+    <p class="demo-note">Demonstrações abertas, sem login ou cadastro: os dados são fictícios e servem apenas para você avaliar o sistema antes de contratar.</p>
+
     <div class="grid-demo">
       <div class="card animate delay-1">
         <div class="tag-row">
@@ -511,6 +655,10 @@
         <a class="demo-link" href="https://foxtailcons.github.io/Landings/" target="_blank" rel="noopener noreferrer">
           Abrir demonstração
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </a>
+        <a class="wa-link" data-wa="Olá! Testei a demonstração do PDV Restaurante · Cardápio Digital com PIX e quero uma proposta para o meu negócio.">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 9.5 9.5 0 0 1-3.8-.8L3 21l1.8-5.7a8.38 8.38 0 0 1-.8-3.8A8.5 8.5 0 0 1 12.5 3a8.38 8.38 0 0 1 8.5 8.5z"/></svg>
+          Pedir proposta
         </a>
       </div>
 
@@ -527,6 +675,10 @@
           Abrir demonstração
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
         </a>
+        <a class="wa-link" data-wa="Olá! Testei a demonstração do PDV Gráfica Rápida · Preço por m² e quero uma proposta para a minha gráfica/papelaria.">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 9.5 9.5 0 0 1-3.8-.8L3 21l1.8-5.7a8.38 8.38 0 0 1-.8-3.8A8.5 8.5 0 0 1 12.5 3a8.38 8.38 0 0 1 8.5 8.5z"/></svg>
+          Pedir proposta
+        </a>
       </div>
 
       <div class="card animate delay-3">
@@ -541,6 +693,10 @@
         <a class="demo-link" href="https://foxtailcons.github.io/Landings/Constru/" target="_blank" rel="noopener noreferrer">
           Abrir demonstração
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </a>
+        <a class="wa-link" data-wa="Olá! Vi o ConstruERP · ERP com assistente de IA e quero uma proposta para a minha construtora, conforme os módulos que preciso.">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 9.5 9.5 0 0 1-3.8-.8L3 21l1.8-5.7a8.38 8.38 0 0 1-.8-3.8A8.5 8.5 0 0 1 12.5 3a8.38 8.38 0 0 1 8.5 8.5z"/></svg>
+          Pedir proposta
         </a>
       </div>
 
@@ -557,6 +713,10 @@
           Abrir demonstração
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
         </a>
+        <a class="wa-link" data-wa="Olá! Testei a Agenda para Prestadores e quero configurar o sistema para o meu tipo de negócio (salão, pet shop, oficina ou serviço de beleza).">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 9.5 9.5 0 0 1-3.8-.8L3 21l1.8-5.7a8.38 8.38 0 0 1-.8-3.8A8.5 8.5 0 0 1 12.5 3a8.38 8.38 0 0 1 8.5 8.5z"/></svg>
+          Pedir proposta
+        </a>
       </div>
 
       <div class="card animate delay-2">
@@ -571,6 +731,10 @@
         <a class="demo-link" href="https://webchat-mongo-socket-io-nodejs-reactjs.onrender.com/" target="_blank" rel="noopener noreferrer">
           Abrir demonstração
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </a>
+        <a class="wa-link" data-wa="Olá! Testei o Chat Web com Salas Privadas e quero adaptar essa estrutura para o atendimento da minha marca/equipe.">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 9.5 9.5 0 0 1-3.8-.8L3 21l1.8-5.7a8.38 8.38 0 0 1-.8-3.8A8.5 8.5 0 0 1 12.5 3a8.38 8.38 0 0 1 8.5 8.5z"/></svg>
+          Pedir adaptação
         </a>
       </div>
 
@@ -587,7 +751,92 @@
           Pedir diagnóstico
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
+        <a class="wa-link" data-wa="Olá! Quero o diagnóstico de gestão do meu negócio (Dashboard e Consultoria Administrativa).">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 9.5 9.5 0 0 1-3.8-.8L3 21l1.8-5.7a8.38 8.38 0 0 1-.8-3.8A8.5 8.5 0 0 1 12.5 3a8.38 8.38 0 0 1 8.5 8.5z"/></svg>
+          Chamar no WhatsApp
+        </a>
       </div>
+    </div>
+  </section>
+
+  <!-- Projetos publicados / portfólio -->
+  <section class="section" id="projetos" style="padding-top:0;">
+    <div class="section-header">
+      <h2 class="animate">Projetos publicados e ferramentas gratuitas</h2>
+      <p class="animate delay-1">Projetos que já estão no ar e podem ser testados no navegador. Os sistemas prontos da consultoria entram nesta lista à medida que são publicados.</p>
+    </div>
+
+    <div class="grid-demo">
+      <div class="card animate delay-1">
+        <div class="tag-row">
+          <span class="tag">Ferramenta gratuita</span>
+          <span class="tag neutral">Demo aberta · sem cadastro</span>
+        </div>
+        <div class="card-icon">🧰</div>
+        <h3>Baixador MP3 · Encurtador e QR Code</h3>
+        <p>Ferramenta web para encurtar links com contagem de cliques e gerar QR Codes estáticos permanentes, além de instaladores para Windows e Android. Tudo roda no navegador, sem login e sem cadastro.</p>
+        <div class="tag-row" style="margin-top:auto;">
+          <span class="tag neutral">Web app</span>
+          <span class="tag neutral">Encurtador de links</span>
+          <span class="tag neutral">QR Code estático</span>
+          <span class="tag neutral">Windows · Android</span>
+        </div>
+        <a class="demo-link" href="https://baixador-mp3-frontend.onrender.com/" target="_blank" rel="noopener noreferrer">
+          Abrir projeto
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </a>
+        <a class="wa-link" data-wa="Olá! Gostei da ferramenta Baixador MP3 (encurtador e QR Code) e quero algo parecido para a minha marca ou empresa.">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 9.5 9.5 0 0 1-3.8-.8L3 21l1.8-5.7a8.38 8.38 0 0 1-.8-3.8A8.5 8.5 0 0 1 12.5 3a8.38 8.38 0 0 1 8.5 8.5z"/></svg>
+          Quero algo assim para o meu negócio
+        </a>
+      </div>
+
+      <div class="card animate delay-2">
+        <div class="tag-row">
+          <span class="tag">Sob medida</span>
+          <span class="tag neutral">Desenvolvimento web</span>
+        </div>
+        <div class="card-icon">🖥️</div>
+        <h3>Sites e sistemas sob medida</h3>
+        <p>Landing pages, painéis e sistemas web integrados aos processos da sua empresa. A partir da demonstração, montamos a configuração com os seus dados e acompanhamos a implantação.</p>
+        <div class="tag-row" style="margin-top:auto;">
+          <span class="tag neutral">Landing pages</span>
+          <span class="tag neutral">Dashboards</span>
+          <span class="tag neutral">Integrações</span>
+        </div>
+        <a class="wa-link" data-wa="Olá! Quero um site ou sistema sob medida para o meu negócio. Pode me enviar as opções e o formato de proposta?" style="margin-top:18px; border-top:1px solid #f1f5f9; padding-top:16px; width:100%;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 9.5 9.5 0 0 1-3.8-.8L3 21l1.8-5.7a8.38 8.38 0 0 1-.8-3.8A8.5 8.5 0 0 1 12.5 3a8.38 8.38 0 0 1 8.5 8.5z"/></svg>
+          Solicitar orçamento
+        </a>
+      </div>
+
+      <div class="card animate delay-3">
+        <div class="tag-row">
+          <span class="tag">Em desenvolvimento</span>
+          <span class="tag neutral">Reforma Tributária</span>
+        </div>
+        <div class="card-icon">📈</div>
+        <h3>Ferramentas para contadores</h3>
+        <p>Simulador de impacto IBS/CBS, diagnóstico white-label, validador de notas, auditoria de créditos e precificação inteligente. Os acessos de demonstração são liberados por escritório interessado.</p>
+        <div class="tag-row" style="margin-top:auto;">
+          <span class="tag neutral">IBS / CBS</span>
+          <span class="tag neutral">White-label</span>
+          <span class="tag neutral">Contabilidade</span>
+        </div>
+        <a class="wa-link" data-wa="Olá! Sou do escritório contábil e quero conhecer as ferramentas de Reforma Tributária (simulador, validador e auditoria de créditos)." style="margin-top:18px; border-top:1px solid #f1f5f9; padding-top:16px; width:100%;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 9.5 9.5 0 0 1-3.8-.8L3 21l1.8-5.7a8.38 8.38 0 0 1-.8-3.8A8.5 8.5 0 0 1 12.5 3a8.38 8.38 0 0 1 8.5 8.5z"/></svg>
+          Pedir acesso de demonstração
+        </a>
+      </div>
+    </div>
+
+    <div class="chips animate delay-3">
+      <span class="chips-label">Demonstrações abertas:</span>
+      <a class="chip" href="https://foxtailcons.github.io/Landings/" target="_blank" rel="noopener noreferrer">PDV Restaurante</a>
+      <a class="chip" href="https://pdv-grafica.onrender.com/" target="_blank" rel="noopener noreferrer">PDV Gráfica</a>
+      <a class="chip" href="https://foxtailcons.github.io/Landings/Constru/" target="_blank" rel="noopener noreferrer">ConstruERP</a>
+      <a class="chip" href="https://sistemaagendamentos.onrender.com/" target="_blank" rel="noopener noreferrer">Agenda</a>
+      <a class="chip" href="https://webchat-mongo-socket-io-nodejs-reactjs.onrender.com/" target="_blank" rel="noopener noreferrer">Chat Web</a>
     </div>
   </section>
 
@@ -629,6 +878,10 @@
         <div class="card-icon">📈</div>
         <h3>Simulador de Impacto IBS/CBS</h3>
         <p>Mostre em segundos o impacto da reforma na margem, preço e fluxo de caixa do cliente. Ideal para reuniões de planejamento.</p>
+        <a class="wa-link" data-wa="Olá! Quero conhecer o Simulador de Impacto IBS/CBS para usar em reuniões com clientes do escritório.">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 9.5 9.5 0 0 1-3.8-.8L3 21l1.8-5.7a8.38 8.38 0 0 1-.8-3.8A8.5 8.5 0 0 1 12.5 3a8.38 8.38 0 0 1 8.5 8.5z"/></svg>
+          Conversar sobre esta solução
+        </a>
       </div>
 
       <div class="card animate delay-2">
@@ -636,6 +889,10 @@
         <div class="card-icon">📄</div>
         <h3>Diagnóstico White-label</h3>
         <p>Gere relatórios profissionais com a marca do seu escritório. Posicione-se como especialista e abra porta para consultoria.</p>
+        <a class="wa-link" data-wa="Olá! Quero o Diagnóstico White-label com a marca do meu escritório contábil.">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 9.5 9.5 0 0 1-3.8-.8L3 21l1.8-5.7a8.38 8.38 0 0 1-.8-3.8A8.5 8.5 0 0 1 12.5 3a8.38 8.38 0 0 1 8.5 8.5z"/></svg>
+          Conversar sobre esta solução
+        </a>
       </div>
 
       <div class="card animate delay-3">
@@ -643,6 +900,10 @@
         <div class="card-icon">✅</div>
         <h3>Motor de Cálculo + Validador</h3>
         <p>Valide notas com os novos campos de IBS e CBS e calcule o tributo devido com precisão, respeitando as regras de transição.</p>
+        <a class="wa-link" data-wa="Olá! Quero o Motor de Cálculo e Validador de notas com os novos campos de IBS e CBS.">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 9.5 9.5 0 0 1-3.8-.8L3 21l1.8-5.7a8.38 8.38 0 0 1-.8-3.8A8.5 8.5 0 0 1 12.5 3a8.38 8.38 0 0 1 8.5 8.5z"/></svg>
+          Conversar sobre esta solução
+        </a>
       </div>
 
       <div class="card animate delay-4">
@@ -650,6 +911,10 @@
         <div class="card-icon">🔍</div>
         <h3>Auditoria de Créditos</h3>
         <p>Identifique créditos aproveitáveis, riscos de glosa e inconsistências entre notas de entrada e saída.</p>
+        <a class="wa-link" data-wa="Olá! Quero a Auditoria de Créditos para identificar aproveitamentos e riscos de glosa no meu escritório.">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 9.5 9.5 0 0 1-3.8-.8L3 21l1.8-5.7a8.38 8.38 0 0 1-.8-3.8A8.5 8.5 0 0 1 12.5 3a8.38 8.38 0 0 1 8.5 8.5z"/></svg>
+          Conversar sobre esta solução
+        </a>
       </div>
 
       <div class="card animate delay-5">
@@ -657,6 +922,10 @@
         <div class="card-icon">💰</div>
         <h3>Precificação Inteligente</h3>
         <p>Calcule o preço ideal considerando quem toma crédito e quem não toma. Ajude o cliente a proteger a margem.</p>
+        <a class="wa-link" data-wa="Olá! Quero a Precificação Inteligente considerando aproveitamento de créditos de IBS/CBS.">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 9.5 9.5 0 0 1-3.8-.8L3 21l1.8-5.7a8.38 8.38 0 0 1-.8-3.8A8.5 8.5 0 0 1 12.5 3a8.38 8.38 0 0 1 8.5 8.5z"/></svg>
+          Conversar sobre esta solução
+        </a>
       </div>
 
       <div class="card animate delay-5">
@@ -664,6 +933,10 @@
         <div class="card-icon">💼</div>
         <h3>Consultoria Administrativa</h3>
         <p>Apoio especializado para organizar processos, melhorar a gestão e preparar a empresa ou escritório para crescer com estrutura.</p>
+        <a class="wa-link" data-wa="Olá! Quero apoio de Consultoria Administrativa para organizar os processos do meu escritório/empresa.">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 9.5 9.5 0 0 1-3.8-.8L3 21l1.8-5.7a8.38 8.38 0 0 1-.8-3.8A8.5 8.5 0 0 1 12.5 3a8.38 8.38 0 0 1 8.5 8.5z"/></svg>
+          Conversar sobre esta solução
+        </a>
       </div>
     </div>
   </section>
@@ -680,36 +953,60 @@
         <div class="card-icon">🔍</div>
         <h3>Otimização SEO do site</h3>
         <p>Ajustes técnicos, estrutura de páginas e orientação de conteúdo para o site ou landing page aparecer melhor nas buscas do Google.</p>
+        <a class="wa-link" data-wa="Olá! Quero o serviço de Otimização SEO do meu site ou landing page.">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 9.5 9.5 0 0 1-3.8-.8L3 21l1.8-5.7a8.38 8.38 0 0 1-.8-3.8A8.5 8.5 0 0 1 12.5 3a8.38 8.38 0 0 1 8.5 8.5z"/></svg>
+          Solicitar orçamento
+        </a>
       </div>
 
       <div class="card animate delay-2">
         <div class="card-icon">🕷️</div>
         <h3>Extração automatizada de dados</h3>
         <p>Coleta estruturada de dados públicos de sites e plataformas, organizada em planilhas e relatórios para análise comercial.</p>
+        <a class="wa-link" data-wa="Olá! Quero extração automatizada de dados de sites e plataformas, organizada em planilhas.">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 9.5 9.5 0 0 1-3.8-.8L3 21l1.8-5.7a8.38 8.38 0 0 1-.8-3.8A8.5 8.5 0 0 1 12.5 3a8.38 8.38 0 0 1 8.5 8.5z"/></svg>
+          Solicitar orçamento
+        </a>
       </div>
 
       <div class="card animate delay-3">
         <div class="card-icon">📝</div>
         <h3>Leitura de documentos (OCR)</h3>
         <p>Conversão de imagens, PDFs escaneados e fotos em texto editável e tabelas, para agilizar digitalização e conferência de documentos.</p>
+        <a class="wa-link" data-wa="Olá! Quero converter documentos, PDFs escaneados e fotos em texto e tabelas (serviço de OCR).">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 9.5 9.5 0 0 1-3.8-.8L3 21l1.8-5.7a8.38 8.38 0 0 1-.8-3.8A8.5 8.5 0 0 1 12.5 3a8.38 8.38 0 0 1 8.5 8.5z"/></svg>
+          Solicitar orçamento
+        </a>
       </div>
 
       <div class="card animate delay-4">
         <div class="card-icon">🤖</div>
         <h3>Assistente de IA no atendimento</h3>
         <p>Chatbot e assistentes baseados em IA para tirar dúvidas frequentes, qualificar leads e apoiar a operação fora do horário comercial.</p>
+        <a class="wa-link" data-wa="Olá! Quero um chatbot ou assistente de IA para qualificar leads e atender fora do horário comercial.">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 9.5 9.5 0 0 1-3.8-.8L3 21l1.8-5.7a8.38 8.38 0 0 1-.8-3.8A8.5 8.5 0 0 1 12.5 3a8.38 8.38 0 0 1 8.5 8.5z"/></svg>
+          Solicitar orçamento
+        </a>
       </div>
 
       <div class="card animate delay-5">
         <div class="card-icon">🖥️</div>
         <h3>Sites e landing pages</h3>
         <p>Criação de páginas e sistemas web para divulgar serviços, receber contatos e integrar com os sistemas que você já usa.</p>
+        <a class="wa-link" data-wa="Olá! Quero criar um site ou landing page para divulgar os meus serviços.">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 9.5 9.5 0 0 1-3.8-.8L3 21l1.8-5.7a8.38 8.38 0 0 1-.8-3.8A8.5 8.5 0 0 1 12.5 3a8.38 8.38 0 0 1 8.5 8.5z"/></svg>
+          Solicitar orçamento
+        </a>
       </div>
 
       <div class="card animate delay-5">
         <div class="card-icon">⚙️</div>
         <h3>Automação de processos</h3>
         <p>Rotinas repetitivas automatizadas: atualizações, disparos de mensagem e integrações entre sistemas, reduzindo trabalho manual.</p>
+        <a class="wa-link" data-wa="Olá! Quero automatizar rotinas repetitivas e integrar os sistemas que a minha empresa usa.">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 9.5 9.5 0 0 1-3.8-.8L3 21l1.8-5.7a8.38 8.38 0 0 1-.8-3.8A8.5 8.5 0 0 1 12.5 3a8.38 8.38 0 0 1 8.5 8.5z"/></svg>
+          Solicitar orçamento
+        </a>
       </div>
     </div>
   </section>
@@ -722,17 +1019,34 @@
     </p>
     <a href="mailto:fox.tail.cons@gmail.com" class="cta-email animate delay-2">fox.tail.cons@gmail.com</a>
     <div class="animate delay-3">
-      <a href="https://wa.me/5519982340763" target="_blank" rel="noopener noreferrer" class="btn-primary">Falar no WhatsApp</a>
+      <a href="https://wa.me/5519982340763" data-wa="Olá! Quero uma proposta personalizada da Fox Tail Consultoria para o meu negócio." target="_blank" rel="noopener noreferrer" class="btn-primary">Falar no WhatsApp</a>
     </div>
   </section>
 
   <!-- Footer -->
   <footer>
-    <p>© 2026 <strong>Fox Tail Consultoria</strong> · fox.tail.cons@gmail.com · Sistemas web, automação e Reforma Tributária</p>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo-mark.svg" alt="Símbolo da Fox Tail Consultoria">
+        <span>Fox Tail Consultoria</span>
+      </div>
+      <nav class="footer-links" aria-label="Navegação do rodapé">
+        <a href="#sistemas">Sistemas</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#contadores">Contadores</a>
+        <a href="#automacao">Automação e IA</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <p class="footer-contact">fox.tail.cons@gmail.com · WhatsApp (19) 98234-0763</p>
+      <p class="footer-legal">As demonstrações usam dados fictícios e não exigem cadastro. Não envie documentos fiscais ou dados sensíveis pelo canal inicial de contato; a segurança e a confidencialidade dos dados são tratadas na proposta formal.</p>
+      <p>© 2026 <strong>Fox Tail Consultoria</strong> · Sistemas web, automação e Reforma Tributária</p>
+    </div>
   </footer>
 
   <!-- Botão flutuante WhatsApp -->
   <a href="https://wa.me/5519982340763"
+     data-wa="Olá! Quero conversar com a Fox Tail Consultoria sobre sistemas, automação ou Reforma Tributária."
      class="whatsapp-float"
      target="_blank"
      rel="noopener noreferrer"
@@ -764,6 +1078,32 @@
       setTimeout(() => {
         document.querySelectorAll('.js-hidden').forEach(el => el.classList.remove('js-hidden'));
       }, 3000);
+    })();
+  </script>
+
+  <script>
+    (function () {
+      // Menu mobile
+      var toggle = document.getElementById('menuToggle');
+      var nav = document.getElementById('navLinks');
+      if (toggle && nav) {
+        toggle.addEventListener('click', function () {
+          var open = nav.classList.toggle('open');
+          toggle.setAttribute('aria-expanded', String(open));
+        });
+        nav.querySelectorAll('a').forEach(function (a) {
+          a.addEventListener('click', function () {
+            nav.classList.remove('open');
+            toggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // Links do WhatsApp com mensagem pré-preenchida por contexto
+      document.querySelectorAll('[data-wa]').forEach(function (a) {
+        var msg = a.getAttribute('data-wa') || 'Olá! Quero uma proposta da Fox Tail Consultoria.';
+        a.href = 'https://wa.me/5519982340763?text=' + encodeURIComponent(msg);
+      });
     })();
   </script>
 </body>
