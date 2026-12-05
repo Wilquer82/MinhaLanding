@@ -169,6 +169,7 @@
       transition: all 0.3s ease;
       white-space: nowrap;
     }
+    .nav-cta-compact { display: none; }
 
     .nav-cta:hover {
       background: var(--accent-dark);
@@ -309,6 +310,24 @@
     }
 
     .grid-auto { grid-template-columns: repeat(3, 1fr); }
+    .projects-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+    #projetos .card-preview { height: auto; aspect-ratio: 16 / 9; }
+    .project-offer {
+      max-width: 900px;
+      margin: 36px auto 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      text-align: center;
+    }
+    .project-offer p { margin: 0; color: var(--gray); max-width: 66ch; }
 
     /* ===== Cards ===== */
     .card {
@@ -832,6 +851,12 @@
         justify-self: center;
         width: min(100%, calc((100% - 24px) / 2));
       }
+      .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .projects-grid > .card:last-child {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: min(100%, calc((100% - 24px) / 2));
+      }
       .stats { grid-template-columns: repeat(2, 1fr); }
       .steps { grid-template-columns: 1fr; }
       .hero { column-gap: 28px; }
@@ -856,8 +881,12 @@
     }
 
     @media (max-width: 600px) {
-      .header-inner { padding: 12px 18px; }
-      .nav-cta { padding: 8px 16px; font-size: 0.88rem; }
+      .header-inner { padding: 8px; gap: 6px; }
+      .logo { gap: 6px; font-size: 0.92rem; }
+      .logo-mark { width: 30px; height: 30px; }
+      .nav-cta { padding: 8px 10px; font-size: 0.8rem; }
+      .nav-cta-full { display: none; }
+      .nav-cta-compact { display: inline; }
       .hero {
         padding: 52px 18px 38px;
         grid-template-columns: minmax(0, 1fr);
@@ -873,6 +902,9 @@
       .stats { margin-top: 10px; }
       .grid-demo, .grid-contadores, .grid-auto { grid-template-columns: 1fr; }
       .grid-demo:not(.gallery) { grid-template-columns: 1fr; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .projects-grid > .card:last-child { grid-column: auto; width: 100%; }
+      .project-offer { flex-direction: column; gap: 16px; }
       .track-group, .track-group[data-group="tools"], .track-group[data-group="upcoming"] { grid-template-columns: 1fr; }
       .track-group[data-group="systems"] > .card:last-child { grid-column: 1; }
       .grid-demo > .card.is-last-single, .grid-contadores > .card.is-last-single, .grid-auto > .card.is-last-single {
@@ -993,7 +1025,7 @@
       <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
-      <a href="#contato" class="nav-cta">Solicitar proposta</a>
+      <a href="#contato" class="nav-cta"><span class="nav-cta-full">Solicitar proposta</span><span class="nav-cta-compact">Proposta</span></a>
     </div>
   </header>
 
@@ -1242,32 +1274,67 @@
   <!-- Projetos publicados / portfólio -->
   <section class="section" id="projetos" style="padding-top:0;">
     <div class="section-header">
-      <span class="eyebrow animate">Desenvolvimento sob medida</span>
-      <h2 class="animate">Soluções corporativas para processos próprios</h2>
-      <p class="animate delay-1">Sites, painéis e sistemas web configurados para as necessidades da sua empresa.</p>
+      <span class="eyebrow animate">Landing pages em operação</span>
+      <h2 class="animate">Experiências digitais para cada negócio</h2>
+      <p class="animate delay-1">Conheça páginas publicadas para marcas de tecnologia, hospedagem e bem-estar.</p>
     </div>
 
-    <div class="grid-demo">
-      <div class="card animate delay-2 is-last-single">
+    <div class="projects-grid">
+      <article class="card animate delay-1">
+        <div class="card-preview">
+          <img class="card-thumb" src="assets/landing-place.png" alt="Primeira dobra do site PlaceTech" loading="lazy" decoding="async">
+        </div>
         <div class="tag-row">
-          <span class="tag">Sob medida</span>
-          <span class="tag neutral">Desenvolvimento web</span>
+          <span class="tag">Landing page</span>
+          <span class="tag neutral">Tecnologia</span>
         </div>
-        <div class="card-icon" aria-hidden="true"><svg><use href="#icon-monitor"></use></svg></div>
-        <h3>Sites e sistemas sob medida</h3>
-        <p>Landing pages, painéis e sistemas web integrados aos processos da sua empresa. A partir da demonstração, montamos a configuração com os seus dados e acompanhamos a implantação.</p>
-        <div class="tag-row" style="margin-top:auto;">
-          <span class="tag neutral">Landing pages</span>
-          <span class="tag neutral">Dashboards</span>
-          <span class="tag neutral">Integrações</span>
-        </div>
-        <a class="wa-link" data-wa="Olá! Quero um site ou sistema sob medida para o meu negócio. Pode me enviar as opções e o formato de proposta?" style="margin-top:18px; border-top:1px solid #f1f5f9; padding-top:16px; width:100%;">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 9.5 9.5 0 0 1-3.8-.8L3 21l1.8-5.7a8.38 8.38 0 0 1-.8-3.8A8.5 8.5 0 0 1 12.5 3a8.38 8.38 0 0 1 8.5 8.5z"/></svg>
-          Solicitar orçamento
+        <h3>PlaceTech</h3>
+        <p>Presença digital para uma empresa de tecnologia, com foco em soluções sob medida e contato comercial.</p>
+        <a class="btn-demo" href="https://landingplace.onrender.com/" target="_blank" rel="noopener noreferrer">
+          Visitar landing page
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
         </a>
-      </div>
+      </article>
+
+      <article class="card animate delay-2">
+        <div class="card-preview">
+          <img class="card-thumb" src="assets/pousada-recanto.png" alt="Primeira dobra do site da Pousada Recanto da Paz" loading="lazy" decoding="async">
+        </div>
+        <div class="tag-row">
+          <span class="tag">Landing page</span>
+          <span class="tag neutral">Hospedagem</span>
+        </div>
+        <h3>Pousada Recanto da Paz</h3>
+        <p>Apresentação da pousada em Lindóia com informações de estadia, comodidades, galeria e reservas.</p>
+        <a class="btn-demo" href="https://pousadarecanto.onrender.com/" target="_blank" rel="noopener noreferrer">
+          Visitar landing page
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+      </article>
+
+      <article class="card animate delay-3">
+        <div class="card-preview">
+          <img class="card-thumb" src="assets/massagem-w-tulip.png" alt="Primeira dobra do site Home Massagem Humanizada" loading="lazy" decoding="async">
+        </div>
+        <div class="tag-row">
+          <span class="tag">Landing page</span>
+          <span class="tag neutral">Bem-estar</span>
+        </div>
+        <h3>Home Massagem Humanizada</h3>
+        <p>Serviços, apresentação profissional e agendamento de massoterapia em Lindóia e região.</p>
+        <a class="btn-demo" href="https://massagemwtulip.onrender.com/" target="_blank" rel="noopener noreferrer">
+          Visitar landing page
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+      </article>
     </div>
 
+    <div class="project-offer animate">
+      <p><strong>Aplicativos e páginas PWA, mobile-first e com integrações de IA</strong> — soluções planejadas para a experiência do seu negócio.</p>
+      <a class="btn-primary" data-wa="Olá! Quero conversar sobre uma página ou aplicativo PWA, com abordagem mobile-first e integrações de IA para o meu negócio.">
+        Conversar sobre meu projeto
+      </a>
+    </div>
 
   </section>
 
