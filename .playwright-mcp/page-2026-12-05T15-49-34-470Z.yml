@@ -1,0 +1,172 @@
+- generic [ref=f7e4]:
+  - complementary [ref=f7e5]:
+    - generic [ref=f7e9]:
+      - generic [ref=f7e10]:
+        - text: Constru
+        - emphasis [ref=f7e11]: ERP
+      - generic [ref=f7e12]: gestão de obras
+    - navigation "Navegação principal" [ref=f7e13]:
+      - group "Visão geral" [ref=f7e14]:
+        - link "Dashboard" [ref=f7e16] [cursor=pointer]:
+          - /url: /
+        - link "Assistente" [ref=f7e24] [cursor=pointer]:
+          - /url: /assistente
+      - group "Obras e contratos" [ref=f7e30]:
+        - link "Obras" [ref=f7e32] [cursor=pointer]:
+          - /url: /obras
+        - link "Obras em Andamento" [ref=f7e38] [cursor=pointer]:
+          - /url: /dashboard/obras-pendentes
+        - link "Clientes" [ref=f7e44] [cursor=pointer]:
+          - /url: /clientes
+        - link "Orçamentos" [ref=f7e52] [cursor=pointer]:
+          - /url: /orcamentos
+        - link "Contratos" [ref=f7e59] [cursor=pointer]:
+          - /url: /contratos
+      - group "Financeiro" [ref=f7e66]:
+        - link "Financeiro" [ref=f7e68] [cursor=pointer]:
+          - /url: /financeiro
+        - link "Recebíveis Obra" [ref=f7e74] [cursor=pointer]:
+          - /url: /recebiveis-obra
+        - link "Reembolsos" [ref=f7e80] [cursor=pointer]:
+          - /url: /reembolsos
+        - link "Cheques" [ref=f7e86] [cursor=pointer]:
+          - /url: /cheques
+        - link "Acordos" [ref=f7e92] [cursor=pointer]:
+          - /url: /acordos
+      - group "Suprimentos" [ref=f7e98]:
+        - link "Materiais / Estoque" [ref=f7e100] [cursor=pointer]:
+          - /url: /materiais
+        - link "Compras / Pedidos" [ref=f7e106] [cursor=pointer]:
+          - /url: /compras
+        - link "Fornecedores" [ref=f7e113] [cursor=pointer]:
+          - /url: /fornecedores
+      - group "Pessoas e equipes" [ref=f7e121]:
+        - link "RH" [ref=f7e123] [cursor=pointer]:
+          - /url: /rh
+        - link "Empreiteiros" [ref=f7e129] [cursor=pointer]:
+          - /url: /empreiteiros
+        - link "Contratos Empreiteiro" [ref=f7e135] [cursor=pointer]:
+          - /url: /contratos-empreiteiro
+    - generic [ref=f7e142]:
+      - generic [aria-hidden] [ref=f7e143]: VD
+      - generic [ref=f7e144]: Visitante da demonstracao
+  - main [ref=f7e146]:
+    - generic [ref=f7e147]:
+      - generic [ref=f7e148]: PAINEL OPERACIONAL
+      - generic [ref=f7e149]: Sistema online
+    - generic [ref=f7e151]:
+      - generic [ref=f7e152]:
+        - heading "Dashboard" [level=1] [ref=f7e153]
+        - paragraph [ref=f7e154]: 4 item(s) crítico(s) • 4 item(s) de atenção
+      - generic [ref=f7e155]:
+        - generic [ref=f7e156]:
+          - generic [ref=f7e157]:
+            - heading "Obras — atrasadas ou físico < financeiro" [level=3] [ref=f7e158]
+            - link "Ver detalhes" [ref=f7e159] [cursor=pointer]:
+              - /url: /obras
+          - paragraph [ref=f7e160]: 0 item(s) precisam de atenção
+        - generic [ref=f7e161]:
+          - generic [ref=f7e162]:
+            - heading "Contratos públicos — etapas críticas" [level=3] [ref=f7e163]
+            - link "Ver detalhes" [ref=f7e164] [cursor=pointer]:
+              - /url: /contratos
+          - paragraph [ref=f7e165]: 2 item(s) precisam de atenção
+          - table [ref=f7e166]:
+            - rowgroup [ref=f7e167]:
+              - row [ref=f7e168]:
+                - columnheader "Prioridade" [ref=f7e169]
+                - columnheader "Descrição" [ref=f7e170]
+                - columnheader "Vencimento" [ref=f7e171]
+            - rowgroup [ref=f7e172]:
+              - row [ref=f7e173]:
+                - cell "critico" [ref=f7e174]
+                - cell "Etapa atrasada - Demolir e preparar base" [ref=f7e175]
+                - cell "24/09/2025" [ref=f7e176]
+              - row [ref=f7e177]:
+                - cell "atencao" [ref=f7e178]
+                - cell "Etapa vence em 5 dias - Estrutura de concreto" [ref=f7e179]
+                - cell "02/10/2025" [ref=f7e180]
+        - generic [ref=f7e181]:
+          - generic [ref=f7e182]:
+            - heading "Contas a pagar — vencem/vencidas" [level=3] [ref=f7e183]
+            - link "Ver detalhes" [ref=f7e184] [cursor=pointer]:
+              - /url: /financeiro
+          - paragraph [ref=f7e185]: 2 item(s) precisam de atenção
+          - table [ref=f7e186]:
+            - rowgroup [ref=f7e187]:
+              - row [ref=f7e188]:
+                - columnheader "Prioridade" [ref=f7e189]
+                - columnheader "Descrição" [ref=f7e190]
+                - columnheader "Vencimento" [ref=f7e191]
+            - rowgroup [ref=f7e192]:
+              - row [ref=f7e193]:
+                - cell "critico" [ref=f7e194]
+                - cell "Conta a pagar VENCIDA - Saldo EPIs" [ref=f7e195]
+                - cell "22/09/2025" [ref=f7e196]
+              - row [ref=f7e197]:
+                - cell "critico" [ref=f7e198]
+                - cell "Conta a pagar vence em 2 dias - Cimento" [ref=f7e199]
+                - cell "27/09/2025" [ref=f7e200]
+        - generic [ref=f7e201]:
+          - generic [ref=f7e202]:
+            - heading "Contas a receber — inadimplência" [level=3] [ref=f7e203]
+            - link "Ver detalhes" [ref=f7e204] [cursor=pointer]:
+              - /url: /financeiro
+          - paragraph [ref=f7e205]: 2 item(s) precisam de atenção
+          - table [ref=f7e206]:
+            - rowgroup [ref=f7e207]:
+              - row [ref=f7e208]:
+                - columnheader "Prioridade" [ref=f7e209]
+                - columnheader "Descrição" [ref=f7e210]
+                - columnheader "Vencimento" [ref=f7e211]
+            - rowgroup [ref=f7e212]:
+              - row [ref=f7e213]:
+                - cell "critico" [ref=f7e214]
+                - cell "Conta a pagar VENCIDA - Saldo EPIs" [ref=f7e215]
+                - cell "22/09/2025" [ref=f7e216]
+              - row [ref=f7e217]:
+                - cell "critico" [ref=f7e218]
+                - cell "Conta a pagar vence em 2 dias - Cimento" [ref=f7e219]
+                - cell "27/09/2025" [ref=f7e220]
+        - generic [ref=f7e221]:
+          - generic [ref=f7e222]:
+            - heading "Certidões — vencem em ≤ 30 dias" [level=3] [ref=f7e223]
+            - link "Ver detalhes" [ref=f7e224] [cursor=pointer]:
+              - /url: /obras
+          - paragraph [ref=f7e225]: 1 item(s) precisam de atenção
+          - table [ref=f7e226]:
+            - rowgroup [ref=f7e227]:
+              - row [ref=f7e228]:
+                - columnheader "Prioridade" [ref=f7e229]
+                - columnheader "Descrição" [ref=f7e230]
+                - columnheader "Vencimento" [ref=f7e231]
+            - rowgroup [ref=f7e232]:
+              - row [ref=f7e233]:
+                - cell "atencao" [ref=f7e234]
+                - cell "Certidão municipal vence em 20 dias" [ref=f7e235]
+                - cell "17/10/2025" [ref=f7e236]
+        - generic [ref=f7e237]:
+          - generic [ref=f7e238]:
+            - heading "RH — ASO, EPI, documentos pendentes" [level=3] [ref=f7e239]
+            - link "Ver detalhes" [ref=f7e240] [cursor=pointer]:
+              - /url: /rh
+          - paragraph [ref=f7e241]: 3 item(s) precisam de atenção
+          - table [ref=f7e242]:
+            - rowgroup [ref=f7e243]:
+              - row [ref=f7e244]:
+                - columnheader "Prioridade" [ref=f7e245]
+                - columnheader "Descrição" [ref=f7e246]
+                - columnheader "Vencimento" [ref=f7e247]
+            - rowgroup [ref=f7e248]:
+              - row [ref=f7e249]:
+                - cell "critico" [ref=f7e250]
+                - cell "ASO vencido - Carlos Silva" [ref=f7e251]
+                - cell "27/09/2025" [ref=f7e252]
+              - row [ref=f7e253]:
+                - cell "atencao" [ref=f7e254]
+                - cell "ASO vence em 10 dias - João Mendes" [ref=f7e255]
+                - cell "07/10/2025" [ref=f7e256]
+              - row [ref=f7e257]:
+                - cell "atencao" [ref=f7e258]
+                - cell "EPI para trocar - Maria Santos" [ref=f7e259]
+                - cell "14/10/2025" [ref=f7e260]

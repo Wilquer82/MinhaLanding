@@ -1,0 +1,34 @@
+- generic [ref=f3e4]:
+  - generic [ref=f3e6]:
+    - generic [aria-hidden] [ref=f3e7]: ✂
+    - generic [ref=f3e8]:
+      - generic [ref=f3e9]: Agenda sob medida
+      - heading "Salão de beleza" [level=1] [ref=f3e10]
+      - paragraph [ref=f3e11]: Reserve um horário para você.
+    - generic [ref=f3e12]: Seu Logo Aqui
+  - generic [ref=f3e13]:
+    - generic [ref=f3e14]: Experiência demonstrativa
+    - button "Trocar segmento" [ref=f3e15] [cursor=pointer]
+  - generic [ref=f3e16]:
+    - generic [ref=f3e17]:
+      - generic [ref=f3e18]: "1"
+      - generic [ref=f3e19]: Quem
+    - generic [ref=f3e20]:
+      - generic [ref=f3e21]: "2"
+      - generic [ref=f3e22]: Serviço
+    - generic [ref=f3e23]:
+      - generic [ref=f3e24]: "3"
+      - generic [ref=f3e25]: Quando
+    - generic [ref=f3e26]:
+      - generic [ref=f3e27]: "4"
+      - generic [ref=f3e28]: Seus dados
+  - generic [ref=f3e29]: Escolha o profissional
+  - generic [ref=f3e30] [cursor=pointer]:
+    - heading "Marina Alves" [level=3] [ref=f3e31]
+    - paragraph [ref=f3e32]: Cabeleireira
+  - generic [ref=f3e33]:
+    - link "ℹ️ Sobre o negócio" [ref=f3e34] [cursor=pointer]:
+      - /url: /sobre
+    - generic [ref=f3e35]: "|"
+    - link "🔐 Área dos profissionais" [ref=f3e36] [cursor=pointer]:
+      - /url: /login

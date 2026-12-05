@@ -1,0 +1,36 @@
+- main [ref=f5e4]:
+  - generic [ref=f5e5]:
+    - heading "Construtor de Formulários" [level=3] [ref=f5e6]
+    - textbox "Nome do formulário" [ref=f5e7]: Formulário sem título
+  - generic [ref=f5e8]:
+    - complementary "Adicionar campos" [ref=f5e9]:
+      - heading "Adicionar campos" [level=2] [ref=f5e10]
+      - paragraph [ref=f5e11]: Arraste para o formulário ou clique para adicionar ao final.
+      - generic [ref=f5e12]:
+        - button "Adicionar Título/Seção" [ref=f5e13]:
+          - generic [ref=f5e16]: Título/Seção
+        - button "Adicionar Campo de Texto" [ref=f5e17]:
+          - generic [ref=f5e21]: Campo de Texto
+        - button "Adicionar Seleção Única" [ref=f5e22]:
+          - generic [ref=f5e25]: Seleção Única
+        - button "Adicionar Seleção Múltipla" [ref=f5e26]:
+          - generic [ref=f5e29]: Seleção Múltipla
+        - button "Adicionar Opções com descrição" [ref=f5e30]:
+          - generic [ref=f5e34]: Opções com descrição
+        - button "Adicionar Upload de Imagem" [ref=f5e35]:
+          - generic [ref=f5e39]: Upload de Imagem
+      - paragraph [ref=f5e40]: "Pelo teclado: Espaço inicia o arraste, setas movem, Espaço solta e Esc cancela."
+    - region "Seu formulário" [ref=f5e41]:
+      - generic [ref=f5e42]:
+        - heading "Seu formulário" [level=2] [ref=f5e43]
+        - generic [ref=f5e44]: 0 campos
+      - generic [ref=f5e45]:
+        - generic:
+          - strong: Comece seu formulário
+          - paragraph: Solte um campo aqui para configurar e adicionar.
+  - generic [ref=f5e46]:
+    - link "Abrir formulário" [ref=f5e47] [cursor=pointer]:
+      - /url: /previa
+    - button "Salvar modelo" [ref=f5e48] [cursor=pointer]
+    - button "Carregar modelo" [ref=f5e49] [cursor=pointer]
+    - button "Novo modelo" [ref=f5e50] [cursor=pointer]

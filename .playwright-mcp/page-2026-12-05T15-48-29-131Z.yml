@@ -1,0 +1,275 @@
+- generic [active] [ref=f1e1]:
+  - banner [ref=f1e2]:
+    - link "Pular para o conteúdo" [ref=f1e3] [cursor=pointer]:
+      - /url: "#topo"
+    - generic [ref=f1e4]:
+      - link "Sistema de Atendimento FoxTail Consulting" [ref=f1e5] [cursor=pointer]:
+        - /url: "#"
+        - generic [ref=f1e9]:
+          - text: Sistema de Atendimento
+          - generic [ref=f1e10]: FoxTail Consulting
+      - generic [ref=f1e11]:
+        - link "Demonstração" [ref=f1e12] [cursor=pointer]:
+          - /url: https://wa.me/5519982340763?text=Olá! Quero uma demonstração do sistema
+        - button "Abrir menu" [ref=f1e13] [cursor=pointer]
+  - main [ref=f1e16]:
+    - region "Caixa certo. Pedidos pelo cardápio digital" [ref=f1e17]:
+      - generic [ref=f1e18]:
+        - generic [ref=f1e19]:
+          - heading "Caixa certo. Pedidos pelo cardápio digital" [level=1] [ref=f1e20]
+          - paragraph [ref=f1e21]: PDV com PIX, implantação e acompanhamento para sua operação.
+          - generic [ref=f1e22]:
+            - link "Iniciar conversa no WhatsApp com oferta completa" [ref=f1e23] [cursor=pointer]:
+              - /url: https://wa.me/5519982340763?text=Olá! Quero a oferta Operação de Caixa e Pedidos sob Controle (PDV + Cardápio Digital + acompanhamento de 30 dias)
+              - text: Quero com acompanhamento
+            - link "Iniciar conversa no WhatsApp com opção só sistema" [ref=f1e26] [cursor=pointer]:
+              - /url: https://wa.me/5519982340763?text=Olá! Quero só o sistema PDV por enquanto
+              - text: Só o sistema
+          - generic [ref=f1e27]:
+            - generic [ref=f1e28]: Implantação completa
+            - generic [ref=f1e31]: 30 dias de acompanhamento
+            - generic [ref=f1e34]: Cardápio Digital com PIX
+        - generic [ref=f1e37]:
+          - generic [ref=f1e38]: Oferta principal
+          - heading "O que você resolve de verdade" [level=3] [ref=f1e39]
+          - list [ref=f1e40]:
+            - listitem [ref=f1e41]: Caixa fechando com conferência automática
+            - listitem [ref=f1e45]: Cliente pede e paga via PIX pelo link do cardápio
+            - listitem [ref=f1e49]: Cozinha recebe os pedidos automaticamente
+            - listitem [ref=f1e53]: Nós configuramos e acompanhamos os primeiros 30 dias
+            - listitem [ref=f1e57]: 100% web — celular, tablet e computador
+    - region "Problemas que todo dono de restaurante conhece" [ref=f1e61]:
+      - generic [ref=f1e62]:
+        - generic [ref=f1e63]:
+          - heading "Problemas que todo dono de restaurante conhece" [level=2] [ref=f1e64]
+          - paragraph [ref=f1e65]: Cada dor abaixo é resolvida por uma funcionalidade real do sistema.
+        - generic [ref=f1e66]:
+          - generic [ref=f1e67]:
+            - generic [ref=f1e68]: Pedido errado ou perdido
+            - heading "Fim da anotação no bloquinho" [level=3] [ref=f1e72]
+            - paragraph [ref=f1e73]: Pedido lançado direto no PDV e enviado automaticamente para a cozinha. Sem rasura, sem perda.
+          - generic [ref=f1e74]:
+            - generic [ref=f1e75]: Cliente quer pedir pelo celular
+            - heading "Cardápio Digital com pedido PIX" [level=3] [ref=f1e79]
+            - paragraph [ref=f1e80]: Gere um link exclusivo. O cliente escolhe os itens, finaliza e paga via PIX. O pedido cai no seu sistema.
+          - generic [ref=f1e81]:
+            - generic [ref=f1e82]: Caixa não fecha
+            - heading "Conferência automática" [level=3] [ref=f1e86]
+            - paragraph [ref=f1e87]: Resumo por forma de pagamento e diferença calculada na hora. Fecha o turno com confiança.
+          - generic [ref=f1e88]:
+            - generic [ref=f1e89]: Sem visão do negócio
+            - heading "Dashboard em tempo real" [level=3] [ref=f1e93]
+            - paragraph [ref=f1e94]: Central do Dia com urgências, estoque baixo e visão financeira do movimento.
+    - region "Cardápio Digital + Pedido via PIX" [ref=f1e95]:
+      - generic [ref=f1e97]:
+        - generic [ref=f1e98]:
+          - heading "Cardápio Digital + Pedido via PIX" [level=2] [ref=f1e99]
+          - paragraph [ref=f1e100]: Seu cliente não precisa de iFood nem de mensagem no WhatsApp. Ele acessa o link, escolhe os itens e paga com PIX.
+          - list [ref=f1e101]:
+            - listitem [ref=f1e102]:
+              - generic [ref=f1e103]: "1"
+              - text: Você gera o link exclusivo do cardápio (vinculado aos seus produtos)
+            - listitem [ref=f1e104]:
+              - generic [ref=f1e105]: "2"
+              - text: O cliente escolhe os itens e finaliza o pedido
+            - listitem [ref=f1e106]:
+              - generic [ref=f1e107]: "3"
+              - text: Pagamento via PIX (único meio disponível no momento)
+            - listitem [ref=f1e108]:
+              - generic [ref=f1e109]: "4"
+              - text: O pedido cai automaticamente no seu sistema e na cozinha
+        - generic [ref=f1e110]:
+          - heading "Como funciona hoje" [level=4] [ref=f1e111]
+          - paragraph [ref=f1e112]: O Cardápio Digital está vinculado ao cadastro de produtos do sistema. O cliente consegue montar o pedido e pagar via PIX.
+          - paragraph [ref=f1e113]: Fotos e vídeos dos pratos e outros meios de pagamento serão adicionados em breve.
+          - generic [ref=f1e114]: Disponível agora · PIX
+    - region "Tudo que você precisa no dia a dia" [ref=f1e116]:
+      - generic [ref=f1e117]:
+        - generic [ref=f1e118]:
+          - heading "Tudo que você precisa no dia a dia" [level=2] [ref=f1e119]
+          - paragraph [ref=f1e120]: PDV, mesas, cozinha, entregas e financeiro em um só sistema web.
+        - generic [ref=f1e121]:
+          - generic [ref=f1e122]:
+            - heading "PDV e Comandas" [level=3] [ref=f1e126]
+            - paragraph [ref=f1e127]: Atendimento balcão, mesa ou delivery na mesma tela. Busca por nome ou categoria e atendimento rápido dos mais vendidos.
+          - generic [ref=f1e128]:
+            - heading "Mesas com QR Code" [level=3] [ref=f1e132]
+            - paragraph [ref=f1e133]: QR individual por mesa com acesso ao cardápio digital. Pedidos feitos pelo cliente vão direto para a cozinha.
+          - generic [ref=f1e134]:
+            - heading "Cozinha / Produção" [level=3] [ref=f1e138]
+            - paragraph [ref=f1e139]: Painel de preparo com atualização automática. Itens das comandas e dos pedidos do cardápio aparecem em “A Fazer”.
+          - generic [ref=f1e140]:
+            - heading "Entregas e Entregador" [level=3] [ref=f1e144]
+            - paragraph [ref=f1e145]: Kanban por estágio e módulo separado para o entregador acessar só as suas entregas (com telefone e senha temporária).
+          - generic [ref=f1e146]:
+            - heading "Fechamento de Caixa" [level=3] [ref=f1e150]
+            - paragraph [ref=f1e151]: Conferência esperado vs. contado, sangrias registradas e resumo por forma de pagamento.
+          - generic [ref=f1e152]:
+            - heading "Dashboard e Financeiro" [level=3] [ref=f1e156]
+            - paragraph [ref=f1e157]: Central do Dia com urgências e visão de fluxo de caixa para tomar decisões com base em dados.
+    - region "Do pedido ao relatório em 5 passos" [ref=f1e158]:
+      - generic [ref=f1e159]:
+        - heading "Do pedido ao relatório em 5 passos" [level=2] [ref=f1e160]
+        - paragraph [ref=f1e161]: Fluxo simples, pensado para o ritmo do restaurante.
+      - generic [ref=f1e162]:
+        - generic [ref=f1e163]:
+          - generic [ref=f1e164]: "1"
+          - heading "Cadastre produtos" [level=4] [ref=f1e165]
+          - paragraph [ref=f1e166]: Monte seu cardápio no sistema. Ele alimenta o PDV e o Cardápio Digital.
+        - generic [ref=f1e167]:
+          - generic [ref=f1e168]: "2"
+          - heading "Lance o pedido" [level=4] [ref=f1e169]
+          - paragraph [ref=f1e170]: No PDV (balcão/mesa) ou pelo link do Cardápio Digital (cliente).
+        - generic [ref=f1e171]:
+          - generic [ref=f1e172]: "3"
+          - heading "Cozinha recebe" [level=4] [ref=f1e173]
+          - paragraph [ref=f1e174]: O pedido aparece automaticamente no painel de produção.
+        - generic [ref=f1e175]:
+          - generic [ref=f1e176]: "4"
+          - heading "Cliente paga" [level=4] [ref=f1e177]
+          - paragraph [ref=f1e178]: No salão ou via PIX pelo Cardápio Digital.
+        - generic [ref=f1e179]:
+          - generic [ref=f1e180]: "5"
+          - heading "Feche o caixa" [level=4] [ref=f1e181]
+          - paragraph [ref=f1e182]: Conferência automática e relatórios do dia.
+    - region "Por que escolher este sistema" [ref=f1e183]:
+      - generic [ref=f1e184]:
+        - generic [ref=f1e185]:
+          - heading "Por que escolher este sistema" [level=2] [ref=f1e186]
+          - paragraph [ref=f1e187]: Pensado para o ritmo de restaurante, pizzaria e lanchonete.
+        - generic [ref=f1e188]:
+          - generic [ref=f1e189]:
+            - heading "100% web e PWA" [level=3] [ref=f1e193]
+            - paragraph [ref=f1e194]: Acesse de qualquer navegador. Instale como app no celular ou computador. Sem instalação tradicional.
+          - generic [ref=f1e195]:
+            - heading "Cardápio Digital + PIX" [level=3] [ref=f1e199]
+            - paragraph [ref=f1e200]: Link exclusivo para o cliente pedir e pagar. O pedido entra direto no sistema.
+          - generic [ref=f1e201]:
+            - heading "Módulo do entregador" [level=3] [ref=f1e205]
+            - paragraph [ref=f1e206]: Acesso separado com telefone e senha temporária. Ele vê só as entregas dele.
+          - generic [ref=f1e207]:
+            - heading "Controle de permissões" [level=3] [ref=f1e211]
+            - paragraph [ref=f1e212]: Ações críticas (desconto alto, cancelamento, sangria) exigem senha de gerente.
+    - region "Software + operação acompanhada" [ref=f1e213]:
+      - generic [ref=f1e214]:
+        - generic [ref=f1e215]:
+          - heading "Software + operação acompanhada" [level=2] [ref=f1e216]
+          - paragraph [ref=f1e217]: "Você escolhe: só o sistema ou o pacote completo com a gente junto nos primeiros 30 dias."
+        - generic [ref=f1e218]:
+          - generic [ref=f1e219]:
+            - heading "O sistema" [level=3] [ref=f1e223]
+            - paragraph [ref=f1e224]: PDV + Comandas + Cozinha + Cardápio Digital com pedido via PIX + Fechamento de caixa + Dashboard. Tudo 100% web.
+          - generic [ref=f1e225]:
+            - heading "O acompanhamento (diferencial)" [level=3] [ref=f1e229]
+            - paragraph [ref=f1e230]: Implantação completa, cadastro dos produtos principais, configuração do Cardápio Digital, 30 dias de acompanhamento semanal e suporte prioritário no horário de pico.
+    - region "Escolha como quer começar" [ref=f1e231]:
+      - generic [ref=f1e232]:
+        - generic [ref=f1e233]:
+          - heading "Escolha como quer começar" [level=2] [ref=f1e234]
+          - paragraph [ref=f1e235]: A maioria dos clientes prefere começar com acompanhamento para ter resultado mais rápido.
+        - generic [ref=f1e236]:
+          - generic [ref=f1e237]:
+            - heading "Sistema avulso" [level=3] [ref=f1e238]
+            - paragraph [ref=f1e239]: Só o software + suporte padrão
+            - generic [ref=f1e240]: R$ 149–249/mês
+            - paragraph [ref=f1e241]: Conforme volume
+            - list [ref=f1e242]:
+              - listitem [ref=f1e243]: ✓ PDV + Cardápio Digital com PIX
+              - listitem [ref=f1e244]: ✓ Comandas, cozinha e caixa
+              - listitem [ref=f1e245]: ✓ Suporte padrão
+            - link "Quero só o sistema" [ref=f1e246] [cursor=pointer]:
+              - /url: https://wa.me/5519982340763?text=Olá! Quero só o sistema PDV (sem o pacote de acompanhamento)
+          - generic [ref=f1e247]:
+            - generic [ref=f1e248]: RECOMENDADO
+            - heading "Operação sob Controle" [level=3] [ref=f1e249]
+            - paragraph [ref=f1e250]: Software + implantação + 30 dias juntos
+            - generic [ref=f1e251]: R$ 397–597/mês
+            - paragraph [ref=f1e252]: Nos 3 primeiros meses · depois ajustamos
+            - list [ref=f1e253]:
+              - listitem [ref=f1e254]: ✓ Tudo do sistema avulso
+              - listitem [ref=f1e255]: ✓ Implantação e cadastro dos produtos
+              - listitem [ref=f1e256]: ✓ Cardápio Digital configurado
+              - listitem [ref=f1e257]: ✓ 30 dias de acompanhamento semanal
+              - listitem [ref=f1e258]: ✓ Suporte prioritário no pico
+            - link "Quero com acompanhamento" [ref=f1e259] [cursor=pointer]:
+              - /url: https://wa.me/5519982340763?text=Olá! Quero a oferta Operação de Caixa e Pedidos sob Controle (PDV + Cardápio Digital + acompanhamento de 30 dias)
+    - region "Perguntas que mais recebemos" [ref=f1e260]:
+      - generic [ref=f1e261]:
+        - generic [ref=f1e262]:
+          - heading "Perguntas que mais recebemos" [level=2] [ref=f1e263]
+          - paragraph [ref=f1e264]: Respostas diretas e honestas.
+        - generic [ref=f1e265]:
+          - generic [ref=f1e266]:
+            - button "Preciso instalar algo no computador?" [ref=f1e267] [cursor=pointer]
+            - region:
+              - generic [ref=f1e270]: Não. O sistema é 100% web (PWA). Basta abrir o endereço no navegador. Você também pode instalar como app na tela inicial do celular, tablet ou computador.
+          - generic [ref=f1e271]:
+            - button "Como funciona o Cardápio Digital?" [ref=f1e272] [cursor=pointer]
+            - region:
+              - generic [ref=f1e275]: Você gera um link exclusivo vinculado aos produtos cadastrados. O cliente acessa, escolhe os itens, finaliza o pedido e paga via PIX. O pedido entra automaticamente no sistema e na cozinha. Fotos e vídeos dos pratos ainda não estão disponíveis nesta versão.
+          - generic [ref=f1e276]:
+            - button "Quais formas de pagamento o cliente pode usar no Cardápio Digital?" [ref=f1e277] [cursor=pointer]
+            - region:
+              - generic [ref=f1e280]: No momento, apenas PIX. Outros meios de pagamento serão adicionados em breve.
+          - generic [ref=f1e281]:
+            - button "Funciona em tablet e celular?" [ref=f1e282] [cursor=pointer]
+            - region:
+              - generic [ref=f1e285]: Sim. A interface é responsiva e o sistema pode ser instalado como PWA em Android, iOS e desktop.
+          - generic [ref=f1e286]:
+            - button "Tem controle de entregadores?" [ref=f1e287] [cursor=pointer]
+            - region:
+              - generic [ref=f1e290]: Sim. Existe um módulo separado em que o entregador acessa com telefone e senha temporária e vê apenas as entregas dele.
+          - generic [ref=f1e291]:
+            - button "Qual a diferença entre \"só o sistema\" e a oferta \"sob Controle\"?" [ref=f1e292] [cursor=pointer]
+            - region:
+              - generic [ref=f1e295]: No plano só sistema você recebe o software e o suporte padrão. Na oferta sob Controle fazemos a implantação completa, configuramos tudo com os dados do seu negócio e acompanhamos os primeiros 30 dias para garantir que a operação está rodando. É a forma mais rápida de ter resultado de verdade.
+          - generic [ref=f1e296]:
+            - button "Integra com iFood ou emite NFC-e?" [ref=f1e297] [cursor=pointer]
+            - region:
+              - generic [ref=f1e300]: Nesta versão não há integração nativa com iFood, Rappi, TEF ou emissão de NFC-e/SAT. O foco atual é o fluxo interno do estabelecimento + Cardápio Digital com PIX. Confirme na demonstração se há integrações planejadas para o seu caso.
+    - region "Pronto para ter a operação de caixa e pedidos sob controle?" [ref=f1e301]:
+      - generic [ref=f1e302]:
+        - heading "Pronto para ter a operação de caixa e pedidos sob controle?" [level=2] [ref=f1e303]
+        - paragraph [ref=f1e304]: "Fale agora com a FoxTail e escolha: só o sistema ou o pacote com acompanhamento de 30 dias."
+        - generic [ref=f1e305]:
+          - link "Iniciar conversa no WhatsApp com oferta completa" [ref=f1e306] [cursor=pointer]:
+            - /url: https://wa.me/5519982340763?text=Olá! Quero a oferta Operação de Caixa e Pedidos sob Controle
+            - text: Falar no WhatsApp
+          - link "Iniciar conversa no WhatsApp com oferta sob controle" [ref=f1e309] [cursor=pointer]:
+            - /url: https://wa.me/5519982340763?text=Olá! Quero saber mais sobre a oferta sob Controle
+            - text: Quero testar grátis
+  - contentinfo [ref=f1e310]:
+    - generic [ref=f1e311]:
+      - generic [ref=f1e312]:
+        - generic [ref=f1e313]:
+          - link "Sistema de Atendimento FoxTail Consulting" [ref=f1e314] [cursor=pointer]:
+            - /url: "#"
+            - generic [ref=f1e318]:
+              - text: Sistema de Atendimento
+              - generic [ref=f1e319]: FoxTail Consulting
+          - paragraph [ref=f1e320]: PDV web completo para restaurante, pizzaria, lanchonete e bar, com Cardápio Digital e pedido via PIX.
+        - navigation "Links do rodapé" [ref=f1e321]:
+          - heading "Produto" [level=4] [ref=f1e322]
+          - link "Funcionalidades" [ref=f1e323] [cursor=pointer]:
+            - /url: "#funcionalidades"
+          - link "Cardápio Digital" [ref=f1e324] [cursor=pointer]:
+            - /url: "#cardapio"
+          - link "Como funciona" [ref=f1e325] [cursor=pointer]:
+            - /url: "#como-funciona"
+          - link "Oferta" [ref=f1e326] [cursor=pointer]:
+            - /url: "#oferta"
+          - link "Planos" [ref=f1e327] [cursor=pointer]:
+            - /url: "#planos"
+          - link "FAQ" [ref=f1e328] [cursor=pointer]:
+            - /url: "#faq"
+        - generic [ref=f1e330]:
+          - heading "Fale com a FoxTail" [level=4] [ref=f1e331]
+          - paragraph [ref=f1e332]:
+            - text: "WhatsApp:"
+            - link "(19) 98234-0763" [ref=f1e333] [cursor=pointer]:
+              - /url: https://wa.me/5519982340763
+          - paragraph [ref=f1e334]: Desenvolvido por FoxTail Consulting
+      - generic [ref=f1e335]: © 2026 FoxTail Consulting. Todos os direitos reservados.
+      - generic [ref=f1e336]: PDV · Cardápio Digital · Pedido via PIX
+  - link "Falar no WhatsApp" [ref=f1e337] [cursor=pointer]:
+    - /url: https://wa.me/5519982340763?text=Olá! Vim pelo site e quero a oferta Operação de Caixa e Pedidos sob Controle

@@ -1,0 +1,22 @@
+- main [ref=f4e4]:
+  - generic [ref=f4e5]:
+    - generic [ref=f4e6]:
+      - generic "Idioma" [ref=f4e7]:
+        - button "PT" [ref=f4e8] [cursor=pointer]
+        - button "EN" [ref=f4e9] [cursor=pointer]
+      - generic "Escolha o tema" [ref=f4e10]:
+        - button "Casual" [ref=f4e11] [cursor=pointer]
+        - button "Galactic Empire" [ref=f4e12] [cursor=pointer]
+        - button "Rebel Alliance" [ref=f4e13] [cursor=pointer]
+    - paragraph [ref=f4e14]: CHATSOCKET / PRIVATE ROOMS
+    - heading "Converse sem deixar a chave escapar." [level=1] [ref=f4e15]
+    - paragraph [ref=f4e16]: Crie uma conta para proteger sua identidade e suas salas.
+    - generic [ref=f4e17]:
+      - generic [ref=f4e18]:
+        - text: Seu apelido
+        - textbox "Seu apelido" [ref=f4e19]
+      - generic [ref=f4e20]:
+        - text: Senha
+        - textbox "Senha" [ref=f4e21]
+      - button "Entrar" [ref=f4e22] [cursor=pointer]
+    - button "Ainda não tenho conta" [ref=f4e23] [cursor=pointer]

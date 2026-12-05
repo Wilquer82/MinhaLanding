@@ -1,0 +1,63 @@
+- generic [ref=f6e3]:
+  - link "Ir para o conteúdo" [ref=f6e4] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f6e5]:
+    - link "Baixador de MP3, início" [ref=f6e6] [cursor=pointer]:
+      - /url: ./
+      - generic [aria-hidden] [ref=f6e7]: mp3
+      - generic [ref=f6e8]: Baixador de MP3
+    - navigation "Ferramentas" [ref=f6e9]:
+      - button "Downloads" [ref=f6e10] [cursor=pointer]
+      - button "Encurtador de link" [ref=f6e15] [cursor=pointer]
+      - button "Gerador de QR Code" [ref=f6e20] [cursor=pointer]
+      - button "Conversor de vídeo" [ref=f6e28] [cursor=pointer]
+      - button "Ideias SaaS" [ref=f6e32] [cursor=pointer]
+    - button "Ativar tema escuro" [ref=f6e36] [cursor=pointer]
+  - main [ref=f6e39]:
+    - region "Baixe o app ou crie links e QR Codes." [ref=f6e40]:
+      - generic [ref=f6e41]:
+        - paragraph [ref=f6e42]: Aplicativos e ferramentas gratuitas
+        - heading "Baixe o app ou crie links e QR Codes." [level=1] [ref=f6e43]
+        - paragraph [ref=f6e44]: Escolha seu aplicativo ou use as ferramentas online, sem cadastro.
+        - generic "Benefícios" [ref=f6e45]:
+          - generic [ref=f6e46]: 100% Grátis
+          - generic [ref=f6e47]: Sem Cadastro
+          - generic [ref=f6e48]: QR Codes estáticos e permanentes
+      - region "Downloads" [ref=f6e49]:
+        - generic [ref=f6e50]:
+          - generic [ref=f6e51]:
+            - paragraph [ref=f6e52]: Instale no seu dispositivo
+            - heading "Downloads" [level=2] [ref=f6e53]
+          - paragraph [ref=f6e54]: Os instaladores são distribuídos pelas releases oficiais do projeto.
+        - generic [ref=f6e55]:
+          - article [ref=f6e56]:
+            - generic [ref=f6e57]: Windows
+            - heading "Aplicativo para Windows" [level=3] [ref=f6e58]
+            - paragraph [ref=f6e59]: Instalador desktop EXE · 104 MB.
+            - link "Baixar EXE" [ref=f6e60] [cursor=pointer]:
+              - /url: https://baixador-mp3-api.onrender.com/api/installers/windows
+          - article [ref=f6e64]:
+            - generic [ref=f6e65]: Android
+            - heading "Aplicativo para Android" [level=3] [ref=f6e66]
+            - paragraph [ref=f6e67]: APK de teste (build debug) · 89 MB.
+            - link "Baixar APK" [ref=f6e68] [cursor=pointer]:
+              - /url: https://baixador-mp3-api.onrender.com/api/installers/android
+      - region "Ferramentas de links" [ref=f6e72]:
+        - generic [ref=f6e74]:
+          - paragraph [ref=f6e75]: Sem instalar nada
+          - heading "Ferramentas de links" [level=2] [ref=f6e76]
+        - generic [ref=f6e77]:
+          - button "Conversor de vídeo Converta vídeos para GIF, MP4, WebM ou áudio." [ref=f6e78] [cursor=pointer]:
+            - generic [ref=f6e81]:
+              - strong [ref=f6e82]: Conversor de vídeo
+              - generic [ref=f6e83]: Converta vídeos para GIF, MP4, WebM ou áudio.
+          - button "Encurtador de Link Crie links curtos e acompanhe cliques." [ref=f6e84] [cursor=pointer]:
+            - generic [ref=f6e88]:
+              - strong [ref=f6e89]: Encurtador de Link
+              - generic [ref=f6e90]: Crie links curtos e acompanhe cliques.
+          - button "Gerador de QR Code Crie QR Codes estáticos que não expiram." [ref=f6e91] [cursor=pointer]:
+            - generic [ref=f6e98]:
+              - strong [ref=f6e99]: Gerador de QR Code
+              - generic [ref=f6e100]: Crie QR Codes estáticos que não expiram.
+  - contentinfo [ref=f6e101]:
+    - paragraph [ref=f6e102]: "QR Codes estáticos: permanentes e sem expiração."

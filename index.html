@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Fox Tail Consultoria | Sistemas, Automação e Reforma Tributária</title>
   <meta name="description" content="PDV para restaurante e gráfica, ERP de construção, agenda de atendimentos, chat web, automação de dados e ferramentas de Reforma Tributária para contadores. Demonstração online e implantação acompanhada.">
-  <meta name="theme-color" content="#f97316">
+  <meta name="theme-color" content="#0f766e">
 
   <!-- Open Graph / compartilhamento -->
   <meta property="og:type" content="website">
@@ -59,10 +59,10 @@
   <style>
     :root {
       --primary: #0f172a;
-      --accent: #f97316;
-      --accent-dark: #ea580c;
-      --accent-soft: #ffedd5;
-      --light: #f8fafc;
+      --accent: #0f766e;
+      --accent-dark: #115e59;
+      --accent-soft: #e6f4f2;
+      --light: #f6f8fa;
       --gray: #64748b;
       --line: #e2e8f0;
       --whatsapp: #25D366;
@@ -82,24 +82,24 @@
       overflow-x: hidden;
     }
 
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(30px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
     @keyframes pulse {
       0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
       70% { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); }
       100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
     }
 
-    .animate { animation: fadeUp 0.8s ease forwards; }
-    .js-hidden { opacity: 0; animation-play-state: paused; }
-    .delay-1 { animation-delay: 0.15s; }
-    .delay-2 { animation-delay: 0.3s; }
-    .delay-3 { animation-delay: 0.45s; }
-    .delay-4 { animation-delay: 0.6s; }
-    .delay-5 { animation-delay: 0.75s; }
+    .animate {
+      opacity: 1;
+      transform: none;
+      transition: opacity 0.45s ease-out, transform 0.45s ease-out;
+    }
+    .animate.js-hidden { opacity: 0; transform: translateY(18px); }
+    .animate.is-visible { opacity: 1; transform: translateY(0); }
+    .delay-1 { transition-delay: 0.06s; }
+    .delay-2 { transition-delay: 0.12s; }
+    .delay-3 { transition-delay: 0.18s; }
+    .delay-4 { transition-delay: 0.24s; }
+    .delay-5 { transition-delay: 0.3s; }
 
     /* ===== Header ===== */
     header {
@@ -136,7 +136,7 @@
     .logo-icon {
       width: 38px;
       height: 38px;
-      background: linear-gradient(135deg, #f97316, #ea580c);
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
       border-radius: 10px;
       display: flex;
       align-items: center;
@@ -173,15 +173,18 @@
     .nav-cta:hover {
       background: var(--accent-dark);
       transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(249, 115, 22, 0.3);
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.22);
     }
 
     /* ===== Hero ===== */
     .hero {
-      padding: 84px 24px 56px;
+      padding: 76px 24px 56px;
       max-width: 1200px;
       margin: 0 auto;
-      text-align: center;
+      display: grid;
+      grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+      align-items: center;
+      column-gap: 48px;
     }
 
     .hero h1 {
@@ -190,8 +193,8 @@
       line-height: 1.15;
       margin-bottom: 20px;
       max-width: 920px;
-      margin-left: auto;
-      margin-right: auto;
+      margin-left: 0;
+      margin-right: 0;
     }
 
     .hero h1 span { color: var(--accent); }
@@ -201,14 +204,14 @@
       color: var(--gray);
       margin-bottom: 32px;
       max-width: 720px;
-      margin-left: auto;
-      margin-right: auto;
+      margin-left: 0;
+      margin-right: 0;
     }
 
     .hero-buttons {
       display: flex;
       gap: 16px;
-      justify-content: center;
+      justify-content: flex-start;
       flex-wrap: wrap;
     }
 
@@ -229,7 +232,7 @@
     .btn-primary:hover {
       background: var(--accent-dark);
       transform: translateY(-3px);
-      box-shadow: 0 12px 25px rgba(249, 115, 22, 0.35);
+      box-shadow: 0 12px 25px rgba(15, 118, 110, 0.24);
     }
 
     .btn-secondary {
@@ -248,10 +251,11 @@
     /* ===== Stats strip ===== */
     .stats {
       max-width: 1100px;
-      margin: 24px auto 0;
+      margin: 36px auto 0;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 16px;
+      grid-column: 1 / -1;
     }
 
     .stat {
@@ -266,7 +270,7 @@
     .stat span { font-size: 0.85rem; color: var(--gray); }
 
     /* ===== Sections ===== */
-    .section { padding: 72px 24px; }
+    .section { padding: 88px 24px; }
 
     .section-header {
       text-align: center;
@@ -283,7 +287,7 @@
     .section-header p { color: var(--gray); font-size: 1.1rem; }
 
     .contadores { background: white; }
-    .automacao { background: white; }
+    .automacao { background: var(--light); }
 
     /* ===== Grids ===== */
     .grid-demo, .grid-contadores, .grid-auto {
@@ -294,6 +298,16 @@
       gap: 24px;
     }
 
+    .grid-demo:not(.gallery) {
+      max-width: 900px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid-contadores {
+      max-width: 980px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .grid-auto { grid-template-columns: repeat(3, 1fr); }
 
     /* ===== Cards ===== */
@@ -301,9 +315,10 @@
       background: white;
       border-radius: var(--radius);
       padding: 28px 26px;
-      transition: all 0.35s ease;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, opacity 0.2s ease;
       border: 1px solid #f1f5f9;
       height: 100%;
+      min-width: 0;
       display: flex;
       flex-direction: column;
       box-shadow: 0 4px 12px rgba(0,0,0,0.03);
@@ -312,30 +327,71 @@
     .contadores .card, .automacao .card { background: var(--light); }
 
     .card:hover {
-      transform: translateY(-8px);
+      transform: translateY(-4px);
       box-shadow: var(--shadow);
-      border-color: #fed7aa;
+      border-color: #a7d8d1;
     }
+
+    .card:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14), var(--shadow);
+    }
+
+    .card[hidden] { display: none !important; }
+    .card.filter-in { opacity: 0; transform: translateY(8px); }
+    .card.filter-out { opacity: 0; transform: translateY(8px); pointer-events: none; }
+
+    .card-preview {
+      display: block;
+      height: 164px;
+      margin: -28px -26px 20px;
+      overflow: hidden;
+      background: #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .card-thumb {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover .card-thumb { transform: scale(1.025); }
 
     .card-icon {
       width: 52px;
       height: 52px;
-      background: linear-gradient(135deg, #ffedd5, #fed7aa);
+      flex: 0 0 52px;
+      background: var(--accent-soft);
+      border: 1px solid #c8e5e0;
       border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.5rem;
+      color: var(--accent-dark);
       margin-bottom: 18px;
     }
 
+    .card-icon svg { width: 25px; height: 25px; }
     .card h3 { font-size: 1.2rem; margin-bottom: 10px; font-weight: 700; }
-    .card p { color: var(--gray); font-size: 0.96rem; flex: 1; }
+    .card p {
+      color: var(--gray);
+      font-size: 0.96rem;
+      flex: 1;
+      max-width: 42ch;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+      overflow: hidden;
+    }
 
     .badge {
       display: inline-block;
       background: var(--accent-soft);
-      color: #c2410c;
+      color: var(--accent-dark);
       font-size: 0.78rem;
       font-weight: 700;
       padding: 4px 12px;
@@ -351,11 +407,13 @@
       font-weight: 600;
       padding: 3px 10px;
       border-radius: 20px;
-      background: #eff6ff;
-      color: #1d4ed8;
+      background: #f1f5f9;
+      color: #475569;
     }
 
     .tag.neutral { background: #f1f5f9; color: #475569; }
+    .tag-row .tag, .tag-row .pill { font-size: 0.7rem; }
+    .tag-row .tag:nth-child(n + 3), .tag-row .pill:nth-child(n + 3) { display: none; }
 
     .demo-link {
       margin-top: 18px;
@@ -372,6 +430,10 @@
 
     .demo-link:hover { color: var(--accent-dark); text-decoration: underline; }
     .demo-link svg { width: 16px; height: 16px; }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid rgba(15, 118, 110, 0.7);
+      outline-offset: 3px;
+    }
 
     .price-note { margin-top: 14px; font-size: 0.85rem; color: var(--gray); }
     .price-note strong { color: var(--primary); }
@@ -559,19 +621,20 @@
     .eyebrow {
       display: inline-block;
       background: var(--accent-soft);
-      color: #c2410c;
+      color: var(--accent-dark);
       font-weight: 700;
       font-size: 0.8rem;
       letter-spacing: 0.08em;
+      font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
       text-transform: uppercase;
       padding: 6px 14px;
       border-radius: 30px;
       margin-bottom: 14px;
     }
     .pill { display: inline-block; font-size: 0.76rem; font-weight: 700; padding: 4px 12px; border-radius: 20px; }
-    .pill-open { background: #dcfce7; color: #15803d; }
-    .pill-prep { background: #fef3c7; color: #b45309; }
-    .pill-free { background: #eff6ff; color: #1d4ed8; }
+    .pill-open { background: var(--accent-soft); color: var(--accent-dark); }
+    .pill-prep { background: #f1f5f9; color: #475569; }
+    .pill-free { background: #f1f5f9; color: #475569; }
     .demo-actions {
       margin-top: 18px;
       border-top: 1px solid #f1f5f9;
@@ -597,17 +660,182 @@
     .btn-demo:hover {
       background: var(--accent-dark);
       transform: translateY(-2px);
-      box-shadow: 0 10px 22px rgba(249, 115, 22, 0.28);
+      box-shadow: 0 10px 22px rgba(15, 118, 110, 0.22);
     }
     .btn-demo svg { width: 15px; height: 15px; }
     .demo-actions .wa-link { margin-top: 0; }
     .gallery .card { justify-content: flex-start; }
+    .icon-library { display: none; }
+    .grid-demo.gallery { display: block; }
+    .track-group {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      margin: 0 auto 54px;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .track-group.filter-out { opacity: 0; transform: translateY(8px); pointer-events: none; }
+    .track-group:last-child { margin-bottom: 0; }
+    .track-group[hidden] { display: none; }
+    .track-heading { grid-column: 1 / -1; margin: 0 0 2px; }
+    .track-heading .eyebrow { margin-bottom: 8px; }
+    .track-heading p { max-width: 60ch; color: var(--gray); margin: 0; }
+    .track-group[data-group="systems"] > .card:last-child { grid-column: 2; }
+    .track-group[data-group="tools"] {
+      max-width: 900px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .track-group[data-group="upcoming"] {
+      max-width: 760px;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .track-group[data-group="upcoming"] > .card { grid-column: 1; }
+    .demo-filter { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+    .demo-filter:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .track-group .card p { max-width: 52ch; }
+
+    .hero-visual {
+      min-width: 0;
+      min-height: 340px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      isolation: isolate;
+    }
+
+    .hero-window {
+      position: absolute;
+      overflow: hidden;
+      background: white;
+      border: 1px solid #dbe2ea;
+      border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.2);
+    }
+
+    .hero-window-main {
+      z-index: 2;
+      width: 78%;
+      right: 3%;
+      top: 4%;
+      transform: rotate(1.4deg);
+    }
+
+    .hero-window-secondary {
+      z-index: 1;
+      width: 58%;
+      left: 0;
+      bottom: 1%;
+      transform: rotate(-3deg);
+    }
+
+    .window-bar {
+      height: 34px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 12px;
+      color: #64748b;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      background: #fff;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .window-bar i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #cbd5e1;
+    }
+
+    .window-bar i:first-child { background: #fda4af; }
+    .window-bar i:nth-child(2) { background: #fcd34d; }
+    .window-bar i:nth-child(3) { background: #86efac; margin-right: 5px; }
+    .window-bar span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+    .hero-window img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .demo-filters {
+      max-width: 1200px;
+      margin: 0 auto 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .demo-filter {
+      min-height: 42px;
+      padding: 9px 16px;
+      color: #475569;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .demo-filter:hover { border-color: #a7d8d1; color: var(--accent-dark); transform: translateY(-1px); }
+    .demo-filter[aria-pressed="true"] { color: white; background: var(--primary); border-color: var(--primary); }
+    .grid-demo > .card.is-last-single, .grid-contadores > .card.is-last-single {
+      grid-column: 1 / -1;
+      justify-self: center;
+      width: min(100%, calc((100% - 24px) / 2));
+    }
+    .grid-auto > .card.is-last-single {
+      grid-column: 1 / -1;
+      justify-self: center;
+      width: min(100%, calc((100% - 48px) / 3));
+    }
+
+    .grid-contadores .card {
+      display: grid;
+      grid-template-columns: 52px minmax(0, 1fr);
+      column-gap: 18px;
+      align-content: start;
+      border: 0;
+      border-left: 3px solid var(--accent);
+      border-radius: 0;
+      box-shadow: none;
+      padding: 18px 22px;
+      background: transparent;
+    }
+    .grid-contadores .card:hover { transform: none; box-shadow: none; background: var(--light); }
+
+    .grid-contadores .badge { grid-column: 1 / -1; width: fit-content; }
+    .grid-contadores .card-icon { grid-column: 1; grid-row: 2 / span 2; }
+    .grid-contadores .card h3 { grid-column: 2; grid-row: 2; align-self: end; }
+    .grid-contadores .card p { grid-column: 2; grid-row: 3; }
+    .grid-contadores .card .wa-link { grid-column: 1 / -1; margin-top: 18px; }
 
     /* ===== Responsive ===== */
     @media (max-width: 960px) {
       .grid-demo, .grid-contadores, .grid-auto { grid-template-columns: repeat(2, 1fr); }
+      .grid-demo:not(.gallery) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .track-group { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .track-group[data-group="systems"] > .card:last-child { grid-column: auto; }
+      .track-group[data-group="tools"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .track-group[data-group="upcoming"] { grid-template-columns: minmax(0, 1fr); }
+      .grid-demo > .card.is-last-single, .grid-contadores > .card.is-last-single, .grid-auto > .card.is-last-single {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: min(100%, calc((100% - 24px) / 2));
+      }
       .stats { grid-template-columns: repeat(2, 1fr); }
       .steps { grid-template-columns: 1fr; }
+      .hero { column-gap: 28px; }
+      .hero-visual { min-height: 300px; }
       .menu-toggle { display: flex; }
       .nav-links {
         display: none;
@@ -630,85 +858,222 @@
     @media (max-width: 600px) {
       .header-inner { padding: 12px 18px; }
       .nav-cta { padding: 8px 16px; font-size: 0.88rem; }
-      .hero { padding: 56px 18px 40px; }
+      .hero {
+        padding: 52px 18px 38px;
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 14px;
+        text-align: center;
+      }
+      .hero h1, .hero p { margin-left: auto; margin-right: auto; }
+      .hero-buttons { justify-content: center; }
+      .hero-visual { min-height: 250px; width: min(100%, 430px); margin: 0 auto; }
+      .hero-window-main { width: 78%; right: 2%; }
+      .hero-window-secondary { width: 58%; left: 1%; }
+      .window-bar { height: 28px; font-size: 0.58rem; }
+      .stats { margin-top: 10px; }
       .grid-demo, .grid-contadores, .grid-auto { grid-template-columns: 1fr; }
+      .grid-demo:not(.gallery) { grid-template-columns: 1fr; }
+      .track-group, .track-group[data-group="tools"], .track-group[data-group="upcoming"] { grid-template-columns: 1fr; }
+      .track-group[data-group="systems"] > .card:last-child { grid-column: 1; }
+      .grid-demo > .card.is-last-single, .grid-contadores > .card.is-last-single, .grid-auto > .card.is-last-single {
+        grid-column: 1;
+        width: 100%;
+      }
+      .grid-contadores .card { grid-template-columns: 44px minmax(0, 1fr); column-gap: 14px; }
+      .grid-contadores .card-icon { width: 44px; height: 44px; flex-basis: 44px; }
+      .card-preview { height: 180px; }
       .stats { grid-template-columns: 1fr 1fr; gap: 12px; }
       .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
-      .section { padding: 56px 18px; }
+      .demo-filters { justify-content: flex-start; overflow-x: auto; flex-wrap: nowrap; margin-left: -18px; margin-right: -18px; padding: 0 18px 6px; }
+      .demo-filter { flex: 0 0 auto; }
+      .section { padding: 64px 18px; }
       .cta { padding: 64px 18px; }
       .whatsapp-float { bottom: 20px; right: 20px; width: 56px; height: 56px; }
+    }
+
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      max-width: 1120px;
+      margin: 30px auto 0;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      background: white;
+    }
+
+    .trust-item {
+      min-height: 76px;
+      padding: 15px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #475569;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .trust-item + .trust-item { border-left: 1px solid var(--line); }
+    .trust-item svg { width: 19px; height: 19px; flex: 0 0 19px; color: var(--accent); }
+    .trust-item strong {
+      display: block;
+      color: var(--primary);
+      font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .nav-links { flex: 1; justify-content: center; }
+
+    .nav-cta { background: var(--accent); }
+
+    .tag, .pill {
+      font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+      letter-spacing: 0.01em;
+    }
+
+    .steps { gap: 18px; }
+    .step { border-left: 3px solid var(--accent); }
+
+    @media (max-width: 960px) {
+      .trust-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .trust-item:nth-child(3) { border-left: 0; border-top: 1px solid var(--line); }
+      .trust-item:nth-child(4) { border-top: 1px solid var(--line); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+      .animate, .animate.js-hidden { opacity: 1; transform: none; }
+      .track-group.filter-out { opacity: 1; transform: none; }
+    }
+
+    @media (max-width: 600px) {
+      .trust-strip { grid-template-columns: 1fr; }
+      .trust-item + .trust-item { border-left: 0; border-top: 1px solid var(--line); }
     }
   </style>
 </head>
 <body>
+  <svg aria-hidden="true" class="icon-library" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-utensils" viewBox="0 0 24 24"><path d="M3 2v7a4 4 0 0 0 4 4v9M7 2v7M11 2v7a4 4 0 0 1-4 4M17 2v20M17 2c2.2 2 4 4.5 4 7v2h-4"/></symbol>
+    <symbol id="icon-printer" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6zM18 12h.01"/></symbol>
+    <symbol id="icon-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18M8 15h.01M12 15h.01M16 15h.01M8 18h.01M12 18h.01"/></symbol>
+    <symbol id="icon-message" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 9.5 9.5 0 0 1-3.8-.8L3 21l1.8-5.7a8.4 8.4 0 0 1-.8-3.8A8.5 8.5 0 0 1 12.5 3a8.4 8.4 0 0 1 8.5 8.5Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></symbol>
+    <symbol id="icon-form" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h4"/></symbol>
+    <symbol id="icon-toolbox" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18M10 12v2h4v-2"/></symbol>
+    <symbol id="icon-building" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 10h.01M15 10h.01M9 14h.01M15 14h.01M10 21v-4h4v4"/></symbol>
+    <symbol id="icon-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 14l4-4 4 3 6-7"/><path d="M17 6h4v4"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="icon-spider" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 8V3M8.8 9.6 5 6M8 12H3M8.8 14.4 5 18M12 16v5m3.2-6.6L19 18m-3-6h5m-5.8-2.4L19 6"/></symbol>
+    <symbol id="icon-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="icon-wallet" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 9h18M16 14h2"/></symbol>
+    <symbol id="icon-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18M10 12v2h4v-2"/></symbol>
+    <symbol id="icon-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 4v4M9 13h.01M15 13h.01M9 17h6M2 13h2m16 0h2"/></symbol>
+    <symbol id="icon-monitor" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></symbol>
+    <symbol id="icon-settings" viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.6.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.6-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.9l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.6-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.6.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.9Z"/></symbol>
+  </svg>
 
   <!-- Header -->
   <header>
     <div class="header-inner">
       <a href="#" class="logo" aria-label="Fox Tail Consultoria, início">
-        <img class="logo-mark" src="assets/logo-mark.svg" alt="Símbolo da Fox Tail Consultoria">
+        <img class="logo-mark" src="assets/logo-mark.svg" alt="">
         Fox Tail Consultoria
       </a>
-      <nav class="nav-links" id="navLinks">
+      <nav class="nav-links" id="navLinks" aria-label="Navegação principal">
         <a href="#sistemas">Sistemas</a>
-        <a href="#projetos">Projetos</a>
+        <a href="#ferramentas">Ferramentas</a>
+        <a href="#projetos">Soluções</a>
         <a href="#contadores">Contadores</a>
-        <a href="#automacao">Automação e IA</a>
         <a href="#como-funciona">Como funciona</a>
       </nav>
       <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
-      <a href="#contato" class="nav-cta">Falar conosco</a>
+      <a href="#contato" class="nav-cta">Solicitar proposta</a>
     </div>
   </header>
 
   <!-- Hero -->
   <section class="hero">
-    <h1 class="animate">Sistemas prontos para o seu negócio, <span>com consultoria de implantação</span></h1>
-    <p class="animate delay-1">
-      PDV para restaurante e gráfica, ERP de construção, agenda de atendimentos, chat web e ferramentas de Reforma Tributária. Demonstração online, 100% web, com acompanhamento de implantação.
-    </p>
-    <div class="hero-buttons animate delay-2">
-      <a href="#contato" class="btn-primary">Solicitar proposta</a>
-      <a href="#sistemas" class="btn-secondary">Ver demonstrações</a>
+    <div class="hero-copy">
+      <span class="eyebrow animate">Fox Tail Consultoria · Soluções web</span>
+      <h1 class="animate">Tecnologia que organiza a operação e <span>acompanha o crescimento</span></h1>
+      <p class="animate delay-1">
+        Sistemas prontos, ferramentas web e soluções corporativas, com demonstrações online e implantação acompanhada.
+      </p>
+      <div class="hero-buttons animate delay-2">
+        <a href="#contato" class="btn-primary">Solicitar proposta</a>
+        <a href="#sistemas" class="btn-secondary">Explorar soluções</a>
+      </div>
+    </div>
+
+    <div class="hero-visual animate delay-2" role="group" aria-label="Prévias visuais do PDV Restaurante e do ConstruERP">
+      <div class="hero-window hero-window-main">
+        <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>ConstruERP · Painel</span></div>
+        <img src="assets/demo-construerp.png" alt="Painel do ConstruERP com visão geral de obras" fetchpriority="high">
+      </div>
+      <div class="hero-window hero-window-secondary">
+        <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>PDV Restaurante</span></div>
+        <img src="assets/demo-restaurante.png" alt="Prévia do sistema PDV Restaurante">
+      </div>
     </div>
 
     <div class="stats animate delay-3">
-      <div class="stat"><strong>7 demos web</strong><span>abertos para teste no navegador</span></div>
+      <div class="stat"><strong>6 recursos web</strong><span>disponíveis para testar no navegador</span></div>
       <div class="stat"><strong>100% web</strong><span>sem instalação no seu computador</span></div>
       <div class="stat"><strong>30 dias</strong><span>de acompanhamento nos planos com suporte</span></div>
       <div class="stat"><strong>Para empresas</strong><span>e escritórios contábeis</span></div>
     </div>
   </section>
 
+  <div class="trust-strip" aria-label="Como trabalhamos">
+    <div class="trust-item"><svg aria-hidden="true"><use href="#icon-check"></use></svg><span><strong>Teste aberto</strong>Sem cadastro</span></div>
+    <div class="trust-item"><svg aria-hidden="true"><use href="#icon-file"></use></svg><span><strong>Dados fictícios</strong>Ambiente isolado</span></div>
+    <div class="trust-item"><svg aria-hidden="true"><use href="#icon-briefcase"></use></svg><span><strong>Implantação</strong>Configuração sob medida</span></div>
+    <div class="trust-item"><svg aria-hidden="true"><use href="#icon-wallet"></use></svg><span><strong>Pós-implantação</strong>Acompanhamento disponível</span></div>
+  </div>
+
   <!-- Sistemas com demo ao vivo -->
   <section class="section" id="sistemas">
     <div class="section-header">
-      <span class="eyebrow animate">Demonstrações ao vivo</span>
-      <h2 class="animate">Teste os sistemas no navegador, sem instalar nada</h2>
-      <p class="animate delay-1">Cada cartão é um sistema real da consultoria, aberto para avaliação. Abra a demonstração, explore o fluxo e peça a proposta com a configuração do seu negócio.</p>
+      <span class="eyebrow animate">Arquitetura de soluções</span>
+      <h2 class="animate">Tecnologia para cada etapa da operação</h2>
+      <p class="animate delay-1">Sistemas prontos, utilitários web e projetos especializados, reunidos em trilhas claras.</p>
     </div>
 
     <p class="demo-note">Dados fictícios nas demonstrações · não é necessário cadastro · as áreas administrativas dos clientes reais permanecem protegidas.</p>
 
+    <div class="demo-filters animate" role="group" aria-label="Filtrar soluções por categoria">
+      <button class="demo-filter" type="button" data-filter="all" aria-pressed="true">Todos</button>
+      <button class="demo-filter" type="button" data-filter="systems" aria-pressed="false">Sistemas prontos</button>
+      <button class="demo-filter" type="button" data-filter="tools" aria-pressed="false">Ferramentas</button>
+      <a class="demo-filter" href="#contadores">Contadores</a>
+      <button class="demo-filter" type="button" data-filter="upcoming" aria-pressed="false">Em breve</button>
+    </div>
+
     <div class="grid-demo gallery">
-      <div class="card animate delay-1">
+      <div class="track-group" data-group="systems">
+        <div class="track-heading">
+          <span class="eyebrow">Sistemas prontos para operação</span>
+          <p>Aplicações prontas para testar e adaptar ao seu fluxo de trabalho.</p>
+        </div>
+      <div class="card animate delay-1" data-category="systems">
         <div class="tag-row">
           <span class="pill pill-open">Demo aberta</span>
-          <span class="tag neutral">Restaurantes</span><span class="tag neutral">Pizzarias</span><span class="tag neutral">Lanchonetes</span>
+          <span class="tag neutral">Restaurantes</span>
         </div>
-        <div class="card-icon">🍽️</div>
+        <div class="card-preview"><img class="card-thumb" src="assets/demo-restaurante.png" alt="Tela do PDV Restaurante" loading="lazy" decoding="async"></div>
+        <div class="card-icon" aria-hidden="true"><svg><use href="#icon-utensils"></use></svg></div>
         <h3>PDV Restaurante · Cardápio Digital com PIX</h3>
-        <p>Comandas digitais, mesas com QR Code, painel de cozinha em tempo real, módulo de entregador e fechamento de caixa. O cliente pede pelo link do cardápio e paga via PIX.</p>
+        <p>Gerencie comandas, pedidos, cozinha e fechamento de caixa. O cliente pode pedir pelo cardápio digital e pagar via PIX.</p>
         <div class="tag-row" style="margin-top:auto;">
-          <span class="tag neutral">Comandas</span><span class="tag neutral">Cozinha</span><span class="tag neutral">PIX</span><span class="tag neutral">Entregas</span>
+          <span class="tag neutral">Comandas</span><span class="tag neutral">PIX</span>
         </div>
         <div class="demo-actions">
-        <a class="demo-link" href="https://landing-food.onrender.com/" target="_blank" rel="noopener noreferrer">
-          Ver página comercial
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
-        </a>
           <a class="btn-demo" href="https://restaurante-pdv.onrender.com/" target="_blank" rel="noopener noreferrer">
             Abrir demonstração
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
@@ -719,16 +1084,17 @@
           </a>
         </div>
       </div>
-      <div class="card animate delay-2">
+      <div class="card animate delay-2" data-category="systems">
         <div class="tag-row">
           <span class="pill pill-open">Demo aberta</span>
-          <span class="tag neutral">Gráficas</span><span class="tag neutral">Papelarias</span><span class="tag neutral">Impressão</span>
+          <span class="tag neutral">Gráficas</span>
         </div>
-        <div class="card-icon">🖨️</div>
+        <div class="card-preview"><img class="card-thumb" src="assets/demo-grafica.png" alt="Tela do PDV Gráfica Rápida" loading="lazy" decoding="async"></div>
+        <div class="card-icon" aria-hidden="true"><svg><use href="#icon-printer"></use></svg></div>
         <h3>PDV Gráfica Rápida · Preço por m²</h3>
-        <p>Calculadora de banner, adesivo e fachada por dimensão, orçamentos com aprovação, produção em kanban, controle de fiado por cliente e caixa com relatórios.</p>
+        <p>Calcule preços por dimensão, envie orçamentos para aprovação e acompanhe a produção e o financeiro.</p>
         <div class="tag-row" style="margin-top:auto;">
-          <span class="tag neutral">Calculadora m²</span><span class="tag neutral">Kanban</span><span class="tag neutral">Fiado</span><span class="tag neutral">Financeiro</span>
+          <span class="tag neutral">Preço por m²</span><span class="tag neutral">Kanban</span>
         </div>
         <div class="demo-actions">
           <a class="btn-demo" href="https://graficarapida.onrender.com/" target="_blank" rel="noopener noreferrer">
@@ -741,16 +1107,17 @@
           </a>
         </div>
       </div>
-      <div class="card animate delay-3">
+      <div class="card animate delay-3" data-category="systems">
         <div class="tag-row">
           <span class="pill pill-open">Demo aberta</span>
-          <span class="tag neutral">Barbearias</span><span class="tag neutral">Salões</span><span class="tag neutral">Pet shops</span><span class="tag neutral">Massagem</span>
+          <span class="tag neutral">Prestadores de serviço</span>
         </div>
-        <div class="card-icon">📅</div>
+        <div class="card-preview"><img class="card-thumb" src="assets/demo-agenda.png" alt="Tela da agenda de atendimentos" loading="lazy" decoding="async"></div>
+        <div class="card-icon" aria-hidden="true"><svg><use href="#icon-calendar"></use></svg></div>
         <h3>Agenda para Prestadores de Serviço</h3>
-        <p>Agendamento público em 4 passos: profissional, serviço com preço e duração, data e horário, e confirmação com nome e telefone. A área do profissional continua com acesso próprio.</p>
+        <p>Deixe os clientes escolherem profissional, serviço e horário e confirmarem o agendamento online.</p>
         <div class="tag-row" style="margin-top:auto;">
-          <span class="tag neutral">Agendamento online</span><span class="tag neutral">Lembretes</span><span class="tag neutral">Multi-ramo</span>
+          <span class="tag neutral">Agendamento online</span><span class="tag neutral">Lembretes</span>
         </div>
         <div class="demo-actions">
           <a class="btn-demo" href="https://sistemaagendamentos.onrender.com/agendar" target="_blank" rel="noopener noreferrer">
@@ -763,16 +1130,17 @@
           </a>
         </div>
       </div>
-      <div class="card animate delay-2">
+      <div class="card animate delay-2" data-category="systems">
         <div class="tag-row">
           <span class="pill pill-open">Demo aberta</span>
-          <span class="tag neutral">Atendimento</span><span class="tag neutral">Suporte interno</span>
+          <span class="tag neutral">Atendimento</span>
         </div>
-        <div class="card-icon">💬</div>
+        <div class="card-preview"><img class="card-thumb" src="assets/demo-chat.png" alt="Tela inicial do Chat Web" loading="lazy" decoding="async"></div>
+        <div class="card-icon" aria-hidden="true"><svg><use href="#icon-message"></use></svg></div>
         <h3>Chat Web com Salas Privadas</h3>
-        <p>Chat em tempo real com salas privadas, troca de idioma português/inglês e temas visuais prontos. Estrutura para atendimento ao cliente, suporte da equipe ou comunidade da marca.</p>
+        <p>Converse em tempo real em salas privadas, com suporte a português e inglês e temas visuais personalizáveis.</p>
         <div class="tag-row" style="margin-top:auto;">
-          <span class="tag neutral">React · Node.js</span><span class="tag neutral">Socket.IO</span><span class="tag neutral">PT/EN</span><span class="tag neutral">Temas</span>
+          <span class="tag neutral">Salas privadas</span><span class="tag neutral">PT / EN</span>
         </div>
         <div class="demo-actions">
           <a class="btn-demo" href="https://webchat-mongo-socket-io-nodejs-reactjs.onrender.com/" target="_blank" rel="noopener noreferrer">
@@ -785,16 +1153,23 @@
           </a>
         </div>
       </div>
-      <div class="card animate delay-3">
+      </div>
+      <div class="track-group" id="ferramentas" data-group="tools">
+      <div class="track-heading">
+        <span class="eyebrow">Ferramentas e utilitários web</span>
+        <p>Recursos práticos que funcionam direto no navegador.</p>
+      </div>
+      <div class="card animate delay-3" data-category="tools">
         <div class="tag-row">
           <span class="pill pill-open">Demo aberta</span>
-          <span class="tag neutral">Ferramenta web</span><span class="tag neutral">Sem cadastro</span>
+          <span class="tag neutral">Formulários</span>
         </div>
-        <div class="card-icon">📋</div>
+        <div class="card-preview"><img class="card-thumb" src="assets/demo-formcreator.png" alt="Editor visual FormConstructor" loading="lazy" decoding="async"></div>
+        <div class="card-icon" aria-hidden="true"><svg><use href="#icon-form"></use></svg></div>
         <h3>FormConstructor · Editor Visual de Formulários</h3>
-        <p>Editor com arrastar e soltar: seis tipos de campo, modal de configuração, prévia ao vivo e exportação/importação de modelo em JSON. Funciona no navegador, sem instalação.</p>
+        <p>Crie formulários com editor visual, confira a prévia em tempo real e exporte modelos em JSON.</p>
         <div class="tag-row" style="margin-top:auto;">
-          <span class="tag neutral">Drag-and-drop</span><span class="tag neutral">Modelo JSON</span><span class="tag neutral">Prévia ao vivo</span>
+          <span class="tag neutral">Editor visual</span><span class="tag neutral">Exportação JSON</span>
         </div>
         <div class="demo-actions">
           <a class="btn-demo" href="https://formcreatorwill.netlify.app/" target="_blank" rel="noopener noreferrer">
@@ -807,16 +1182,17 @@
           </a>
         </div>
       </div>
-      <div class="card animate delay-1">
+      <div class="card animate delay-1" data-category="tools">
         <div class="tag-row">
           <span class="pill pill-free">Ferramenta gratuita</span>
-          <span class="tag neutral">Encurtador</span><span class="tag neutral">QR Code</span>
+          <span class="tag neutral">Links e QR Code</span>
         </div>
-        <div class="card-icon">🧰</div>
+        <div class="card-preview"><img class="card-thumb" src="assets/demo-encurtador.png" alt="Tela do Encurtador de Links e QR Code" loading="lazy" decoding="async"></div>
+        <div class="card-icon" aria-hidden="true"><svg><use href="#icon-toolbox"></use></svg></div>
         <h3>Encurtador de Links e QR Code</h3>
-        <p>Encurte links com contagem de cliques, gere QR Codes estáticos permanentes e baixe instaladores Windows e Android. Uso direto no navegador, sem cadastro.</p>
+        <p>Encurte links, acompanhe cliques e gere QR Codes para compartilhar seus endereços.</p>
         <div class="tag-row" style="margin-top:auto;">
-          <span class="tag neutral">Contador de cliques</span><span class="tag neutral">QR Code</span><span class="tag neutral">Instaladores</span>
+          <span class="tag neutral">Cliques</span><span class="tag neutral">QR Code</span>
         </div>
         <div class="demo-actions">
           <a class="btn-demo" href="https://baixador-mp3-frontend.onrender.com/" target="_blank" rel="noopener noreferrer">
@@ -829,22 +1205,25 @@
           </a>
         </div>
       </div>
-      <div class="card animate delay-2">
+      </div>
+      <div class="track-group" data-group="upcoming">
+      <div class="track-heading">
+        <span class="eyebrow">Soluções corporativas e sob medida</span>
+        <p>Projetos especializados para operações que exigem fluxos próprios.</p>
+      </div>
+      <div class="card animate delay-2" data-category="upcoming">
         <div class="tag-row">
           <span class="pill pill-prep">Em preparação</span>
-          <span class="tag neutral">Construtoras</span><span class="tag neutral">Obras</span>
+          <span class="tag neutral">Construção</span>
         </div>
-        <div class="card-icon">🏗️</div>
+        <div class="card-preview"><img class="card-thumb" src="assets/demo-construerp.png" alt="Painel do ConstruERP para gestão de obras" loading="lazy" decoding="async"></div>
+        <div class="card-icon" aria-hidden="true"><svg><use href="#icon-building"></use></svg></div>
         <h3>ConstruERP · ERP com Assistente de IA</h3>
-        <p>Obras, contratos e licitações, financeiro por obra, suprimentos, RH e assistente de IA que gera briefing e lança comprovantes com confirmação humana. Demonstração sendo preparada.</p>
+        <p>Centralize obras, contratos, financeiro e suprimentos em um ERP especializado. A demonstração está em preparação.</p>
         <div class="tag-row" style="margin-top:auto;">
-          <span class="tag neutral">Gestão de obras</span><span class="tag neutral">Financeiro por obra</span><span class="tag neutral">PWA · IA</span>
+          <span class="tag neutral">Gestão de obras</span><span class="tag neutral">Assistente de IA</span>
         </div>
         <div class="demo-actions">
-        <a class="demo-link" href="https://foxtailcons.github.io/Landings/Constru/" target="_blank" rel="noopener noreferrer">
-          Ver prévia da interface
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
-        </a>
           <a class="btn-demo" href="https://erp-construtora-1.onrender.com/login" target="_blank" rel="noopener noreferrer">
             Acompanhar preparação
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
@@ -854,39 +1233,27 @@
             Falar sobre este sistema
           </a>
         </div>
+        </div>
       </div>
     </div>
 
-    <div class="chips animate delay-3">
-      <span class="chips-label">Acesso direto às demos:</span>
-      <a class="chip" href="https://restaurante-pdv.onrender.com/" target="_blank" rel="noopener noreferrer">PDV Restaurante</a>
-      <a class="chip" href="https://landing-food.onrender.com/" target="_blank" rel="noopener noreferrer">Site do PDV Restaurante</a>
-      <a class="chip" href="https://graficarapida.onrender.com/" target="_blank" rel="noopener noreferrer">PDV Gráfica</a>
-      <a class="chip" href="https://sistemaagendamentos.onrender.com/agendar" target="_blank" rel="noopener noreferrer">Agenda de atendimentos</a>
-      <a class="chip" href="https://webchat-mongo-socket-io-nodejs-reactjs.onrender.com/" target="_blank" rel="noopener noreferrer">Chat Web</a>
-      <a class="chip" href="https://formcreatorwill.netlify.app/" target="_blank" rel="noopener noreferrer">FormConstructor</a>
-      <a class="chip" href="https://baixador-mp3-frontend.onrender.com/" target="_blank" rel="noopener noreferrer">Encurtador + QR Code</a>
-      <a class="chip" href="https://foxtailcons.github.io/Landings/Constru/" target="_blank" rel="noopener noreferrer">Prévia ConstruERP</a>
-    </div>
   </section>
 
   <!-- Projetos publicados / portfólio -->
   <section class="section" id="projetos" style="padding-top:0;">
     <div class="section-header">
-      <h2 class="animate">Soluções sob medida e ferramentas em desenvolvimento</h2>
-      <p class="animate delay-1">Além das demonstrações da galeria, a consultoria desenvolve sites, painéis e ferramentas técnicas configuradas para o processo da sua empresa.</p>
+      <span class="eyebrow animate">Desenvolvimento sob medida</span>
+      <h2 class="animate">Soluções corporativas para processos próprios</h2>
+      <p class="animate delay-1">Sites, painéis e sistemas web configurados para as necessidades da sua empresa.</p>
     </div>
 
     <div class="grid-demo">
-
-
-
-      <div class="card animate delay-2">
+      <div class="card animate delay-2 is-last-single">
         <div class="tag-row">
           <span class="tag">Sob medida</span>
           <span class="tag neutral">Desenvolvimento web</span>
         </div>
-        <div class="card-icon">🖥️</div>
+        <div class="card-icon" aria-hidden="true"><svg><use href="#icon-monitor"></use></svg></div>
         <h3>Sites e sistemas sob medida</h3>
         <p>Landing pages, painéis e sistemas web integrados aos processos da sua empresa. A partir da demonstração, montamos a configuração com os seus dados e acompanhamos a implantação.</p>
         <div class="tag-row" style="margin-top:auto;">
@@ -897,25 +1264,6 @@
         <a class="wa-link" data-wa="Olá! Quero um site ou sistema sob medida para o meu negócio. Pode me enviar as opções e o formato de proposta?" style="margin-top:18px; border-top:1px solid #f1f5f9; padding-top:16px; width:100%;">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 9.5 9.5 0 0 1-3.8-.8L3 21l1.8-5.7a8.38 8.38 0 0 1-.8-3.8A8.5 8.5 0 0 1 12.5 3a8.38 8.38 0 0 1 8.5 8.5z"/></svg>
           Solicitar orçamento
-        </a>
-      </div>
-
-      <div class="card animate delay-3">
-        <div class="tag-row">
-          <span class="tag">Em desenvolvimento</span>
-          <span class="tag neutral">Reforma Tributária</span>
-        </div>
-        <div class="card-icon">📈</div>
-        <h3>Ferramentas para contadores</h3>
-        <p>Simulador de impacto IBS/CBS, diagnóstico white-label, validador de notas, auditoria de créditos e precificação inteligente. Os acessos de demonstração são liberados por escritório interessado.</p>
-        <div class="tag-row" style="margin-top:auto;">
-          <span class="tag neutral">IBS / CBS</span>
-          <span class="tag neutral">White-label</span>
-          <span class="tag neutral">Contabilidade</span>
-        </div>
-        <a class="wa-link" data-wa="Olá! Sou do escritório contábil e quero conhecer as ferramentas de Reforma Tributária (simulador, validador e auditoria de créditos)." style="margin-top:18px; border-top:1px solid #f1f5f9; padding-top:16px; width:100%;">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 9.5 9.5 0 0 1-3.8-.8L3 21l1.8-5.7a8.38 8.38 0 0 1-.8-3.8A8.5 8.5 0 0 1 12.5 3a8.38 8.38 0 0 1 8.5 8.5z"/></svg>
-          Pedir acesso de demonstração
         </a>
       </div>
     </div>
@@ -958,7 +1306,7 @@
     <div class="grid-contadores">
       <div class="card animate delay-1">
         <div class="badge">Reforma Tributária</div>
-        <div class="card-icon">📈</div>
+        <div class="card-icon" aria-hidden="true"><svg><use href="#icon-chart"></use></svg></div>
         <h3>Simulador de Impacto IBS/CBS</h3>
         <p>Mostre em segundos o impacto da reforma na margem, preço e fluxo de caixa do cliente. Ideal para reuniões de planejamento.</p>
         <a class="wa-link" data-wa="Olá! Quero conhecer o Simulador de Impacto IBS/CBS para usar em reuniões com clientes do escritório.">
@@ -969,7 +1317,7 @@
 
       <div class="card animate delay-2">
         <div class="badge">White-label</div>
-        <div class="card-icon">📄</div>
+        <div class="card-icon" aria-hidden="true"><svg><use href="#icon-file"></use></svg></div>
         <h3>Diagnóstico White-label</h3>
         <p>Gere relatórios profissionais com a marca do seu escritório. Posicione-se como especialista e abra porta para consultoria.</p>
         <a class="wa-link" data-wa="Olá! Quero o Diagnóstico White-label com a marca do meu escritório contábil.">
@@ -980,7 +1328,7 @@
 
       <div class="card animate delay-3">
         <div class="badge">Validação</div>
-        <div class="card-icon">✅</div>
+        <div class="card-icon" aria-hidden="true"><svg><use href="#icon-check"></use></svg></div>
         <h3>Motor de Cálculo + Validador</h3>
         <p>Valide notas com os novos campos de IBS e CBS e calcule o tributo devido com precisão, respeitando as regras de transição.</p>
         <a class="wa-link" data-wa="Olá! Quero o Motor de Cálculo e Validador de notas com os novos campos de IBS e CBS.">
@@ -991,7 +1339,7 @@
 
       <div class="card animate delay-4">
         <div class="badge">Créditos</div>
-        <div class="card-icon">🔍</div>
+        <div class="card-icon" aria-hidden="true"><svg><use href="#icon-search"></use></svg></div>
         <h3>Auditoria de Créditos</h3>
         <p>Identifique créditos aproveitáveis, riscos de glosa e inconsistências entre notas de entrada e saída.</p>
         <a class="wa-link" data-wa="Olá! Quero a Auditoria de Créditos para identificar aproveitamentos e riscos de glosa no meu escritório.">
@@ -1002,7 +1350,7 @@
 
       <div class="card animate delay-5">
         <div class="badge">Precificação</div>
-        <div class="card-icon">💰</div>
+        <div class="card-icon" aria-hidden="true"><svg><use href="#icon-wallet"></use></svg></div>
         <h3>Precificação Inteligente</h3>
         <p>Calcule o preço ideal considerando quem toma crédito e quem não toma. Ajude o cliente a proteger a margem.</p>
         <a class="wa-link" data-wa="Olá! Quero a Precificação Inteligente considerando aproveitamento de créditos de IBS/CBS.">
@@ -1013,7 +1361,7 @@
 
       <div class="card animate delay-5">
         <div class="badge">Consultoria</div>
-        <div class="card-icon">💼</div>
+        <div class="card-icon" aria-hidden="true"><svg><use href="#icon-briefcase"></use></svg></div>
         <h3>Consultoria Administrativa</h3>
         <p>Apoio especializado para organizar processos, melhorar a gestão e preparar a empresa ou escritório para crescer com estrutura.</p>
         <a class="wa-link" data-wa="Olá! Quero apoio de Consultoria Administrativa para organizar os processos do meu escritório/empresa.">
@@ -1028,12 +1376,12 @@
   <section class="section automacao" id="automacao">
     <div class="section-header">
       <h2 class="animate">Automação, dados e IA</h2>
-      <p class="animate delay-1">Serviços técnicos entregues pela FoxTail para digitalizar rotinas, capturar dados e dar mais capacidade ao seu time.</p>
+      <p class="animate delay-1">Serviços técnicos entregues pela Fox Tail Consultoria para digitalizar rotinas, capturar dados e ampliar a capacidade do seu time.</p>
     </div>
 
     <div class="grid-auto">
       <div class="card animate delay-1">
-        <div class="card-icon">🔍</div>
+        <div class="card-icon" aria-hidden="true"><svg><use href="#icon-search"></use></svg></div>
         <h3>Otimização SEO do site</h3>
         <p>Ajustes técnicos, estrutura de páginas e orientação de conteúdo para o site ou landing page aparecer melhor nas buscas do Google.</p>
         <a class="wa-link" data-wa="Olá! Quero o serviço de Otimização SEO do meu site ou landing page.">
@@ -1043,7 +1391,7 @@
       </div>
 
       <div class="card animate delay-2">
-        <div class="card-icon">🕷️</div>
+        <div class="card-icon" aria-hidden="true"><svg><use href="#icon-spider"></use></svg></div>
         <h3>Extração automatizada de dados</h3>
         <p>Coleta estruturada de dados públicos de sites e plataformas, organizada em planilhas e relatórios para análise comercial.</p>
         <a class="wa-link" data-wa="Olá! Quero extração automatizada de dados de sites e plataformas, organizada em planilhas.">
@@ -1053,7 +1401,7 @@
       </div>
 
       <div class="card animate delay-3">
-        <div class="card-icon">📝</div>
+        <div class="card-icon" aria-hidden="true"><svg><use href="#icon-file"></use></svg></div>
         <h3>Leitura de documentos (OCR)</h3>
         <p>Conversão de imagens, PDFs escaneados e fotos em texto editável e tabelas, para agilizar digitalização e conferência de documentos.</p>
         <a class="wa-link" data-wa="Olá! Quero converter documentos, PDFs escaneados e fotos em texto e tabelas (serviço de OCR).">
@@ -1063,7 +1411,7 @@
       </div>
 
       <div class="card animate delay-4">
-        <div class="card-icon">🤖</div>
+        <div class="card-icon" aria-hidden="true"><svg><use href="#icon-bot"></use></svg></div>
         <h3>Assistente de IA no atendimento</h3>
         <p>Chatbot e assistentes baseados em IA para tirar dúvidas frequentes, qualificar leads e apoiar a operação fora do horário comercial.</p>
         <a class="wa-link" data-wa="Olá! Quero um chatbot ou assistente de IA para qualificar leads e atender fora do horário comercial.">
@@ -1073,7 +1421,7 @@
       </div>
 
       <div class="card animate delay-5">
-        <div class="card-icon">🖥️</div>
+        <div class="card-icon" aria-hidden="true"><svg><use href="#icon-monitor"></use></svg></div>
         <h3>Sites e landing pages</h3>
         <p>Criação de páginas e sistemas web para divulgar serviços, receber contatos e integrar com os sistemas que você já usa.</p>
         <a class="wa-link" data-wa="Olá! Quero criar um site ou landing page para divulgar os meus serviços.">
@@ -1083,7 +1431,7 @@
       </div>
 
       <div class="card animate delay-5">
-        <div class="card-icon">⚙️</div>
+        <div class="card-icon" aria-hidden="true"><svg><use href="#icon-settings"></use></svg></div>
         <h3>Automação de processos</h3>
         <p>Rotinas repetitivas automatizadas: atualizações, disparos de mensagem e integrações entre sistemas, reduzindo trabalho manual.</p>
         <a class="wa-link" data-wa="Olá! Quero automatizar rotinas repetitivas e integrar os sistemas que a minha empresa usa.">
@@ -1173,6 +1521,7 @@
         toggle.addEventListener('click', function () {
           var open = nav.classList.toggle('open');
           toggle.setAttribute('aria-expanded', String(open));
+          toggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
         });
         nav.querySelectorAll('a').forEach(function (a) {
           a.addEventListener('click', function () {
@@ -1186,6 +1535,37 @@
       document.querySelectorAll('[data-wa]').forEach(function (a) {
         var msg = a.getAttribute('data-wa') || 'Olá! Quero uma proposta da Fox Tail Consultoria.';
         a.href = 'https://wa.me/5519982340763?text=' + encodeURIComponent(msg);
+      });
+
+      var filterButtons = document.querySelectorAll('.demo-filters [data-filter]');
+      var trackGroups = document.querySelectorAll('.track-group[data-group]');
+      filterButtons.forEach(function (button) {
+        button.addEventListener('click', function () {
+          var filter = button.getAttribute('data-filter');
+          filterButtons.forEach(function (item) {
+            item.setAttribute('aria-pressed', String(item === button));
+          });
+          trackGroups.forEach(function (group) {
+            var visible = filter === 'all' || group.getAttribute('data-group') === filter;
+            window.clearTimeout(group.filterTimer);
+            if (visible) {
+              var wasHidden = group.hidden;
+              group.hidden = false;
+              if (wasHidden) {
+                group.classList.add('filter-out');
+                window.requestAnimationFrame(function () { group.classList.remove('filter-out'); });
+              } else {
+                group.classList.remove('filter-out');
+              }
+            } else {
+              group.classList.add('filter-out');
+              group.filterTimer = window.setTimeout(function () {
+                group.hidden = true;
+                group.classList.remove('filter-out');
+              }, 200);
+            }
+          });
+        });
       });
     })();
   </script>
