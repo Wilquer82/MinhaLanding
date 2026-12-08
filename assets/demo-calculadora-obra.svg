@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 929 861" role="img" aria-label="Prévia da Calculadora de Obra">
+  <rect width="929" height="861" fill="#f4f6fb"/>
+  <rect x="0" y="0" width="929" height="110" fill="#1d4ed8"/>
+  <text x="48" y="70" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="bold" fill="#ffffff">Calculadora de Obra</text>
+  <circle cx="830" cy="55" r="26" fill="#2563eb"/>
+  <text x="830" y="66" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="bold" fill="#ffffff" text-anchor="middle">CO</text>
+  <rect x="48" y="150" width="250" height="560" rx="16" fill="#ffffff"/>
+  <text x="76" y="196" font-family="Arial, Helvetica, sans-serif" font-size="20" letter-spacing="2" fill="#64748b">CALCULADORAS</text>
+  <rect x="76" y="220" width="194" height="64" rx="32" fill="#ffedd5"/>
+  <text x="106" y="261" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="bold" fill="#1e3a5f">Parede</text>
+  <rect x="76" y="304" width="194" height="64" rx="32" fill="#eef2ff"/>
+  <text x="106" y="345" font-family="Arial, Helvetica, sans-serif" font-size="26" fill="#334155">Concreto</text>
+  <rect x="76" y="388" width="194" height="64" rx="32" fill="#eef2ff"/>
+  <text x="106" y="429" font-family="Arial, Helvetica, sans-serif" font-size="26" fill="#334155">Reboco</text>
+  <rect x="76" y="472" width="194" height="64" rx="32" fill="#eef2ff"/>
+  <text x="106" y="513" font-family="Arial, Helvetica, sans-serif" font-size="26" fill="#334155">Contrapiso</text>
+  <rect x="76" y="556" width="194" height="64" rx="32" fill="#eef2ff"/>
+  <text x="106" y="597" font-family="Arial, Helvetica, sans-serif" font-size="26" fill="#334155">Ferragem</text>
+  <text x="48" y="780" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="bold" fill="#1e3a5f">Cálculo de Parede</text>
+  <text x="48" y="818" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#64748b">Estime os materiais da sua parede</text>
+  <rect x="360" y="150" width="521" height="220" rx="16" fill="#ffffff"/>
+  <text x="392" y="196" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="bold" fill="#1e3a5f">Dados da Parede</text>
+  <rect x="392" y="220" width="140" height="64" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="406" y="246" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#64748b">Comprimento</text>
+  <text x="406" y="274" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="bold" fill="#1e3a5f">12,00 m</text>
+  <rect x="556" y="220" width="140" height="64" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="570" y="246" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#64748b">Altura</text>
+  <text x="570" y="274" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="bold" fill="#1e3a5f">2,80 m</text>
+  <rect x="720" y="220" width="140" height="64" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="734" y="246" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#64748b">Espessura</text>
+  <text x="734" y="274" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="bold" fill="#1e3a5f">14 cm</text>
+  <rect x="392" y="304" width="220" height="48" rx="10" fill="#ea580c"/>
+  <text x="502" y="335" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#ffffff" text-anchor="middle">Calcular</text>
+  <text x="360" y="440" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="bold" fill="#1e3a5f">Resultados do cálculo</text>
+  <rect x="360" y="470" width="160" height="180" rx="16" fill="#dbeafe"/>
+  <text x="440" y="520" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#1e40af" text-anchor="middle">Blocos</text>
+  <text x="440" y="580" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="bold" fill="#1e3a5f" text-anchor="middle">8.594</text>
+  <text x="440" y="616" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#64748b" text-anchor="middle">blocos</text>
+  <rect x="540" y="470" width="160" height="180" rx="16" fill="#ffedd5"/>
+  <text x="620" y="520" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#9a3412" text-anchor="middle">Concreto</text>
+  <text x="620" y="580" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="bold" fill="#1e3a5f" text-anchor="middle">15,45</text>
+  <text x="620" y="616" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#64748b" text-anchor="middle">m³ de concreto</text>
+  <rect x="720" y="470" width="160" height="180" rx="16" fill="#dbeafe"/>
+  <text x="800" y="520" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#1e40af" text-anchor="middle">Aço</text>
+  <text x="800" y="580" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="bold" fill="#1e3a5f" text-anchor="middle">1.362,8</text>
+  <text x="800" y="616" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#64748b" text-anchor="middle">kg de aço</text>
+  <rect x="360" y="690" width="521" height="60" rx="12" fill="#eff6ff"/>
+  <text x="392" y="728" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#475569">Estimativa baseada em bloco cerâmico 14×19×29 cm · Perda: 5%</text>
+</svg>
