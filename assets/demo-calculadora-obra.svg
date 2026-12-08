@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 929 861" role="img" aria-label="Prévia da Calculadora de Obra">
   <rect width="929" height="861" fill="#f4f6fb"/>
   <rect x="0" y="0" width="929" height="110" fill="#1d4ed8"/>
-  <text x="48" y="70" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="bold" fill="#ffffff">Calculadora de Obra</text>
+  <text x="464" y="70" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="bold" fill="#ffffff" text-anchor="middle">Calculadora de Obra</text>
   <circle cx="830" cy="55" r="26" fill="#2563eb"/>
   <text x="830" y="66" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="bold" fill="#ffffff" text-anchor="middle">CO</text>
   <rect x="48" y="150" width="250" height="560" rx="16" fill="#ffffff"/>
