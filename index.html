@@ -405,12 +405,6 @@
     .card h3 { font-size: 1.2rem; margin-bottom: 10px; font-weight: 700; }
     /* Título com altura de 2 linhas: a descrição começa na mesma altura em todos os cards. */
     .grid-demo .card h3 { min-height: 3.2em; }
-    /* Card CTA que fecha a grade de sistemas: sem prévia, fundo escuro. */
-    .card-cta { background: var(--primary); color: white; }
-    .card-cta h3 { color: white; }
-    .card-cta p { color: #cbd5e1; }
-    .card-cta .card-icon { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.2); color: white; }
-    .card-cta .demo-actions { border-top-color: rgba(255,255,255,0.15); }
     .card p {
       color: var(--gray);
       font-size: 0.96rem;
@@ -727,6 +721,13 @@
     .demo-filter:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
     .track-group .card p { max-width: 52ch; }
 
+    /* Sistemas: grade de 6 colunas, cada card ocupa 2 — a última fileira
+       (2 cards) fica centralizada: Chat nas colunas 2–3, Calculadora nas 4–5. */
+    .track-group[data-group="systems"] { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .track-group[data-group="systems"] > .card { grid-column: span 2; }
+    .track-group[data-group="systems"] > .card:nth-last-child(2) { grid-column: 2 / span 2; }
+    .track-group[data-group="systems"] > .card:last-child { grid-column: 4 / span 2; }
+
     .hero-visual {
       min-width: 0;
       min-height: 340px;
@@ -859,6 +860,9 @@
       .grid-demo, .grid-contadores, .grid-auto { grid-template-columns: repeat(2, 1fr); }
       .grid-demo:not(.gallery) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .track-group { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .track-group[data-group="systems"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .track-group[data-group="systems"] > .card { grid-column: auto; }
+      .track-group[data-group="systems"] > .card:nth-last-child(2) { grid-column: auto; }
       .track-group[data-group="systems"] > .card:last-child { grid-column: auto; }
       .track-group[data-group="tools"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .track-group[data-group="upcoming"] { grid-template-columns: minmax(0, 1fr); }
@@ -922,6 +926,8 @@
       .projects-grid > .card:last-child { grid-column: auto; width: 100%; }
       .project-offer { flex-direction: column; gap: 16px; }
       .track-group, .track-group[data-group="tools"], .track-group[data-group="upcoming"] { grid-template-columns: 1fr; }
+      .track-group[data-group="systems"] > .card { grid-column: auto; }
+      .track-group[data-group="systems"] > .card:nth-last-child(2) { grid-column: auto; }
       .track-group[data-group="systems"] > .card:last-child { grid-column: 1; }
       .grid-demo > .card.is-last-single, .grid-contadores > .card.is-last-single, .grid-auto > .card.is-last-single {
         grid-column: 1;
@@ -1223,17 +1229,6 @@
           <a class="wa-link" data-wa="Olá! Testei a Calculadora de Obra e quero uma proposta para o meu negócio.">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 9.5 9.5 0 0 1-3.8-.8L3 21l1.8-5.7a8.38 8.38 0 0 1-.8-3.8A8.5 8.5 0 0 1 12.5 3a8.38 8.38 0 0 1 8.5 8.5z"/></svg>
             Falar sobre este sistema
-          </a>
-        </div>
-      </div>
-      <div class="card card-cta animate delay-3" data-category="systems">
-        <div class="card-icon" aria-hidden="true"><svg><use href="#icon-settings"></use></svg></div>
-        <h3>Não achou o seu sistema?</h3>
-        <p>A gente constrói sob medida para o seu ramo — e você testa a demonstração antes de fechar.</p>
-        <div class="demo-actions">
-          <a class="btn-demo" href="https://wa.me/5519982340763" data-wa="Olá! Não achei o sistema que preciso na landing. Quero conversar sobre um sistema sob medida para o meu negócio." target="_blank" rel="noopener noreferrer">
-            Conversar no WhatsApp
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
           </a>
         </div>
       </div>
