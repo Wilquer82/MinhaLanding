@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Guia Muse para criar conteúdo e vender — R$ 9,90</title>
+    <meta name="description" content="Guia prático em PDF para criadores, MEI e pequenos negócios usarem a IA Muse para criar conteúdo e vender pelo Instagram e pelo WhatsApp. R$ 9,90, pagamento por Pix, cartão ou boleto." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #eef7f5;
+        --bg-deep: #0a3542;
+        --surface: #ffffff;
+        --surface-2: #e2f1ee;
+        --ink: #0c2b33;
+        --ink-soft: #3d5a61;
+        --line: #c9ded9;
+        --teal: #0e7c86;
+        --teal-strong: #0a5f68;
+        --teal-bright: #17b6a6;
+        --amber: #f5b301;
+        --amber-ink: #4a3400;
+        --wa: #1faa55;
+        --wa-strong: #178a44;
+        --no: #b3402e;
+        --shadow: 0 18px 40px rgba(6, 43, 54, .16);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #06222b;
+          --bg-deep: #04161c;
+          --surface: #0b303c;
+          --surface-2: #0e3a47;
+          --ink: #eaf6f3;
+          --ink-soft: #a9c6c0;
+          --line: #1d4a57;
+          --teal: #2ec4b6;
+          --teal-strong: #5fd8cb;
+          --teal-bright: #2ec4b6;
+          --amber: #ffc21f;
+          --amber-ink: #ffe9a8;
+          --no: #ff8a75;
+          --shadow: 0 18px 40px rgba(0, 0, 0, .45);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3 { font-family: "Bricolage Grotesque", "Public Sans", sans-serif; line-height: 1.12; margin: 0; }
+      p { margin: 0; }
+      img { max-width: 100%; display: block; }
+      a { color: var(--teal-strong); }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        background: var(--bg-deep);
+        color: #eaf6f3;
+        padding: 44px 0 56px;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero::after {
+        content: "";
+        position: absolute;
+        right: -140px; top: -140px;
+        width: 380px; height: 380px;
+        border: 2px solid rgba(46, 196, 182, .25);
+        border-radius: 50%;
+        pointer-events: none;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 32px;
+        align-items: center;
+        position: relative;
+        z-index: 1;
+      }
+      @media (min-width: 820px) {
+        .hero-grid { grid-template-columns: 1.05fr .95fr; gap: 48px; }
+        .hero { padding: 64px 0 72px; }
+      }
+      .hero .seller {
+        font-size: .85rem;
+        font-weight: 700;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        color: #7fd8cf;
+        margin-bottom: 14px;
+      }
+      .hero h1 { font-size: clamp(2rem, 6vw, 3.3rem); font-weight: 800; }
+      .hero h1 .hl { color: #2ec4b6; }
+      .hero .sub {
+        margin-top: 16px;
+        font-size: clamp(1rem, 2.4vw, 1.15rem);
+        color: #c4e3de;
+        max-width: 34rem;
+      }
+      .price-row {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-top: 26px;
+      }
+      .price-badge {
+        background: var(--amber);
+        color: #3d2c00;
+        font-family: "Bricolage Grotesque", sans-serif;
+        font-weight: 800;
+        font-size: 1.7rem;
+        line-height: 1;
+        padding: 14px 20px 12px;
+        border-radius: 14px;
+        transform: rotate(-2deg);
+        box-shadow: 0 10px 24px rgba(0,0,0,.28);
+      }
+      .price-note { font-size: .95rem; color: #c4e3de; max-width: 15rem; }
+      .cover {
+        border-radius: 18px;
+        box-shadow: var(--shadow);
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1 / 1;
+        max-width: 440px;
+        margin: 0 auto;
+      }
+      .cover-meta {
+        text-align: center;
+        margin-top: 12px;
+        font-size: .9rem;
+        color: #9fc9c2;
+      }
+
+      /* ---------- CTA ---------- */
+      .cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        background: var(--wa);
+        color: #fff;
+        font-weight: 700;
+        font-size: 1.05rem;
+        text-decoration: none;
+        padding: 15px 26px;
+        min-height: 52px;
+        border-radius: 12px;
+        box-shadow: 0 12px 26px rgba(23, 138, 68, .35);
+        transition: background .15s ease, transform .15s ease;
+      }
+      .cta:hover { background: var(--wa-strong); }
+      .cta:active { transform: scale(.98); }
+      .cta svg { flex: none; }
+      .cta-block { margin-top: 24px; }
+      .cta-hint { margin-top: 10px; font-size: .9rem; color: #9fc9c2; }
+      .on-light .cta-hint { color: var(--ink-soft); }
+
+      /* ---------- Sections ---------- */
+      section { padding: 52px 0; }
+      section + section { border-top: 1px solid var(--line); }
+      .sec-head { max-width: 40rem; margin-bottom: 28px; }
+      .sec-head h2 { font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 800; }
+      .sec-head p { margin-top: 8px; color: var(--ink-soft); }
+
+      /* Steps */
+      .steps {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+        list-style: none;
+        margin: 0; padding: 0;
+        counter-reset: step;
+      }
+      @media (min-width: 760px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+      .steps li {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 22px 20px;
+      }
+      .steps .num {
+        display: inline-flex;
+        align-items: center; justify-content: center;
+        width: 38px; height: 38px;
+        border-radius: 50%;
+        background: var(--teal);
+        color: #fff;
+        font-family: "Bricolage Grotesque", sans-serif;
+        font-weight: 800;
+        font-size: 1.1rem;
+        margin-bottom: 12px;
+      }
+      @media (prefers-color-scheme: dark) { .steps .num { color: #04222b; } }
+      .steps h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; }
+      .steps p { color: var(--ink-soft); font-size: .95rem; }
+
+      /* Contents */
+      .contents {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0 40px;
+        list-style: none;
+        margin: 0; padding: 0;
+      }
+      @media (min-width: 760px) { .contents { grid-template-columns: 1fr 1fr; } }
+      .contents li {
+        display: flex;
+        gap: 14px;
+        padding: 13px 2px;
+        border-bottom: 1px solid var(--line);
+        align-items: baseline;
+      }
+      .contents .ch {
+        font-family: "Bricolage Grotesque", sans-serif;
+        font-weight: 800;
+        color: var(--teal);
+        font-size: .95rem;
+        min-width: 2ch;
+      }
+      .contents .t { font-weight: 600; }
+      .contents .d { display: block; font-weight: 400; color: var(--ink-soft); font-size: .92rem; margin-top: 2px; }
+      .appendix {
+        margin-top: 22px;
+        background: var(--surface-2);
+        border-radius: 14px;
+        padding: 20px 22px;
+      }
+      .appendix h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+      .appendix ul { margin: 0; padding-left: 20px; color: var(--ink-soft); }
+      .appendix li { margin: 4px 0; }
+      .appendix strong { color: var(--ink); }
+
+      /* Fit */
+      .fit-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+      @media (min-width: 760px) { .fit-grid { grid-template-columns: 1fr 1fr; } }
+      .fit {
+        border-radius: 14px;
+        padding: 24px 22px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+      }
+      .fit h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+      .fit ul { list-style: none; margin: 0; padding: 0; }
+      .fit li { display: flex; gap: 10px; padding: 7px 0; color: var(--ink-soft); }
+      .fit li svg { flex: none; margin-top: 3px; }
+      .fit.yes h3 { color: var(--teal-strong); }
+      .fit.no h3 { color: var(--no); }
+
+      /* Honest note */
+      .honest {
+        background: var(--surface);
+        border: 1px dashed var(--teal);
+        border-radius: 14px;
+        padding: 22px 24px;
+        max-width: 46rem;
+      }
+      .honest h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+      .honest p { color: var(--ink-soft); }
+
+      /* Final */
+      .final {
+        background: var(--bg-deep);
+        color: #eaf6f3;
+        text-align: center;
+        padding: 56px 0 64px;
+        border-top: none;
+      }
+      .final h2 { font-size: clamp(1.6rem, 4.5vw, 2.2rem); font-weight: 800; }
+      .final p { color: #c4e3de; margin: 12px auto 0; max-width: 32rem; }
+      .final .price-line {
+        font-family: "Bricolage Grotesque", sans-serif;
+        font-weight: 800;
+        font-size: 1.4rem;
+        color: var(--amber);
+        margin-top: 20px;
+      }
+      @media (prefers-color-scheme: dark) { .final .price-line { color: #ffc21f; } }
+      .final .cta-block { margin-top: 18px; }
+
+      footer {
+        padding: 26px 0 96px;
+        text-align: center;
+        color: var(--ink-soft);
+        font-size: .9rem;
+      }
+      footer a { font-weight: 600; }
+
+      /* Sticky mobile buy bar */
+      .sticky-bar {
+        position: fixed;
+        left: 0; right: 0; bottom: 0;
+        background: var(--surface);
+        border-top: 1px solid var(--line);
+        padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        z-index: 20;
+        box-shadow: 0 -8px 24px rgba(6, 43, 54, .12);
+      }
+      .sticky-bar .sp { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 1.25rem; white-space: nowrap; }
+      .sticky-bar .sp small { display: block; font-family: "Public Sans", sans-serif; font-weight: 500; font-size: .75rem; color: var(--ink-soft); }
+      .sticky-bar .cta { flex: 1; padding: 12px 16px; font-size: 1rem; }
+      @media (min-width: 820px) { .sticky-bar { display: none; } footer { padding-bottom: 30px; } }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .cta { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- HERO -->
+    <header class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="seller">Fox Tail Consultoria · Guia em PDF</p>
+          <h1>Guia Muse para criar <span class="hl">conteúdo</span> e <span class="hl">vender</span></h1>
+          <p class="sub">Um guia prático para criadores, MEI e pequenos negócios usarem a IA Muse para criar conteúdo, organizar a rotina e vender pelo Instagram e pelo WhatsApp — sem passar o dia inteiro nisso.</p>
+          <div class="price-row">
+            <span class="price-badge">R$ 9,90</span>
+            <p class="price-note">Pagamento por Pix, cartão ou boleto no checkout seguro. Você recebe o guia em PDF por e-mail.</p>
+          </div>
+          <div class="cta-block">
+            <a class="cta" href="https://pay.kiwify.com.br/Jo4lOib" target="_blank" rel="noopener">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+              Quero o guia agora
+            </a>
+            <p class="cta-hint">Você paga no checkout seguro da Kiwify e recebe o PDF por e-mail. Simples assim.</p>
+          </div>
+        </div>
+        <div>
+          <img class="cover" src="capa-guia-muse.webp" alt="Capa do Guia Muse para criar conteúdo e vender: ilustração de uma empreendedora segurando um celular com um post de Instagram, com o selo de preço R$ 9,90" width="1600" height="1600" />
+          <p class="cover-meta">15 capítulos + 3 apêndices prontos para usar</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- COMO FUNCIONA -->
+    <section class="on-light">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Como funciona a compra</h2>
+          <p>Compra rápida e segura pela Kiwify, sem espera.</p>
+        </div>
+        <ol class="steps">
+          <li>
+            <span class="num">1</span>
+            <h3>Clique e compre</h3>
+            <p>Toque no botão desta página e mande a mensagem que já vai preenchida: “Quero o Guia Muse”.</p>
+          </li>
+          <li>
+            <span class="num">2</span>
+            <h3>Pague no checkout</h3>
+            <p>Você paga R$ 9,90 no checkout seguro da Kiwify (Pix, cartão ou boleto) e recebe o PDF por e-mail.</p>
+          </li>
+          <li>
+            <span class="num">3</span>
+            <h3>Receba o guia em PDF</h3>
+            <p>Confirmado o pagamento, o guia chega em PDF no seu e-mail, pronto para ler e aplicar.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- CONTEÚDO -->
+    <section>
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>O que está dentro do guia</h2>
+          <p>15 capítulos diretos, em linguagem simples, com exemplos prontos para adaptar ao seu negócio.</p>
+        </div>
+        <ol class="contents">
+          <li><span class="ch">1</span><span><span class="t">O que é o Muse, em uma frase</span><span class="d">O que a IA faz — e o erro mais comum de quem usa.</span></span></li>
+          <li><span class="ch">2</span><span><span class="t">Antes de pedir qualquer coisa</span><span class="d">As 5 respostas que você precisa ter antes de abrir a IA.</span></span></li>
+          <li><span class="ch">3</span><span><span class="t">Como pedir bem: a fórmula</span><span class="d">Contexto + público + formato + objetivo + tom + limite.</span></span></li>
+          <li><span class="ch">4</span><span><span class="t">10 prompts prontos para copiar e adaptar</span><span class="d">Post, carrossel, reel, story, bio e WhatsApp — é só trocar os colchetes.</span></span></li>
+          <li><span class="ch">5</span><span><span class="t">Posts: do rascunho ao post</span><span class="d">O passo a passo em 5 etapas, da ideia à publicação.</span></span></li>
+          <li><span class="ch">6</span><span><span class="t">Carrossel que ensina</span><span class="d">A estrutura de 5 a 7 slides que prende a leitura.</span></span></li>
+          <li><span class="ch">7</span><span><span class="t">Reels de 30 segundos</span><span class="d">Roteiro em 3 partes para gravar com o celular.</span></span></li>
+          <li><span class="ch">8</span><span><span class="t">Stories que vendem sem parecer anúncio</span><span class="d">Bastidor, pergunta e uma oferta por dia.</span></span></li>
+          <li><span class="ch">9</span><span><span class="t">WhatsApp: do comentário à venda</span><span class="d">O fluxo completo, do “comenta GUIA” ao envio do produto.</span></span></li>
+          <li><span class="ch">10</span><span><span class="t">Criar um produto digital simples</span><span class="d">Como montar um produto que cabe em um PDF e entrega no mesmo dia.</span></span></li>
+          <li><span class="ch">11</span><span><span class="t">Preço e pagamento sem complicar</span><span class="d">Por que R$ 9,90 funciona como preço de teste — e como vender por PIX.</span></span></li>
+          <li><span class="ch">12</span><span><span class="t">Calendário de 7 dias para começar</span><span class="d">Um tema por dia, pronto para a primeira semana.</span></span></li>
+          <li><span class="ch">13</span><span><span class="t">Checklist de publicação</span><span class="d">5 perguntas para revisar antes de postar.</span></span></li>
+          <li><span class="ch">14</span><span><span class="t">O que não fazer</span><span class="d">Os erros que travam quem está começando.</span></span></li>
+          <li><span class="ch">15</span><span><span class="t">Seu plano de 30 dias</span><span class="d">Semana a semana: postar, criar o produto, responder e ajustar.</span></span></li>
+        </ol>
+        <div class="appendix">
+          <h3>E ainda, nos apêndices:</h3>
+          <ul>
+            <li><strong>20 ideias de posts</strong> prontas para adaptar ao seu nicho</li>
+            <li><strong>7 roteiros de reel</strong> de 30 segundos, com começo, meio e fim</li>
+            <li><strong>Mensagens prontas de WhatsApp</strong>: primeira mensagem, entrega do produto e follow-up</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARA QUEM É / NÃO É -->
+    <section>
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Para quem é — e para quem não é</h2>
+        </div>
+        <div class="fit-grid">
+          <div class="fit yes">
+            <h3>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              É para você se…
+            </h3>
+            <ul>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0e7c86" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Você é criador, MEI ou dono de pequeno negócio e vende (ou quer vender) pelo Instagram e pelo WhatsApp.</span></li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0e7c86" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Você posta sem método, trava na hora de criar ou perde tempo demais em cada post.</span></li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0e7c86" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Você quer prompts, roteiros e um plano prontos para copiar, adaptar e publicar.</span></li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0e7c86" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Você quer criar o seu primeiro produto digital simples e vender por PIX.</span></li>
+            </ul>
+          </div>
+          <div class="fit no">
+            <h3>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              Não é para você se…
+            </h3>
+            <ul>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b3402e" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><span>Você procura fórmula mágica, renda garantida ou resultado em um prazo certo.</span></li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b3402e" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><span>Você quer publicar o que a IA gerar sem revisar — o guia ensina justamente o contrário.</span></li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b3402e" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><span>Você já tem uma rotina de conteúdo funcionando e uma equipe para isso.</span></li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b3402e" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><span>Você não pretende aplicar nada: o guia é método e prática, não teoria solta.</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="honest" style="margin-top:22px;">
+          <h3>Aviso honesto</h3>
+          <p>Este guia ensina um método e traz exemplos prontos para adaptar. Ele <strong>não promete renda, número de vendas nem resultado em um prazo</strong>. O resultado depende da sua consistência, do seu público e do seu produto. É o mesmo aviso que está escrito na primeira página do guia.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL -->
+    <section class="final">
+      <div class="wrap">
+        <h2>Comece hoje: um guia, um método, R$ 9,90</h2>
+        <p>Pague no checkout seguro e receba o PDF por e-mail. Depois é aplicar: 10 prompts, 20 ideias de posts, 7 roteiros de reel e um plano de 30 dias.</p>
+        <p class="price-line">R$ 9,90 · Pix, cartão ou boleto · PDF por e-mail</p>
+        <div class="cta-block">
+          <a class="cta" href="https://pay.kiwify.com.br/Jo4lOib" target="_blank" rel="noopener">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+            Comprar agora
+          </a>
+          <p class="cta-hint">Checkout seguro via Kiwify</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        <p>Fox Tail Consultoria · <a href="https://www.instagram.com/fox.tail.consultoria" target="_blank" rel="noopener">@fox.tail.consultoria</a> · <a href="https://minhalanding.onrender.com" target="_blank" rel="noopener">minhalanding.onrender.com</a></p>
+        <p style="margin-top:6px;">Guia em PDF · Pix, cartão ou boleto · Entrega por e-mail após a confirmação do pagamento</p>
+      </div>
+    </footer>
+
+    <!-- Sticky buy bar (mobile) -->
+    <div class="sticky-bar">
+      <div class="sp">R$ 9,90<small>Pix, cartão ou boleto · PDF por e-mail</small></div>
+      <a class="cta" href="https://pay.kiwify.com.br/Jo4lOib" target="_blank" rel="noopener">Quero o guia</a>
+    </div>
+
+  </body>
+</html>
