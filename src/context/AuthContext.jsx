@@ -33,7 +33,7 @@ function semearSessaoDemo() {
 }
 
 export function AuthProvider({ children }) {
-  semearSessaoDemo();
+  // Login obrigatório: sem semear sessão automática.
   const [user, setUser] = useState(lerUsuarioSalvo);
   const [carregandoSessao, setCarregandoSessao] = useState(Boolean(localStorage.getItem('token')));
 

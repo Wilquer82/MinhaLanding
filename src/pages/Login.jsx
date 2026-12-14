@@ -31,7 +31,7 @@ export default function Login() {
     <div className="login-wrap">
       <div className="login-card">
         <h1><span>Constru-ERP</span></h1>
-        <p className="sub">Gestão essencial de obras — faça login para continuar</p>
+        <p className="sub">Gestão essencial de obras — faça login para continuar. Acesso demo: demo@construcerp.local / demo</p>
         <form onSubmit={entrar}>
           <div className="campo">
             <label>E-mail</label>
