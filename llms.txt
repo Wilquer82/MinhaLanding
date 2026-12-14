@@ -1,0 +1,36 @@
+# Fox Tail Consultoria
+
+> Consultoria brasileira de sistemas web, automação e ferramentas de Reforma Tributária para pequenas empresas e escritórios contábeis. Sistemas prontos com demonstração online gratuita (dados fictícios, sem cadastro) e implantação acompanhada. Atendimento remoto em todo o Brasil, com base na região do Circuito das Águas Paulista (Lindóia, Águas de Lindóia, Serra Negra, Itapira e Socorro).
+
+Site: https://minhalanding.onrender.com/
+Contato: fox.tail.cons@gmail.com | WhatsApp +55 19 98234-0763 (https://wa.me/5519982340763)
+Instagram: https://www.instagram.com/fox.tail.consultoria/
+
+## Sistemas com demonstração online
+
+- [PDV Restaurante · Cardápio Digital com PIX](https://minhalanding.onrender.com/#pdv-restaurante): comandas, pedidos, cozinha e fechamento de caixa; o cliente pede pelo cardápio digital e paga via PIX. Demonstração: https://restaurante-pdv.onrender.com/
+- [PDV Gráfica Rápida · Preço por m²](https://minhalanding.onrender.com/#pdv-grafica): cálculo de preço por dimensão, orçamentos para aprovação, produção e financeiro. Demonstração: https://graficarapida.onrender.com/
+- [Agenda para Prestadores de Serviço](https://minhalanding.onrender.com/#agenda): clientes escolhem profissional, serviço e horário e confirmam o agendamento online, com lembretes. Demonstração: https://sistemaagendamentos.onrender.com/agendar
+- [Chat Web com Salas Privadas](https://minhalanding.onrender.com/#chat-web): conversa em tempo real em salas privadas, em português e inglês. Demonstração: https://webchat-mongo-socket-io-nodejs-reactjs.onrender.com/
+- [Calculadora de Obra · Materiais e Orçamentos](https://minhalanding.onrender.com/#calculadora-de-obra): blocos, concreto, reboco, ferragem e mais de 20 calculadoras de materiais, com orçamentos salvos por etapa. Demonstração: https://calculadora-de-obras.onrender.com/
+- [FormConstructor · Editor Visual de Formulários](https://minhalanding.onrender.com/#formconstructor): editor visual de formulários com prévia em tempo real e exportação em JSON. Demonstração: https://formcreatorwill.netlify.app/
+- [Encurtador de Links e QR Code](https://minhalanding.onrender.com/#encurtador-links): encurta links, acompanha cliques e gera QR Codes. Demonstração: https://baixador-mp3-frontend.onrender.com/
+- [ConstruERP · ERP com Assistente de IA](https://minhalanding.onrender.com/#construerp): obras, contratos, financeiro e suprimentos centralizados para construtoras. Demonstração: https://construcerp-demo.onrender.com
+
+## Ferramentas e produtos digitais
+
+- [Simulador de Impacto IBS/CBS](https://minhalanding.onrender.com/simulador-ibs-cbs.html): ferramenta gratuita para escritórios contábeis simularem o impacto da Reforma Tributária (IBS/CBS) no imposto, na margem e no preço do cliente.
+- [Guia Muse para criar conteúdo e vender](https://minhalanding.onrender.com/guia-muse.html): guia prático em PDF para criadores, MEI e pequenos negócios usarem a IA Muse para criar conteúdo e vender pelo Instagram e pelo WhatsApp.
+- [Educação Financeira para Empreendedores](https://minhalanding.onrender.com/ebook-financas.html): ebook em PDF para MEI e pequenos empreendedores entenderem DRE, EBITDA, margem, ponto de equilíbrio, fluxo de caixa e capital de giro.
+
+## Serviços
+
+- Sistemas web prontos com implantação acompanhada: PDV, ERP, agenda, chat e calculadoras para restaurantes, gráficas, prestadores de serviço e construção.
+- Automação de dados e IA: leitura de documentos (OCR), automação de rotinas e assistentes.
+- Ferramentas de Reforma Tributária para escritórios contábeis.
+- Sites e páginas de vendas para pequenos negócios.
+- Social media e conteúdo para empresas locais.
+
+## Como contratar
+
+Fale pelo WhatsApp +55 19 98234-0763 ou pelo e-mail fox.tail.cons@gmail.com. As demonstrações são gratuitas e usam dados fictícios; valores e condições são combinados diretamente com a Fox Tail Consultoria.
