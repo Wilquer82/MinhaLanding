@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gerador de NF-e e NFS-e Grátis | Fox Tail Consultoria</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Monte sua NF-e ou NFS-e, calcule impostos, baixe o XML e imprima a prévia DANFE. Grátis, direto no navegador.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b1f3a;--navy2:#122c52;--orange:#f97316;--orange2:#ea580c;--bg:#f4f6fa;--card:#fff;--ink:#16233a;--muted:#5b6b82;--line:#dde4ee;--green:#16a34a;--red:#dc2626;--radius:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+h1,h2,h3{font-family:Sora,sans-serif}
+nav{position:sticky;top:0;z-index:50;background:rgba(11,31,58,.96);backdrop-filter:blur(8px);color:#fff}
+.nav-in{max-width:1180px;margin:auto;display:flex;align-items:center;gap:24px;padding:14px 20px}
+.logo{font-family:Sora;font-weight:800;font-size:22px;letter-spacing:.5px}
+.logo span{color:var(--orange)}
+.nav-links{margin-left:auto;display:flex;gap:20px;align-items:center}
+.nav-links a{color:#dbe6f5;text-decoration:none;font-size:14px;font-weight:500}
+.btn{display:inline-block;border:0;cursor:pointer;font-weight:700;border-radius:10px;padding:11px 20px;font-size:15px;text-decoration:none;transition:.15s}
+.btn-wa{background:var(--green);color:#fff}
+.btn-wa:hover{background:#15803d}
+.btn-orange{background:var(--orange);color:#fff}
+.btn-orange:hover{background:var(--orange2)}
+.btn-ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.btn-ghost:hover{border-color:var(--orange);color:var(--orange2)}
+.hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:44px 20px 90px;text-align:center}
+.hero h1{font-size:clamp(28px,4.5vw,44px);line-height:1.15}
+.hero h1 em{color:var(--orange);font-style:normal}
+.hero p{color:#c7d5ea;max-width:680px;margin:14px auto 0;font-size:17px}
+.badge{display:inline-block;background:rgba(249,115,22,.18);color:#fdba74;border:1px solid rgba(249,115,22,.45);padding:5px 14px;border-radius:99px;font-size:13px;font-weight:700;margin-bottom:16px}
+.wrap{max-width:1180px;margin:-62px auto 60px;padding:0 16px}
+.panel{background:var(--card);border-radius:var(--radius);box-shadow:0 12px 40px rgba(11,31,58,.13);padding:26px}
+.tabs{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap}
+.tab{flex:1;min-width:200px;padding:16px;border:2px solid var(--line);border-radius:12px;background:#fbfcfe;cursor:pointer;text-align:left;font-family:inherit}
+.tab b{font-family:Sora;font-size:17px;display:block}
+.tab small{color:var(--muted)}
+.tab.active{border-color:var(--orange);background:#fff7ed}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.nav-links a:not(.btn){display:none}}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:20px}
+legend{font-family:Sora;font-weight:700;padding:0 8px;color:var(--navy)}
+label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:12px 0 5px}
+input,select,textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:9px;font:inherit;font-size:15px;background:#fff}
+input:focus,select:focus{outline:2px solid rgba(249,115,22,.35);border-color:var(--orange)}
+input.invalid{border-color:var(--red);background:#fef2f2}
+.err{color:var(--red);font-size:12.5px;margin-top:4px;display:none}
+.row{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+table{width:100%;border-collapse:collapse;margin-top:8px}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);text-align:left;padding:8px 6px;border-bottom:2px solid var(--line)}
+td{padding:6px;vertical-align:top}
+td input{padding:8px}
+.del{background:#fef2f2;color:var(--red);border:1px solid #fecaca;border-radius:8px;width:36px;height:38px;cursor:pointer;font-size:16px}
+.totais{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:18px}
+.totais div{display:flex;justify-content:space-between;padding:5px 0;font-size:15px}
+.totais .grand{font-family:Sora;font-size:21px;font-weight:800;border-top:2px solid var(--line);margin-top:8px;padding-top:12px}
+.tax-note{font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.5}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.actions .btn{flex:1;min-width:190px;text-align:center;padding:15px}
+.alert{border-radius:12px;padding:16px 18px;margin-top:20px;font-size:15px;line-height:1.55;display:none}
+.alert.ok{background:#f0fdf4;border:1px solid #bbf7d0}
+.alert.warn{background:#fffbeb;border:1px solid #fde68a}
+.alert.bad{background:#fef2f2;border:1px solid #fecaca}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+@media(max-width:820px){.how{grid-template-columns:1fr}}
+.how .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.how .num{width:38px;height:38px;border-radius:50%;background:var(--orange);color:#fff;font-family:Sora;font-weight:800;display:grid;place-items:center;margin-bottom:12px}
+.how p{color:var(--muted);font-size:14.5px;line-height:1.55;margin-top:6px}
+footer{background:var(--navy);color:#c7d5ea;margin-top:70px;padding:44px 20px;text-align:center}
+footer .logo{color:#fff;margin-bottom:10px}
+footer a{color:#fdba74}
+.ncm-wrap{position:relative}
+.ncm-drop{position:absolute;left:0;top:calc(100% + 4px);z-index:60;width:460px;max-width:88vw;max-height:300px;overflow:auto;background:#fff;border:1.5px solid var(--orange);border-radius:10px;box-shadow:0 14px 36px rgba(11,31,58,.22);display:none}
+.ncm-opt{padding:9px 12px;cursor:pointer;font-size:13.5px;line-height:1.35;border-bottom:1px solid #eef2f8}
+.ncm-opt b{color:var(--orange2);font-family:Sora;white-space:nowrap}
+.ncm-opt small{color:var(--muted)}
+.ncm-opt.sel,.ncm-opt:hover{background:#fff7ed}
+.ncm-hint{font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.5}
+.ncm-hint a{color:var(--orange2);font-weight:700}
+.test-banner{background:#f59e0b;color:#451a03;text-align:center;font-weight:800;padding:11px 16px;font-size:15px;letter-spacing:.2px}
+.auto-filled{border-color:#86efac!important;background:#f0fdf4!important}
+.auto-badge{display:none;background:#dcfce7;color:#166534;border:1px solid #86efac;border-radius:99px;padding:1px 8px;font-size:11px;font-weight:700;margin-left:6px;vertical-align:middle}
+.cep-status{font-size:12.5px;margin-top:5px;line-height:1.45;display:none}
+.cep-status.ok{color:#166534}.cep-status.warn{color:#92400e}.cep-status.bad{color:var(--red)}
+input[readonly]{background:#f8fafc;color:var(--muted)}
+.req{color:var(--red)}
+/* DANFE */
+#danfe{display:none;background:#fff;color:#000;font-family:Arial,sans-serif;font-size:12px;border:2px solid #000;padding:14px;max-width:820px;margin:24px auto}
+#danfe h2{text-align:center;font-size:17px;font-family:Arial}
+#danfe .previa{text-align:center;font-weight:bold;color:#c00;border:2px dashed #c00;padding:6px;margin:10px 0;font-size:14px}
+#danfe table{border:1px solid #000}
+#danfe th,#danfe td{border:1px solid #999;padding:5px;font-size:11.5px;color:#000;text-transform:none;letter-spacing:0}
+#danfe .box{border:1px solid #000;padding:8px;margin:8px 0}
+@media print{
+  body *{visibility:hidden}
+  #danfe,#danfe *{visibility:visible}
+  #danfe{display:block!important;position:absolute;inset:0;margin:0;border:0}
+}
+</style>
+</head>
+<body>
+<nav><div class="nav-in">
+  <div class="logo">FOX<span>TAIL</span></div>
+  <div class="nav-links">
+    <a href="https://minhalanding.onrender.com">Sistemas e demos</a>
+    <a href="https://minhalanding.onrender.com/simulador-ibs-cbs.html">Simulador Reforma Tributária</a>
+    <a class="btn btn-wa" href="https://wa.me/5519982340763?text=Oi!%20Quero%20ajuda%20para%20emitir%20minha%20nota%20fiscal" target="_blank" rel="noopener">WhatsApp (19) 98234-0763</a>
+  </div>
+</div></nav>
+
+<div class="test-banner">⚠️ PÁGINA DE TESTE - emissão real só após integração e certificado · Ambiente: produção · Modo demonstração ativo (nenhuma nota é emitida)</div>
+<header class="hero">
+  <span class="badge">100% GRÁTIS · SEM CADASTRO</span>
+  <h1>Gerador de <em>NF-e</em> e <em>NFS-e</em></h1>
+  <p>Monte a nota, calcule os impostos, baixe o XML no layout oficial e imprima a prévia do DANFE. Direto no navegador, seus dados não saem daqui.</p>
+</header>
+
+<main class="wrap">
+<div class="panel">
+  <div class="tabs" role="tablist">
+    <button class="tab active" id="tab-nfe" onclick="setTipo('nfe')"><b>NF-e · Produto</b><small>Venda de mercadoria (modelo 55)</small></button>
+    <button class="tab" id="tab-nfse" onclick="setTipo('nfse')"><b>NFS-e · Serviço</b><small>Prestação de serviço (padrão nacional)</small></button>
+  </div>
+
+  <form id="form" novalidate>
+  <div class="grid">
+    <fieldset><legend>Emitente (sua empresa)</legend>
+      <label>Razão social <span class="req">*</span></label><input id="emitNome" value="Fox Tail Consultoria LTDA">
+      <div class="row2">
+        <div><label>CNPJ *</label><input id="emitCnpj" value="11.222.333/0001-81" inputmode="numeric"><div class="err" id="err-emitCnpj">CNPJ inválido, confira os dígitos.</div></div>
+        <div><label>Inscrição estadual</label><input id="emitIe" value="ISENTO"></div>
+      </div>
+      <div class="row2">
+        <div><label>CEP <span class="req">*</span></label><input id="emitCep" placeholder="00000-000" inputmode="numeric" autocomplete="postal-code"><div class="cep-status" id="emitCepStatus"></div></div>
+        <div><label>Número <span class="req">*</span></label><input id="emitNumero" value="100"></div>
+      </div>
+      <label>Logradouro <span class="req">*</span><span class="auto-badge" id="emitAutoBadge">automático</span></label><input id="emitEnd" value="Rua Exemplo">
+      <label>Bairro <span class="req">*</span></label><input id="emitBairro" value="Centro">
+      <div class="row2">
+        <div><label>Cidade <span class="req">*</span></label><input id="emitCidade" value="Lindóia"></div>
+        <div><label>UF <span class="req">*</span></label><select id="emitUf" data-uf-select data-selected="SP"></select></div>
+      </div>
+      <label>Código do município (IBGE)</label><input id="emitIbge" readonly placeholder="preenchido automaticamente">
+      <div class="cep-status warn" id="emitDivergencia"></div>
+      <label>Regime tributário</label>
+      <select id="regime" onchange="recalc()">
+        <option value="mei">MEI</option>
+        <option value="simples" selected>Simples Nacional</option>
+        <option value="normal">Lucro Presumido / Real</option>
+      </select>
+    </fieldset>
+
+    <fieldset><legend>Destinatário (cliente)</legend>
+      <label>Nome / Razão social <span class="req">*</span></label><input id="destNome" value="Maria Silva">
+      <label>CPF ou CNPJ *</label><input id="destDoc" value="529.982.247-25" inputmode="numeric"><div class="err" id="err-destDoc">CPF/CNPJ inválido, confira os dígitos.</div>
+      <div class="row2">
+        <div><label>CEP <span class="req">*</span></label><input id="destCep" placeholder="00000-000" inputmode="numeric" autocomplete="postal-code"><div class="cep-status" id="destCepStatus"></div></div>
+        <div><label>Número <span class="req">*</span></label><input id="destNumero" value="500"></div>
+      </div>
+      <label>Logradouro <span class="req">*</span><span class="auto-badge" id="destAutoBadge">automático</span></label><input id="destEnd" value="Av. Central">
+      <label>Bairro <span class="req">*</span></label><input id="destBairro" value="Centro">
+      <div class="row2">
+        <div><label>Cidade <span class="req">*</span></label><input id="destCidade" value="Serra Negra"></div>
+        <div><label>UF <span class="req">*</span></label><select id="destUf" data-uf-select data-selected="SP"></select></div>
+      </div>
+      <label>Código do município (IBGE)</label><input id="destIbge" readonly placeholder="preenchido automaticamente">
+      <div class="cep-status warn" id="destDivergencia"></div>
+      <label>E-mail do cliente (para enviar a nota)</label><input id="destEmail" type="email" placeholder="cliente@email.com">
+    </fieldset>
+  </div>
+
+  <fieldset><legend id="itensLegend">Itens da nota</legend>
+    <div style="overflow-x:auto"><table>
+      <thead><tr><th style="min-width:220px">Descrição *</th><th id="codHead">NCM</th><th>Unid.</th><th>Qtd</th><th>Valor unit. (R$)</th><th>Desconto (R$)</th><th>Total</th><th></th></tr></thead>
+      <tbody id="itens"></tbody>
+    </table></div>
+    <button type="button" class="btn btn-ghost" style="margin-top:12px" onclick="addItem()">+ Adicionar item</button>
+    <p class="ncm-hint" id="ncmHint">💡 <b>Busca de NCM:</b> comece a digitar o nome do produto na descrição (ex.: "pizza", "papel", "celular") ou o código parcial no campo NCM e escolha na lista. Base local resumida com os NCMs mais comuns — não achou? <a href="https://portalunico.siscomex.gov.br/classif/" target="_blank" rel="noopener">Buscar na tabela oficial (Siscomex)</a>. A classificação fiscal final é responsabilidade do emitente/contador.</p>
+    <div class="row" style="margin-top:16px">
+      <div><label>Frete (R$)</label><input id="frete" type="number" min="0" step="0.01" value="0" oninput="recalc()"></div>
+      <div><label id="aliqLabel">ICMS %</label><input id="aliqPrincipal" type="number" min="0" step="0.01" value="18" oninput="recalc()"></div>
+      <div><label>Forma de pagamento</label><select id="pagamento"><option value="17">Pix</option><option value="01">Dinheiro</option><option value="03">Cartão de crédito</option><option value="04">Cartão de débito</option><option value="15">Boleto</option></select></div>
+    </div>
+  </fieldset>
+
+  <div class="totais" id="totais"></div>
+  <p class="tax-note">⚠️ Impostos são <b>estimativa</b> para planejamento. A tributação real depende do seu regime, CNAE, NCM/código de serviço e município. IBS/CBS exibidos com a alíquota de referência de 26,5% da Reforma Tributária (LC 214/2025), em transição até 2033. Confirme com seu contador.</p>
+
+  <div class="actions">
+    <button type="button" class="btn btn-ghost" onclick="baixarXml()">⬇ Baixar XML</button>
+    <button type="button" class="btn btn-ghost" onclick="imprimirDanfe()">🖨 Prévia DANFE</button>
+    <button type="button" class="btn btn-orange" id="btnEmitir" onclick="emitir()">Emitir nota</button>
+  </div>
+  <div class="alert" id="alert"></div>
+  </form>
+</div>
+
+<section class="how">
+  <div class="card"><div class="num">1</div><h3>Preencha e confira</h3><p>Dados de exemplo já vêm preenchidos. Troque pelos seus: o CNPJ/CPF é validado e os impostos calculam na hora.</p></div>
+  <div class="card"><div class="num">2</div><h3>Baixe o XML</h3><p>NF-e no layout 4.00 e NFS-e no padrão nacional (DPS). Guarde o arquivo: ele é o documento fiscal oficial depois de autorizado.</p></div>
+  <div class="card"><div class="num">3</div><h3>Emita de verdade</h3><p>NFS-e: pelo Emissor Nacional com seu login gov.br. NF-e: exige certificado digital A1 e credenciamento na SEFAZ. A Fox Tail implanta isso pra você.</p></div>
+</section>
+</main>
+
+<div id="danfe"></div>
+
+<footer>
+  <div class="logo">FOX<span style="color:var(--orange)">TAIL</span></div>
+  <p>Sistemas prontos + implantação acompanhada para empresas e contadores.<br>
+  <a href="https://minhalanding.onrender.com">minhalanding.onrender.com</a> · WhatsApp (19) 98234-0763</p>
+</footer>
+
+<script>
+"use strict";
+/* ============================================================
+   CONFIGURAÇÃO DE INTEGRAÇÃO (backend futuro)
+   Quando o backend Fox Tail estiver no ar, basta apontar
+   API_BASE para ele e MODO_DEMO = false.
+   Endpoints esperados:
+     POST {API_BASE}/nfse/emitir  -> { protocolo, chave, xmlAutorizado }
+     POST {API_BASE}/nfe/emitir   -> { protocolo, chave, xmlAutorizado }
+   O backend deve: assinar com certificado A1 (NF-e, guardado
+   em cofre) ou transmitir a DPS ao Emissor Nacional (NFS-e),
+   nunca expor certificado/senha no navegador.
+   ============================================================ */
+const API_BASE = "";        // ex.: "https://api.foxtail.com.br"
+const MODO_DEMO = true;     // true = protocolo fictício rotulado
+const AMBIENTE = "producao"; // dados de homologação estão defasados; emissão real só após integração + certificado (MODO_DEMO barra qualquer emissão)
+
+let tipo = "nfe";
+const $ = id => document.getElementById(id);
+const fmt = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const num = v => { const n = parseFloat(String(v).replace(",",".")); return isNaN(n)?0:n; };
+const onlyDigits = s => String(s||"").replace(/\D/g,"");
+const esc = s => String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+
+/* ---------- Validação CPF/CNPJ (dígito verificador) ---------- */
+function validaCpf(cpf){
+  cpf = onlyDigits(cpf); if(cpf.length!==11 || /^(\d)\1+$/.test(cpf)) return false;
+  for(const t of [9,10]){
+    let s=0; for(let i=0;i<t;i++) s += +cpf[i]*(t+1-i);
+    if(((s*10)%11)%10 !== +cpf[t]) return false;
+  } return true;
+}
+function validaCnpj(cnpj){
+  cnpj = onlyDigits(cnpj); if(cnpj.length!==14 || /^(\d)\1+$/.test(cnpj)) return false;
+  const calc = len => { let s=0,p=len-7; for(let i=0;i<len;i++){ s+=+cnpj[i]*p--; if(p<2)p=9; } const r=s%11; return r<2?0:11-r; };
+  return calc(12)===+cnpj[12] && calc(13)===+cnpj[13];
+}
+function mascaraDoc(el){
+  let d = onlyDigits(el.value).slice(0,14);
+  if(d.length<=11) el.value = d.replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d{1,2})$/,"$1-$2");
+  else el.value = d.replace(/(\d{2})(\d)/,"$1.$2").replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d)/,"$1/$2").replace(/(\d{4})(\d{1,2})$/,"$1-$2");
+}
+["emitCnpj","destDoc"].forEach(id=>$(id).addEventListener("input",e=>{mascaraDoc(e.target);validarDocs();}));
+function validarDocs(){
+  const okE = validaCnpj($("emitCnpj").value);
+  const d = onlyDigits($("destDoc").value);
+  const okD = d.length===11 ? validaCpf(d) : validaCnpj(d);
+  $("emitCnpj").classList.toggle("invalid",!okE); $("err-emitCnpj").style.display = okE?"none":"block";
+  $("destDoc").classList.toggle("invalid",!okD); $("err-destDoc").style.display = okD?"none":"block";
+  return okE && okD;
+}
+
+
+/* ============================================================
+   BASE LOCAL DE NCM (resumida - nichos Fox Tail)
+   Descrições oficiais resumidas da tabela NCM. A classificação
+   final é responsabilidade do emitente/contador; tabela completa:
+   https://portalunico.siscomex.gov.br/classif/
+   ============================================================ */
+const BASE_NCM = [
+ // Restaurante / alimentos / bebidas
+ ["1905.90.90","Produtos de padaria/pastelaria (inclui pizza, pães e salgados assados)","UN","pizza pao salgado esfiha"],
+ ["1905.31.00","Bolachas e biscoitos doces","KG","biscoito bolacha cookie"],
+ ["1902.19.00","Massas alimentícias não cozidas nem recheadas","KG","macarrao massa espaguete"],
+ ["1902.20.00","Massas alimentícias recheadas","KG","ravioli capeletti massa recheada"],
+ ["2106.90.90","Outras preparações alimentícias","KG","preparacao alimento refeicao pronta"],
+ ["1602.32.00","Preparações e conservas de frango","KG","frango desfiado conserva"],
+ ["1601.00.00","Enchidos e produtos semelhantes de carne (embutidos)","KG","salsicha linguica presunto embutido"],
+ ["0210.12.00","Toucinho (bacon) salgado ou defumado","KG","bacon toucinho"],
+ ["0207.14.00","Pedaços e miudezas de frango, congelados","KG","frango congelado peito coxa"],
+ ["0201.30.00","Carnes de bovino, frescas ou refrigeradas, desossadas","KG","carne bovina boi picanha"],
+ ["0203.29.00","Carnes de suíno, congeladas","KG","carne porco suina pernil"],
+ ["0304.61.00","Filés de tilápia e outros peixes, congelados","KG","peixe file tilapia"],
+ ["0306.17.00","Camarões congelados","KG","camarao frutos mar"],
+ ["0406.10.10","Queijo muçarela","KG","queijo mucarela mussarela"],
+ ["0402.10.10","Leite em pó","KG","leite po"],
+ ["0401.20.10","Leite UHT (longa vida)","L","leite caixa uht"],
+ ["0407.21.00","Ovos de galinha com casca","DZ","ovo ovos duzia"],
+ ["1517.10.00","Margarina","KG","margarina manteiga vegetal"],
+ ["0405.10.00","Manteiga","KG","manteiga"],
+ ["1701.99.00","Açúcar de cana ou de beterraba, refinado","KG","acucar refinado cristal"],
+ ["1101.00.10","Farinha de trigo","KG","farinha trigo"],
+ ["1006.30.21","Arroz semibranqueado ou branqueado","KG","arroz"],
+ ["0713.33.19","Feijão comum seco","KG","feijao carioca preto"],
+ ["1507.90.11","Óleo de soja refinado","L","oleo soja cozinha"],
+ ["1512.19.11","Óleo de girassol refinado","L","oleo girassol"],
+ ["1515.29.10","Óleo de milho refinado","L","oleo milho"],
+ ["0901.21.00","Café torrado, não descafeinado","KG","cafe torrado moido grao"],
+ ["2101.11.10","Extratos e essências de café (solúvel)","KG","cafe soluvel instantaneo"],
+ ["1806.32.10","Chocolate não recheado, em tabletes/barras","KG","chocolate barra tablete"],
+ ["1806.31.10","Chocolate recheado, em tabletes/barras","KG","chocolate recheado bombom"],
+ ["1704.90.20","Balas, caramelos e confeitos sem cacau","KG","bala caramelo confeito doce"],
+ ["1904.10.00","Produtos à base de cereais expandidos/torrados","KG","cereal matinal granola flocos"],
+ ["2103.90.11","Maionese","KG","maionese molho"],
+ ["2103.20.10","Ketchup e outros molhos de tomate","KG","ketchup molho tomate"],
+ ["2103.30.21","Mostarda preparada","KG","mostarda"],
+ ["0910.99.00","Outras especiarias (pimentas, temperos)","KG","tempero especiaria pimenta"],
+ ["2501.00.20","Sal de cozinha","KG","sal"],
+ ["2004.10.00","Batatas preparadas/conservadas, congeladas","KG","batata frita congelada palito"],
+ ["2005.20.00","Batatas preparadas/conservadas, não congeladas","KG","batata chips palha"],
+ ["0803.90.00","Bananas frescas ou secas","KG","banana fruta"],
+ ["0805.10.00","Laranjas frescas ou secas","KG","laranja fruta"],
+ ["0808.10.00","Maçãs frescas","KG","maca fruta"],
+ ["0811.10.00","Morangos congelados","KG","morango congelado fruta"],
+ ["0702.00.00","Tomates frescos ou refrigerados","KG","tomate"],
+ ["0703.10.19","Cebolas frescas ou refrigeradas","KG","cebola"],
+ ["0701.90.00","Batatas frescas ou refrigeradas","KG","batata"],
+ ["2202.10.00","Águas com açúcar/edulcorante (refrigerantes)","L","refrigerante coca guarana soda"],
+ ["2201.10.00","Águas minerais e gaseificadas","L","agua mineral gas"],
+ ["2202.99.00","Outras bebidas não alcoólicas (energéticos, isotônicos)","L","energetico isotonico bebida"],
+ ["2009.89.90","Sucos de frutas ou hortaliças","L","suco fruta caixa"],
+ ["2009.11.00","Suco de laranja congelado","L","suco laranja"],
+ ["2203.00.00","Cerveja de malte","L","cerveja chopp"],
+ ["2204.21.00","Vinhos de uvas frescas, em recipientes até 2L","L","vinho garrafa"],
+ ["2208.40.00","Rum e aguardentes de cana (cachaça)","L","cachaca rum aguardente"],
+ ["2208.30.20","Uísques","L","uisque whisky"],
+ ["2105.00.10","Sorvetes","L","sorvete picole acai"],
+ ["1901.10.10","Preparações para alimentação infantil à base de leite","KG","leite infantil formula bebe"],
+ // Gráfica / papelaria / embalagens
+ ["4802.56.10","Papel para impressão/escrita (sulfite/offset) em folhas","KG","papel sulfite a4 impressao offset"],
+ ["4802.57.99","Outros papéis para impressão, escrita ou fins gráficos","KG","papel couche grafica"],
+ ["4810.19.90","Papel/papelão revestido (couché) para impressão","KG","papel couche revestido"],
+ ["4820.10.00","Cadernos, blocos e agendas de papel","UN","caderno bloco agenda"],
+ ["4820.30.00","Classificadores, capas e pastas de papel/papelão","UN","pasta classificador capa arquivo"],
+ ["4901.99.00","Livros, brochuras e impressos semelhantes","UN","livro apostila"],
+ ["4902.90.00","Jornais e revistas impressos","UN","jornal revista"],
+ ["4911.10.90","Impressos publicitários, catálogos comerciais","UN","panfleto flyer catalogo folder impresso"],
+ ["4911.99.00","Outros impressos gráficos (cartões, convites, adesivos impressos)","UN","cartao visita convite adesivo impresso grafica"],
+ ["4821.10.00","Etiquetas impressas de papel/papelão","UN","etiqueta rotulo impressa"],
+ ["4819.20.00","Caixas e cartonagens dobráveis de papel/papelão","UN","caixa papelao cartonagem embalagem"],
+ ["4819.10.00","Caixas de papel/papelão ondulado","UN","caixa papelao ondulado envio"],
+ ["4819.40.00","Sacos e bolsas de papel","UN","saco papel bolsa kraft"],
+ ["3923.21.90","Sacos e bolsas de polietileno (plástico)","KG","sacola plastica saco polietileno"],
+ ["3923.29.90","Sacos e bolsas de outros plásticos","KG","sacola plastica embalagem"],
+ ["3923.30.00","Garrafas, frascos e artigos semelhantes de plástico","UN","garrafa frasco pote plastico pet"],
+ ["3923.10.00","Caixas, caixotes e artigos semelhantes de plástico","UN","caixa plastica organizadora"],
+ ["4818.10.00","Papel higiênico","KG","papel higienico"],
+ ["4818.20.00","Lenços, toalhas e guardanapos de papel","KG","guardanapo lenco toalha papel"],
+ ["9608.10.00","Canetas esferográficas","UN","caneta esferografica"],
+ ["9609.10.00","Lápis e minas","UN","lapis grafite"],
+ ["9608.20.00","Marcadores e pincéis atômicos","UN","marcador pincel canetao"],
+ ["9017.20.00","Instrumentos de desenho e traçado (réguas, esquadros)","UN","regua esquadro desenho"],
+ ["8443.31.13","Impressoras multifuncionais","UN","impressora multifuncional"],
+ ["8443.99.23","Cartuchos de toner para impressoras","UN","toner cartucho impressora"],
+ ["3215.11.00","Tintas de impressão pretas","KG","tinta impressora grafica"],
+ // Eletrônicos / eletrodomésticos
+ ["8517.13.00","Smartphones (telefones celulares)","UN","celular smartphone iphone android"],
+ ["8517.62.00","Aparelhos de rede/comunicação (roteadores, switches)","UN","roteador switch modem rede wifi"],
+ ["8471.30.19","Computadores portáteis (notebooks/laptops)","UN","notebook laptop computador portatil"],
+ ["8471.41.10","Computadores de mesa (desktops)","UN","computador desktop pc gabinete"],
+ ["8528.52.00","Monitores para computadores","UN","monitor tela computador"],
+ ["8528.72.00","Aparelhos receptores de televisão","UN","televisao tv smart"],
+ ["8518.30.00","Fones de ouvido e auriculares","UN","fone ouvido headset earbuds"],
+ ["8518.22.00","Caixas de som (alto-falantes múltiplos)","UN","caixa som alto falante bluetooth"],
+ ["8504.40.10","Carregadores/fontes de alimentação","UN","carregador fonte celular"],
+ ["8544.42.00","Cabos elétricos com conectores","UN","cabo usb carregador hdmi"],
+ ["8523.51.10","Dispositivos de memória flash (pen drive, cartão)","UN","pen drive cartao memoria flash"],
+ ["8507.60.00","Baterias/acumuladores de íon-lítio","UN","bateria litio celular notebook"],
+ ["8525.89.00","Câmeras fotográficas e de vídeo digitais","UN","camera fotografica video"],
+ ["8516.79.90","Aparelhos eletrotérmicos de uso doméstico (air fryer etc.)","UN","air fryer fritadeira eletrica"],
+ ["8516.60.00","Fornos elétricos de uso doméstico","UN","forno eletrico"],
+ ["8418.10.00","Geladeiras/refrigeradores combinados","UN","geladeira refrigerador freezer"],
+ ["8450.11.00","Máquinas de lavar roupa domésticas","UN","maquina lavar roupa lavadora"],
+ ["8415.10.11","Aparelhos de ar-condicionado split","UN","ar condicionado split climatizador"],
+ ["8509.40.10","Liquidificadores e trituradores de alimentos","UN","liquidificador triturador mixer"],
+ ["8516.71.00","Cafeteiras elétricas domésticas","UN","cafeteira eletrica"],
+ ["8516.72.00","Torradeiras elétricas","UN","torradeira"],
+ ["8508.11.00","Aspiradores de pó domésticos","UN","aspirador po"],
+ ["8414.51.10","Ventiladores de mesa/parede/teto","UN","ventilador"],
+ ["8516.50.00","Fornos de micro-ondas","UN","micro ondas microondas"],
+ // Vestuário / calçados / acessórios
+ ["6109.10.00","Camisetas de algodão","UN","camiseta tshirt algodao blusa"],
+ ["6109.90.00","Camisetas de outras matérias têxteis","UN","camiseta dry fit poliester"],
+ ["6203.42.00","Calças e bermudas de algodão masculinas","UN","calca bermuda jeans masculina"],
+ ["6204.62.00","Calças e bermudas de algodão femininas","UN","calca bermuda jeans feminina"],
+ ["6104.43.00","Vestidos de fibras sintéticas/artificiais","UN","vestido feminino"],
+ ["6110.20.00","Suéteres e artigos semelhantes de algodão","UN","sueter blusa frio moletom"],
+ ["6404.11.00","Calçados esportivos (tênis)","PAR","tenis esporte calcado"],
+ ["6403.99.90","Calçados com parte superior de couro","PAR","sapato couro calcado social"],
+ ["6402.99.90","Calçados de borracha/plástico (sandálias, chinelos)","PAR","sandalia chinelo papete"],
+ ["6505.00.22","Bonés e chapéus de matérias têxteis","UN","bone chapeu"],
+ ["6115.95.00","Meias de algodão","PAR","meia meias"],
+ ["6212.10.00","Sutiãs","UN","sutia lingerie"],
+ ["6108.21.00","Calcinhas de algodão","UN","calcinha lingerie"],
+ ["6107.11.00","Cuecas de algodão","UN","cueca"],
+ ["4202.22.20","Bolsas de mão de matérias têxteis/plástico","UN","bolsa mao mochila"],
+ ["9102.11.00","Relógios de pulso","UN","relogio pulso smartwatch"],
+ ["9004.10.00","Óculos de sol","UN","oculos sol"],
+ // Cosméticos / higiene / limpeza
+ ["3304.99.90","Produtos de beleza e maquiagem para pele","UN","cosmetico maquiagem creme pele skincare"],
+ ["3304.10.00","Produtos de maquiagem para lábios (batom)","UN","batom labios maquiagem"],
+ ["3305.10.00","Xampus","UN","xampu shampoo cabelo"],
+ ["3305.90.00","Outras preparações capilares (condicionador, máscara)","UN","condicionador mascara cabelo"],
+ ["3303.00.20","Perfumes e águas-de-colônia","UN","perfume colonia fragrancia"],
+ ["3307.20.10","Desodorantes corporais","UN","desodorante antitranspirante"],
+ ["3306.10.00","Dentifrícios (creme dental)","UN","creme dental pasta dente"],
+ ["3401.11.90","Sabonetes de toucador","UN","sabonete sabao banho"],
+ ["3402.50.00","Preparações para lavagem/limpeza acondicionadas p/ varejo","UN","detergente sabao liquido limpeza"],
+ ["3808.94.19","Desinfetantes","L","desinfetante limpeza"],
+ ["3808.91.99","Inseticidas","UN","inseticida veneno barata mosquito"],
+ ["9619.00.00","Fraldas e absorventes higiênicos","UN","fralda absorvente"],
+ // Construção / ferragens / elétrica
+ ["2523.29.10","Cimento Portland comum","KG","cimento saco obra"],
+ ["6810.11.00","Blocos e tijolos de cimento/concreto para construção","UN","bloco concreto tijolo cimento"],
+ ["6904.10.00","Tijolos cerâmicos para construção","UN","tijolo ceramico baiano"],
+ ["6907.21.00","Pisos e revestimentos cerâmicos (porcelanato/azulejo)","M2","piso porcelanato azulejo revestimento ceramica"],
+ ["3209.10.00","Tintas acrílicas à base de água","L","tinta acrilica parede latex"],
+ ["3208.90.10","Tintas e vernizes à base de polímeros sintéticos","L","tinta esmalte verniz solvente"],
+ ["3917.23.00","Tubos rígidos de PVC","M","tubo pvc cano esgoto agua"],
+ ["3925.10.00","Reservatórios e caixas d'água de plástico","UN","caixa agua reservatorio tanque"],
+ ["8481.80.39","Torneiras e válvulas para encanamento","UN","torneira valvula registro"],
+ ["7324.10.00","Pias e cubas de aço inoxidável","UN","pia cuba inox cozinha"],
+ ["6910.10.00","Pias, lavatórios e vasos sanitários de cerâmica","UN","vaso sanitario pia lavatorio louca banheiro"],
+ ["6802.93.90","Granito trabalhado (bancadas)","M2","granito bancada pedra marmore"],
+ ["4407.11.00","Madeira serrada de pinho","M3","madeira pinho tabua viga"],
+ ["4412.33.00","Madeira compensada (compensado)","M3","compensado madeira chapa"],
+ ["7318.15.00","Parafusos de ferro/aço","KG","parafuso porca fixacao"],
+ ["8205.59.00","Ferramentas manuais","UN","ferramenta chave alicate martelo"],
+ ["8467.21.00","Furadeiras elétricas manuais","UN","furadeira parafusadeira eletrica"],
+ ["8544.49.00","Fios e cabos elétricos isolados","M","fio cabo eletrico instalacao"],
+ ["8536.50.90","Interruptores elétricos","UN","interruptor tecla luz"],
+ ["8536.69.90","Tomadas e plugues elétricos","UN","tomada plugue eletrica"],
+ ["9405.11.00","Luminárias de teto/parede","UN","luminaria lustre plafon led"],
+ ["8539.52.00","Lâmpadas LED","UN","lampada led"],
+ ["8301.40.00","Fechaduras e cadeados","UN","fechadura cadeado porta"],
+ // Autopeças / veículos
+ ["4011.10.00","Pneus novos para automóveis","UN","pneu carro automovel"],
+ ["8708.30.90","Partes de freios para veículos","UN","freio pastilha disco veiculo"],
+ ["8421.23.00","Filtros de óleo para motores","UN","filtro oleo motor carro"],
+ ["8507.10.00","Baterias de chumbo para partida de motores","UN","bateria carro automotiva"],
+ ["8511.10.00","Velas de ignição","UN","vela ignicao motor"],
+ ["8708.80.00","Amortecedores de suspensão","UN","amortecedor suspensao carro"],
+ ["8708.99.90","Outras partes e acessórios para veículos","UN","autopeca peca carro acessorio veiculo"],
+ ["2710.19.32","Óleos lubrificantes para motores","L","oleo motor lubrificante carro"],
+ // Casa / varejo geral / outros
+ ["9503.00.99","Brinquedos","UN","brinquedo boneca jogo crianca"],
+ ["9506.91.00","Artigos para ginástica e exercícios","UN","haltere peso academia ginastica"],
+ ["8712.00.10","Bicicletas","UN","bicicleta bike"],
+ ["9403.60.00","Móveis de madeira","UN","movel madeira mesa armario"],
+ ["9401.61.00","Cadeiras estofadas","UN","cadeira estofada poltrona"],
+ ["9404.21.00","Colchões de borracha/plástico celular (espuma)","UN","colchao espuma cama"],
+ ["6302.31.00","Roupas de cama de algodão","UN","lencol roupa cama jogo cama"],
+ ["6302.60.00","Toalhas de algodão","UN","toalha banho rosto"],
+ ["3924.10.00","Utensílios de mesa/cozinha de plástico","UN","pote vasilha utensilio cozinha plastico"],
+ ["7615.10.00","Panelas e utensílios de alumínio","UN","panela aluminio frigideira"],
+ ["8211.91.00","Facas de mesa","UN","faca cutelaria"],
+ ["7013.37.00","Copos e artigos de vidro para mesa/cozinha","UN","copo vidro taca"],
+ ["6912.00.00","Louça e artigos de cerâmica para mesa/cozinha","UN","prato louca ceramica xicara"],
+ ["3004.90.99","Medicamentos acondicionados para venda a varejo","UN","medicamento remedio farmacia"],
+ ["3005.10.10","Curativos adesivos (esparadrapo/bandagem)","UN","curativo esparadrapo bandagem"],
+ ["3926.20.00","Vestuário e acessórios de plástico (luvas descartáveis)","UN","luva descartavel plastico"],
+].map(([ncm,descricao,unidade,kw])=>({ncm,descricao,unidade,kw:kw||""}));
+
+const normTxt = s => String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+function buscarNcm(termo){
+  const q = normTxt(termo).trim();
+  if(q.length<2) return [];
+  const digitos = q.replace(/\D/g,"");
+  const tokens = q.split(/\s+/).filter(Boolean);
+  const scored=[];
+  for(const item of BASE_NCM){
+    const alvo = normTxt(item.descricao+" "+item.kw);
+    const codDig = item.ncm.replace(/\D/g,"");
+    let score=-1;
+    if(digitos.length>=2 && /^\d/.test(q) && codDig.startsWith(digitos)) score=100-digitos.length;
+    else if(tokens.every(t=>alvo.includes(t))){
+      score = tokens.reduce((s,t)=>s+(alvo.startsWith(t)?30:alvo.includes(" "+t)?20:10),0);
+    }
+    if(score>=0) scored.push({item,score});
+  }
+  return scored.sort((a,b)=>b.score-a.score).slice(0,8).map(x=>x.item);
+}
+function fecharDrops(){ document.querySelectorAll(".ncm-drop").forEach(d=>d.style.display="none"); }
+document.addEventListener("click",e=>{ if(!e.target.closest(".ncm-wrap")) fecharDrops(); });
+
+function ligarBuscaNcm(tr){
+  const desc=tr.querySelector(".i-desc"), cod=tr.querySelector(".i-cod"), unid=tr.querySelector(".i-unid");
+  [desc,cod].forEach(input=>{
+    const wrap=document.createElement("span"); wrap.className="ncm-wrap";
+    input.parentNode.insertBefore(wrap,input); wrap.appendChild(input);
+    const drop=document.createElement("div"); drop.className="ncm-drop"; wrap.appendChild(drop);
+    let sel=-1, atual=[];
+    const escolher=item=>{
+      cod.value=item.ncm; if(unid) unid.value=item.unidade;
+      drop.style.display="none"; recalc(); cod.focus();
+    };
+    const render=()=>{
+      if(tipo!=="nfe"){ drop.style.display="none"; return; }
+      atual=buscarNcm(input.value); sel=-1;
+      if(!atual.length){ drop.style.display="none"; return; }
+      drop.innerHTML=atual.map((i,idx)=>`<div class="ncm-opt" data-idx="${idx}"><b>${i.ncm}</b> · ${esc(i.descricao)} <small>(unid. ${i.unidade})</small></div>`).join("");
+      drop.style.display="block";
+      drop.querySelectorAll(".ncm-opt").forEach(el=>el.addEventListener("mousedown",ev=>{ev.preventDefault();escolher(atual[+el.dataset.idx]);}));
+    };
+    input.addEventListener("input",render);
+    input.addEventListener("focus",render);
+    input.addEventListener("keydown",ev=>{
+      if(drop.style.display==="none") return;
+      const opts=[...drop.querySelectorAll(".ncm-opt")];
+      if(ev.key==="ArrowDown"||ev.key==="ArrowUp"){
+        ev.preventDefault();
+        sel = ev.key==="ArrowDown" ? Math.min(sel+1,opts.length-1) : Math.max(sel-1,0);
+        opts.forEach((o,i)=>o.classList.toggle("sel",i===sel));
+        if(opts[sel]) opts[sel].scrollIntoView({block:"nearest"});
+      } else if(ev.key==="Enter" && sel>=0){ ev.preventDefault(); escolher(atual[sel]); }
+      else if(ev.key==="Escape"){ drop.style.display="none"; }
+    });
+    input.addEventListener("blur",()=>setTimeout(()=>drop.style.display="none",150));
+  });
+}
+
+
+/* ============================================================
+   CEP AUTOMÁTICO (ViaCEP) + CÓDIGO IBGE DO MUNICÍPIO
+   - CEP 8 dígitos -> viacep.com.br/ws/{cep}/json/ preenche
+     logradouro, bairro, cidade, UF e código IBGE (campo ibge).
+   - Cidade digitada manualmente -> API de localidades do IBGE
+     (municípios da UF, com cache em localStorage/memória).
+   - Campos automáticos continuam editáveis, marcados em verde
+     com selo "automático"; divergência cidade/UF x CEP alerta.
+   ============================================================ */
+const UFS = ["AC","AL","AP","AM","BA","CE","DF","ES","GO","MA","MT","MS","MG","PA","PB","PR","PE","PI","RJ","RN","RS","RO","RR","SC","SP","SE","TO"];
+const UF_IBGE = {RO:11,AC:12,AM:13,RR:14,PA:15,AP:16,TO:17,MA:21,PI:22,CE:23,RN:24,PB:25,PE:26,AL:27,SE:28,BA:29,MG:31,ES:32,RJ:33,SP:35,PR:41,SC:42,RS:43,MS:50,MT:51,GO:52,DF:53};
+document.querySelectorAll("[data-uf-select]").forEach(sel=>{
+  sel.innerHTML = UFS.map(uf=>`<option value="${uf}">${uf}</option>`).join("");
+  sel.value = sel.dataset.selected || "SP";
+});
+const cepAuto = {emit:null, dest:null};       // dados vindos do ViaCEP, p/ detectar divergência
+const ibgeCacheMem = {};                       // UF -> [{id,nome}]
+function mascaraCep(el){
+  const d = onlyDigits(el.value).slice(0,8);
+  el.value = d.length>5 ? d.slice(0,5)+"-"+d.slice(5) : d;
+}
+function cepStatus(prefix,msg,classe){
+  const el=$(prefix+"CepStatus"); el.textContent=msg; el.className="cep-status "+(classe||"");
+  el.style.display = msg ? "block" : "none";
+}
+function marcarAutomatico(prefix,on){
+  ["End","Bairro","Cidade","Uf","Ibge"].forEach(s=>$(prefix+s).classList.toggle("auto-filled",!!on));
+  $(prefix+"AutoBadge").style.display = on ? "inline-block" : "none";
+}
+function checarDivergencia(prefix){
+  const auto=cepAuto[prefix], el=$(prefix+"Divergencia");
+  if(!auto){ el.style.display="none"; return; }
+  const cidade=$(prefix+"Cidade").value.trim(), uf=$(prefix+"Uf").value;
+  const diverge = normTxt(cidade)!==normTxt(auto.localidade) || uf!==auto.uf;
+  el.textContent = diverge
+    ? `⚠️ Cidade/UF (${cidade}/${uf}) divergem do CEP informado (${auto.localidade}/${auto.uf}). Confira antes de emitir.`
+    : "";
+  el.style.display = diverge ? "block" : "none";
+}
+async function buscarCep(prefix){
+  const cep = onlyDigits($(prefix+"Cep").value);
+  if(cep.length!==8) return;
+  cepStatus(prefix,"Buscando endereço pelo CEP...","warn");
+  let dados;
+  try{
+    const r = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    dados = await r.json();
+  }catch(e){
+    cepStatus(prefix,"Não consegui consultar o CEP agora (falha de rede). Preencha o endereço manualmente — o formulário continua liberado.","bad");
+    return;
+  }
+  if(dados.erro){
+    cepAuto[prefix]=null; marcarAutomatico(prefix,false); checarDivergencia(prefix);
+    $(prefix+"Cep").classList.add("invalid");
+    cepStatus(prefix,"CEP não encontrado. Confira os dígitos ou preencha o endereço manualmente.","bad");
+    return;
+  }
+  $(prefix+"Cep").classList.remove("invalid");
+  cepAuto[prefix]=dados;
+  if(dados.logradouro) $(prefix+"End").value=dados.logradouro;
+  if(dados.bairro) $(prefix+"Bairro").value=dados.bairro;
+  $(prefix+"Cidade").value=dados.localidade||"";
+  if(UFS.includes(dados.uf)) $(prefix+"Uf").value=dados.uf;
+  $(prefix+"Ibge").value = dados.ibge ? String(dados.ibge) : "";
+  marcarAutomatico(prefix,true); checarDivergencia(prefix);
+  cepStatus(prefix,`✓ Endereço preenchido automaticamente pelo CEP (município IBGE ${dados.ibge||"—"}). Confira o número e ajuste se precisar.`,"ok");
+  if(!$(prefix+"Numero").value.trim()) $(prefix+"Numero").focus();
+}
+async function municipiosDaUf(uf){
+  if(ibgeCacheMem[uf]) return ibgeCacheMem[uf];
+  const chave="ibge-municipios-"+uf;
+  try{
+    const salvo=JSON.parse(localStorage.getItem(chave)||"null");
+    if(salvo && Date.now()-salvo.quando < 30*24*3600*1000){ ibgeCacheMem[uf]=salvo.lista; return salvo.lista; }
+  }catch(e){}
+  let lista;
+  try{
+    const r=await fetch(`https://servicodados.ibge.gov.br/api/v1/localidades/estados/${uf}/municipios`);
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    lista=(await r.json()).map(m=>({id:String(m.id),nome:m.nome}));
+  }catch(e){ // fallback: BrasilAPI (mesma base IBGE, CORS liberado)
+    const r=await fetch(`https://brasilapi.com.br/api/ibge/municipios/v1/${uf}`);
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    lista=(await r.json()).map(m=>({id:String(m.codigo_ibge),nome:m.nome}));
+  }
+  ibgeCacheMem[uf]=lista;
+  try{ localStorage.setItem(chave,JSON.stringify({quando:Date.now(),lista})); }catch(e){}
+  return lista;
+}
+async function buscarIbgeManual(prefix,silencioso){
+  const cidade=$(prefix+"Cidade").value.trim(), uf=$(prefix+"Uf").value;
+  if(cidade.length<3 || !UFS.includes(uf)) return;
+  // Se o CEP já trouxe esta cidade/UF, o código já está certo.
+  const auto=cepAuto[prefix];
+  if(auto && normTxt(auto.localidade)===normTxt(cidade) && auto.uf===uf && auto.ibge){
+    $(prefix+"Ibge").value=String(auto.ibge); return;
+  }
+  try{
+    const lista=await municipiosDaUf(uf);
+    const alvo=normTxt(cidade);
+    const exato=lista.find(m=>normTxt(m.nome)===alvo);
+    const unico=exato || (lista.filter(m=>normTxt(m.nome).startsWith(alvo)).length===1
+      ? lista.find(m=>normTxt(m.nome).startsWith(alvo)) : null);
+    if(unico){
+      $(prefix+"Ibge").value=unico.id;
+      if(normTxt(unico.nome)!==alvo && unico.nome!==unico.nome.toUpperCase()) $(prefix+"Cidade").value=unico.nome; // grafia oficial
+    }else{
+      $(prefix+"Ibge").value="";
+      if(!silencioso) cepStatus(prefix,`Cidade "${cidade}/${uf}" não localizada na base do IBGE. Confira a grafia/UF ou informe o CEP para preencher automático.`,"warn");
+    }
+  }catch(e){
+    if(!silencioso) cepStatus(prefix,"Não consegui consultar o IBGE agora (falha de rede). Informe o CEP para preencher o código do município automaticamente.","bad");
+  }
+}
+["emit","dest"].forEach(prefix=>{
+  let tCep=null,tCidade=null;
+  const cepEl=$(prefix+"Cep");
+  cepEl.addEventListener("input",()=>{
+    mascaraCep(cepEl); cepEl.classList.remove("invalid");
+    clearTimeout(tCep);
+    if(onlyDigits(cepEl.value).length===8) tCep=setTimeout(()=>buscarCep(prefix),350);
+  });
+  cepEl.addEventListener("blur",()=>buscarCep(prefix));
+  const aoEditarCidade=()=>{
+    checarDivergencia(prefix);
+    clearTimeout(tCidade); tCidade=setTimeout(()=>buscarIbgeManual(prefix),600);
+  };
+  $(prefix+"Cidade").addEventListener("input",aoEditarCidade);
+  $(prefix+"Cidade").addEventListener("blur",()=>buscarIbgeManual(prefix));
+  $(prefix+"Uf").addEventListener("change",aoEditarCidade);
+  ["End","Bairro"].forEach(s=>$(prefix+s).addEventListener("input",e=>e.target.classList.remove("auto-filled")));
+});
+
+/* ---------- Itens dinâmicos ---------- */
+function addItem(desc="",cod="",qtd=1,valor=0,desc2=0,unid="UN"){
+  const tr=document.createElement("tr");
+  tr.innerHTML = `<td><input class="i-desc" value="${esc(desc)}" placeholder="Descrição"></td>
+    <td><input class="i-cod" value="${esc(cod)}" placeholder="${tipo==="nfe"?"0000.00.00":"01.01"}" style="width:110px"></td>
+    <td><input class="i-unid" value="${esc(unid)}" maxlength="6" style="width:64px;text-transform:uppercase"></td>
+    <td><input class="i-qtd" type="number" min="0" step="0.01" value="${qtd}" style="width:80px"></td>
+    <td><input class="i-valor" type="number" min="0" step="0.01" value="${valor}" style="width:120px"></td>
+    <td><input class="i-desc2" type="number" min="0" step="0.01" value="${desc2}" style="width:110px"></td>
+    <td class="i-total" style="font-weight:700;white-space:nowrap">R$ 0,00</td>
+    <td><button type="button" class="del" title="Remover" onclick="this.closest('tr').remove();recalc()">✕</button></td>`;
+  tr.querySelectorAll("input").forEach(i=>i.addEventListener("input",recalc));
+  $("itens").appendChild(tr); ligarBuscaNcm(tr); recalc();
+}
+function lerItens(){
+  return [...$("itens").querySelectorAll("tr")].map(tr=>{
+    const qtd=num(tr.querySelector(".i-qtd").value), valor=num(tr.querySelector(".i-valor").value), desconto=num(tr.querySelector(".i-desc2").value);
+    const total=Math.max(0,qtd*valor-desconto);
+    tr.querySelector(".i-total").textContent=fmt(total);
+    return {descricao:tr.querySelector(".i-desc").value.trim(),codigo:tr.querySelector(".i-cod").value.trim(),unidade:(tr.querySelector(".i-unid")?.value||"UN").trim().toUpperCase().slice(0,6)||"UN",qtd,valor,desconto,total};
+  });
+}
+
+/* ---------- Cálculo de impostos (estimativa) ---------- */
+function calcular(){
+  const itens=lerItens();
+  const subtotal=itens.reduce((s,i)=>s+i.qtd*i.valor,0);
+  const desconto=itens.reduce((s,i)=>s+i.desconto,0);
+  const frete=num($("frete").value);
+  const base=Math.max(0,subtotal-desconto);
+  const total=base+frete;
+  const regime=$("regime").value;
+  const aliq=num($("aliqPrincipal").value);
+  let impostos=[];
+  if(tipo==="nfe"){
+    if(regime==="normal"){
+      impostos=[["ICMS ("+aliq+"%)",base*aliq/100],["PIS (1,65%)",base*0.0165],["COFINS (7,6%)",base*0.076]];
+    } else if(regime==="simples"){
+      impostos=[["ICMS/PIS/COFINS (Simples, dentro do DAS)",0]];
+    } else {
+      impostos=[["MEI: imposto fixo mensal (DAS), sem destaque na nota",0]];
+    }
+  } else {
+    impostos=[["ISS ("+aliq+"%)",base*aliq/100]];
+    if(regime==="normal") impostos.push(["PIS (0,65%)",base*0.0065],["COFINS (3%)",base*0.03]);
+  }
+  const ibsCbs=base*0.265;
+  return {itens,subtotal,desconto,frete,base,total,impostos,ibsCbs};
+}
+function recalc(){
+  const c=calcular();
+  $("totais").innerHTML =
+    `<div><span>Subtotal</span><b>${fmt(c.subtotal)}</b></div>
+     <div><span>Desconto</span><b>- ${fmt(c.desconto)}</b></div>
+     <div><span>Frete</span><b>${fmt(c.frete)}</b></div>` +
+    c.impostos.map(([n,v])=>`<div><span>${n} <small style="color:var(--muted)">(estimativa)</small></span><b>${fmt(v)}</b></div>`).join("") +
+    `<div><span>IBS/CBS Reforma Tributária (26,5% ref.) <small style="color:var(--muted)">(estimativa, transição)</small></span><b>${fmt(c.ibsCbs)}</b></div>
+     <div class="grand"><span>Total da nota</span><span>${fmt(c.total)}</span></div>`;
+  return c;
+}
+
+/* ---------- Abas ---------- */
+function setTipo(t){
+  tipo=t;
+  $("tab-nfe").classList.toggle("active",t==="nfe");
+  $("tab-nfse").classList.toggle("active",t==="nfse");
+  $("codHead").textContent = t==="nfe" ? "NCM" : "Cód. serviço (LC 116)";
+  $("aliqLabel").textContent = t==="nfe" ? "ICMS %" : "ISS %";
+  $("aliqPrincipal").value = t==="nfe" ? 18 : 5;
+  $("itensLegend").textContent = t==="nfe" ? "Produtos" : "Serviços";
+  $("ncmHint").style.display = t==="nfe" ? "block" : "none"; fecharDrops();
+  recalc();
+}
+
+/* ---------- Validação geral ---------- */
+function marcarInvalido(id,ruim){ $(id).classList.toggle("invalid",!!ruim); return !!ruim; }
+function validar(){
+  const erros=[];
+  const obrig=(id,rotulo)=>{
+    if(marcarInvalido(id,!$(id).value.trim())) erros.push(`Preencha ${rotulo}.`);
+  };
+  obrig("emitNome","a razão social do emitente");
+  obrig("destNome","o nome do destinatário");
+  if(!validarDocs()) erros.push("CPF/CNPJ inválido (dígito verificador não confere).");
+  [["emit","emitente"],["dest","destinatário"]].forEach(([p,quem])=>{
+    if(marcarInvalido(p+"Cep",onlyDigits($(p+"Cep").value).length!==8))
+      erros.push(`CEP do ${quem} precisa ter 8 dígitos (o endereço preenche sozinho).`);
+    obrig(p+"End",`o logradouro do ${quem}`);
+    obrig(p+"Numero",`o número do endereço do ${quem}`);
+    obrig(p+"Bairro",`o bairro do ${quem}`);
+    obrig(p+"Cidade",`a cidade do ${quem}`);
+    if(marcarInvalido(p+"Uf",!UFS.includes($(p+"Uf").value)))
+      erros.push(`UF do ${quem} inválida.`);
+    if(marcarInvalido(p+"Ibge",!/^\d{7}$/.test($(p+"Ibge").value.trim())))
+      erros.push(`Código IBGE do município do ${quem} não preenchido — informe o CEP ou confira cidade/UF.`);
+    checarDivergencia(p);
+  });
+  const email=$("destEmail").value.trim();
+  if(marcarInvalido("destEmail",!!email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)))
+    erros.push("E-mail do cliente inválido.");
+  const c=calcular();
+  if(!c.itens.length) erros.push("Adicione pelo menos um item.");
+  c.itens.forEach((i,idx)=>{
+    if(!i.descricao) erros.push(`Item ${idx+1}: falta a descrição.`);
+    if(tipo==="nfe" && onlyDigits(i.codigo).length!==8)
+      erros.push(`Item ${idx+1}: NCM precisa ter 8 dígitos (use a busca pelo nome do produto).`);
+    if(tipo==="nfse" && !onlyDigits(i.codigo))
+      erros.push(`Item ${idx+1}: informe o código de serviço (LC 116).`);
+    if(!(i.qtd>0)) erros.push(`Item ${idx+1}: quantidade precisa ser maior que zero.`);
+    if(!(i.valor>0)) erros.push(`Item ${idx+1}: valor unitário precisa ser maior que zero.`);
+    if(i.desconto<0 || i.desconto>i.qtd*i.valor)
+      erros.push(`Item ${idx+1}: desconto não pode passar do valor do item.`);
+  });
+  if(c.frete<0) erros.push("Frete não pode ser negativo.");
+  const aliq=num($("aliqPrincipal").value);
+  if(aliq<0||aliq>100) erros.push("Alíquota precisa estar entre 0% e 100%.");
+  if(c.total<=0) erros.push("O total da nota precisa ser maior que zero.");
+  return erros;
+}
+function mostrarAlert(html,classe){
+  const a=$("alert"); a.className="alert "+classe; a.innerHTML=html; a.style.display="block";
+  a.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+/* ---------- XML NF-e 4.00 ---------- */
+function xmlNFe(){
+  const c=calcular(), hoje=new Date().toISOString().slice(0,19)+"-03:00";
+  const cnpj=onlyDigits($("emitCnpj").value), dest=onlyDigits($("destDoc").value);
+  const crt={mei:1,simples:1,normal:3}[$("regime").value];
+  const dets=c.itens.map((i,idx)=>`
+    <det nItem="${idx+1}"><prod><cProd>${idx+1}</cProd><cEAN>SEM GTIN</cEAN><xProd>${esc(i.descricao)}</xProd><NCM>${onlyDigits(i.codigo).padEnd(8,"0").slice(0,8)}</NCM><CFOP>5102</CFOP><uCom>${esc(i.unidade)}</uCom><qCom>${i.qtd.toFixed(4)}</qCom><vUnCom>${i.valor.toFixed(10)}</vUnCom><vProd>${(i.qtd*i.valor).toFixed(2)}</vProd><cEANTrib>SEM GTIN</cEANTrib><uTrib>${esc(i.unidade)}</uTrib><qTrib>${i.qtd.toFixed(4)}</qTrib><vUnTrib>${i.valor.toFixed(10)}</vUnTrib>${i.desconto?`<vDesc>${i.desconto.toFixed(2)}</vDesc>`:""}<indTot>1</indTot></prod><imposto><ICMS><ICMSSN102><orig>0</orig><CSOSN>102</CSOSN></ICMSSN102></ICMS><PIS><PISOutr><CST>49</CST><vBC>0.00</vBC><pPIS>0.00</pPIS><vPIS>0.00</vPIS></PISOutr></PIS><COFINS><COFINSOutr><CST>49</CST><vBC>0.00</vBC><pCOFINS>0.00</pCOFINS><vCOFINS>0.00</vCOFINS></COFINSOutr></COFINS></imposto></det>`).join("");
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<!-- Gerado pela Fox Tail Consultoria - arquivo para assinatura/transmissao; sem valor fiscal ate autorizacao da SEFAZ -->
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe" versao="4.00"><NFe><infNFe versao="4.00" Id="NFe${"0".repeat(44)}">
+<ide><cUF>${UF_IBGE[$("emitUf").value]||35}</cUF><cNF>${String(Date.now()).slice(-8)}</cNF><natOp>VENDA</natOp><mod>55</mod><serie>1</serie><nNF>1</nNF><dhEmi>${hoje}</dhEmi><tpNF>1</tpNF><idDest>${$("emitUf").value===$("destUf").value?1:2}</idDest><cMunFG>${$("emitIbge").value}</cMunFG><tpImp>1</tpImp><tpEmis>1</tpEmis><cDV>0</cDV><tpAmb>${AMBIENTE==="producao"?1:2}</tpAmb><finNFe>1</finNFe><indFinal>1</indFinal><indPres>1</indPres><procEmi>0</procEmi><verProc>FoxTail-1.0</verProc></ide>
+<emit><CNPJ>${cnpj}</CNPJ><xNome>${esc($("emitNome").value)}</xNome><enderEmit><xLgr>${esc($("emitEnd").value)}</xLgr><nro>${esc($("emitNumero").value||"S/N")}</nro><xBairro>${esc($("emitBairro").value)}</xBairro><cMun>${$("emitIbge").value}</cMun><xMun>${esc($("emitCidade").value)}</xMun><UF>${$("emitUf").value}</UF><CEP>${onlyDigits($("emitCep").value)}</CEP><cPais>1058</cPais><xPais>BRASIL</xPais></enderEmit><IE>${esc($("emitIe").value||"ISENTO")}</IE><CRT>${crt}</CRT></emit>
+<dest>${dest.length===11?`<CPF>${dest}</CPF>`:`<CNPJ>${dest}</CNPJ>`}<xNome>${esc($("destNome").value)}</xNome><enderDest><xLgr>${esc($("destEnd").value)}</xLgr><nro>${esc($("destNumero").value||"S/N")}</nro><xBairro>${esc($("destBairro").value)}</xBairro><cMun>${$("destIbge").value}</cMun><xMun>${esc($("destCidade").value)}</xMun><UF>${$("destUf").value}</UF><CEP>${onlyDigits($("destCep").value)}</CEP><cPais>1058</cPais><xPais>BRASIL</xPais></enderDest><indIEDest>9</indIEDest>${$("destEmail").value?`<email>${esc($("destEmail").value)}</email>`:""}</dest>${dets}
+<total><ICMSTot><vBC>0.00</vBC><vICMS>0.00</vICMS><vICMSDeson>0.00</vICMSDeson><vFCP>0.00</vFCP><vBCST>0.00</vBCST><vST>0.00</vST><vFCPST>0.00</vFCPST><vFCPSTRet>0.00</vFCPSTRet><vProd>${c.subtotal.toFixed(2)}</vProd><vFrete>${c.frete.toFixed(2)}</vFrete><vSeg>0.00</vSeg><vDesc>${c.desconto.toFixed(2)}</vDesc><vII>0.00</vII><vIPI>0.00</vIPI><vIPIDevol>0.00</vIPIDevol><vPIS>0.00</vPIS><vCOFINS>0.00</vCOFINS><vOutro>0.00</vOutro><vNF>${c.total.toFixed(2)}</vNF></ICMSTot></total>
+<transp><modFrete>9</modFrete></transp>
+<pag><detPag><tPag>${$("pagamento").value}</tPag><vPag>${c.total.toFixed(2)}</vPag></detPag></pag>
+</infNFe></NFe></nfeProc>`;
+}
+
+/* ---------- XML DPS / NFS-e nacional (estrutura simplificada) ---------- */
+function xmlNFSe(){
+  const c=calcular(), hoje=new Date().toISOString().slice(0,10);
+  const cnpj=onlyDigits($("emitCnpj").value), dest=onlyDigits($("destDoc").value);
+  const desc=c.itens.map(i=>`${i.descricao} (${i.qtd} x ${fmt(i.valor)})`).join("; ");
+  const cod=onlyDigits(c.itens[0]?.codigo||"0101").padEnd(6,"0").slice(0,6);
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<!-- DPS - Declaracao de Prestacao de Servico (padrao nacional NFS-e, estrutura simplificada gerada pela Fox Tail).
+     A transmissao oficial e feita ao Emissor Nacional (nfse.gov.br) com login gov.br do prestador ou via API. -->
+<DPS xmlns="http://www.sped.fazenda.gov.br/nfse" versao="1.00"><infDPS Id="DPS${cnpj}${String(Date.now()).slice(-15)}">
+<tpAmb>${AMBIENTE==="producao"?1:2}</tpAmb><dhEmi>${hoje}T00:00:00-03:00</dhEmi><verAplic>FoxTail-1.0</verAplic><serie>1</serie><nDPS>1</nDPS><dCompet>${hoje}</dCompet><tpEmit>1</tpEmit>
+<prest><CNPJ>${cnpj}</CNPJ><xNome>${esc($("emitNome").value)}</xNome><end><xLgr>${esc($("emitEnd").value)}</xLgr><nro>${esc($("emitNumero").value||"S/N")}</nro><xBairro>${esc($("emitBairro").value)}</xBairro><cMun>${$("emitIbge").value}</cMun><xMun>${esc($("emitCidade").value)}</xMun><UF>${$("emitUf").value}</UF><CEP>${onlyDigits($("emitCep").value)}</CEP></end><regTrib><opSimpNac>${$("regime").value==="mei"?2:$("regime").value==="simples"?3:1}</opSimpNac></regTrib></prest>
+<toma>${dest.length===11?`<CPF>${dest}</CPF>`:`<CNPJ>${dest}</CNPJ>`}<xNome>${esc($("destNome").value)}</xNome>${$("destEmail").value?`<email>${esc($("destEmail").value)}</email>`:""}</toma>
+<serv><locPrest><cLocPrestacao>${$("emitIbge").value}</cLocPrestacao><xMun>${esc($("emitCidade").value)}</xMun><UF>${$("emitUf").value}</UF></locPrest><cServ><cTribNac>${cod}</cTribNac><xDescServ>${esc(desc)}</xDescServ></cServ></serv>
+<valores><vServPrest><vServ>${c.base.toFixed(2)}</vServ></vServPrest><trib><tribMun><tribISSQN>1</tribISSQN><pAliq>${num($("aliqPrincipal").value).toFixed(2)}</pAliq></tribMun></trib></valores>
+</infDPS></DPS>`;
+}
+
+function baixarXml(){
+  const erros=validar();
+  if(erros.length) return mostrarAlert("<b>Confira antes de baixar:</b><br>• "+erros.join("<br>• "),"bad");
+  const xml = tipo==="nfe" ? xmlNFe() : xmlNFSe();
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([xml],{type:"application/xml"}));
+  a.download=(tipo==="nfe"?"nfe":"nfse-dps")+"-foxtail.xml"; a.click();
+  URL.revokeObjectURL(a.href);
+  mostrarAlert("✅ XML baixado. Ele ainda <b>não tem valor fiscal</b>: precisa ser assinado/transmitido (NF-e: certificado A1 + SEFAZ; NFS-e: Emissor Nacional). Quer que a Fox Tail deixe isso automático? Chama no WhatsApp (19) 98234-0763.","ok");
+}
+
+/* ---------- DANFE / DANFSe imprimível ---------- */
+function imprimirDanfe(){
+  const erros=validar();
+  if(erros.length) return mostrarAlert("<b>Confira antes de imprimir:</b><br>• "+erros.join("<br>• "),"bad");
+  const c=calcular();
+  $("danfe").innerHTML=`
+    <h2>${tipo==="nfe"?"DANFE - Documento Auxiliar da NF-e":"DANFSe - Documento Auxiliar da NFS-e"}</h2>
+    <div class="previa">PRÉVIA - SEM VALOR FISCAL</div>
+    <div class="box"><b>Emitente:</b> ${esc($("emitNome").value)} · CNPJ ${esc($("emitCnpj").value)} · IE ${esc($("emitIe").value)}<br>${esc($("emitEnd").value)}, ${esc($("emitNumero").value)} - ${esc($("emitBairro").value)} - ${esc($("emitCidade").value)}/${$("emitUf").value} · CEP ${esc($("emitCep").value)} · IBGE ${esc($("emitIbge").value)}</div>
+    <div class="box"><b>Destinatário:</b> ${esc($("destNome").value)} · ${esc($("destDoc").value)}<br>${esc($("destEnd").value)}, ${esc($("destNumero").value)} - ${esc($("destBairro").value)} - ${esc($("destCidade").value)}/${$("destUf").value} · CEP ${esc($("destCep").value)} · IBGE ${esc($("destIbge").value)}</div>
+    <table><tr><th>Descrição</th><th>${tipo==="nfe"?"NCM":"Cód. serviço"}</th><th>Qtd</th><th>Valor unit.</th><th>Total</th></tr>
+    ${c.itens.map(i=>`<tr><td>${esc(i.descricao)}</td><td>${esc(i.codigo)}</td><td>${i.qtd}</td><td>${fmt(i.valor)}</td><td>${fmt(i.total)}</td></tr>`).join("")}</table>
+    <div class="box">
+      Subtotal: ${fmt(c.subtotal)} · Desconto: ${fmt(c.desconto)} · Frete: ${fmt(c.frete)}<br>
+      ${c.impostos.map(([n,v])=>`${n}: ${fmt(v)}`).join(" · ")}<br>
+      IBS/CBS (26,5% ref., estimativa): ${fmt(c.ibsCbs)}<br>
+      <b style="font-size:15px">TOTAL: ${fmt(c.total)}</b>
+    </div>
+    <p>Documento gerado em ${new Date().toLocaleString("pt-BR")} pelo gerador gratuito Fox Tail Consultoria. Prévia sem valor fiscal.</p>`;
+  $("danfe").style.display="block";
+  window.print();
+}
+
+/* ---------- Emissão (integração preparada) ---------- */
+async function emitirNFSe(payload){
+  if(MODO_DEMO || !API_BASE) return {demo:true,protocolo:"DEMO-"+Date.now()};
+  const r=await fetch(API_BASE+"/nfse/emitir",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+  if(!r.ok) throw new Error("Falha na emissão NFS-e: "+r.status);
+  return r.json();
+}
+async function emitirNFe(payload){
+  if(MODO_DEMO || !API_BASE) return {demo:true,protocolo:"DEMO-"+Date.now()};
+  const r=await fetch(API_BASE+"/nfe/emitir",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+  if(!r.ok) throw new Error("Falha na emissão NF-e: "+r.status);
+  return r.json();
+}
+async function emitir(){
+  const erros=validar();
+  if(erros.length) return mostrarAlert("<b>Confira antes de emitir:</b><br>• "+erros.join("<br>• "),"bad");
+  const payload={tipo,xml:tipo==="nfe"?xmlNFe():xmlNFSe(),total:calcular().total};
+  const btn=$("btnEmitir"); btn.disabled=true; btn.textContent="Emitindo...";
+  try{
+    const res = tipo==="nfe" ? await emitirNFe(payload) : await emitirNFSe(payload);
+    if(res.demo){
+      mostrarAlert(`<b>Modo demonstração</b> — protocolo fictício <b>${res.protocolo}</b> (DEMONSTRAÇÃO, sem valor fiscal).<br><br>`+
+        (tipo==="nfse"
+          ? "Para emitir de verdade: a NFS-e é transmitida ao <b>Emissor Nacional</b> (nfse.gov.br) com o seu login gov.br — MEI não precisa de certificado. Baixe o XML acima ou peça pra Fox Tail automatizar a emissão pra você."
+          : "Para emitir de verdade: a NF-e exige <b>certificado digital A1</b> do seu CNPJ e credenciamento na SEFAZ do seu estado. Baixe o XML acima e assine no emissor gratuito do Sebrae, ou peça pra Fox Tail implantar a emissão automática.")+
+        `<br><br><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/5519982340763?text=Oi!%20Montei%20minha%20nota%20no%20gerador%20da%20Fox%20Tail%20e%20quero%20emitir%20de%20verdade">Quero emitir de verdade no WhatsApp</a>`,"warn");
+    } else {
+      mostrarAlert(`✅ Nota autorizada! Protocolo <b>${esc(res.protocolo)}</b>${res.chave?` · Chave: ${esc(res.chave)}`:""}`,"ok");
+    }
+  }catch(e){
+    mostrarAlert("❌ "+esc(e.message)+". Tente de novo ou chame a Fox Tail no WhatsApp (19) 98234-0763.","bad");
+  }finally{ btn.disabled=false; btn.textContent="Emitir nota"; }
+}
+
+/* ---------- Inicialização com exemplo ---------- */
+addItem("Notebook exemplo - troque pela sua mercadoria","8471.30.19",1,299.90,0,"UN");
+addItem("Serviço / item adicional","",2,50,10);
+document.querySelectorAll("input,select").forEach(el=>el.addEventListener("input",()=>el.classList.remove("invalid")));
+validarDocs(); recalc();
+buscarIbgeManual("emit",true); buscarIbgeManual("dest",true); // códigos IBGE das cidades de exemplo
+const buscaDemo=new URLSearchParams(location.search).get("busca");
+if(buscaDemo){ const d=document.querySelector(".i-desc"); d.value=buscaDemo; d.focus(); d.dispatchEvent(new Event("input",{bubbles:true})); }
+</script>
+</body>
+</html>
