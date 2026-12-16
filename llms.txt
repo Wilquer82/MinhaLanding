@@ -25,6 +25,7 @@ Instagram: https://www.instagram.com/fox.tail.consultoria/
 
 ## Serviços
 
+- [Administrativo como serviço](https://minhalanding.onrender.com/#administrativo): o agente de IA da empresa recebe documentos, lança, confere, organiza e deixa tudo pendente para o dono confirmar pelo celular, item a item. Implantação piloto em andamento numa construtora real (obras, financeiro e documentos operados pelo agente, proprietário confirmando). Lista de implantação acompanhada aberta pelo WhatsApp; núcleo adaptável a construção, contabilidade, clínicas, imobiliárias, logística e escolas. Sem preço público: valores combinados diretamente com a Fox Tail.
 - Sistemas web prontos com implantação acompanhada: PDV, ERP, agenda, chat e calculadoras para restaurantes, gráficas, prestadores de serviço e construção.
 - Automação de dados e IA: leitura de documentos (OCR), automação de rotinas e assistentes.
 - Ferramentas de Reforma Tributária para escritórios contábeis.
